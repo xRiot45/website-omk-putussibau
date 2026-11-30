@@ -1,7 +1,7 @@
 ---
 project: Website OMK Santo Yohanes Berchmans Putussibau
 doc_type: Roadmap Pengerjaan dan Peluncuran
-version: "1.1"
+version: "1.2"
 status: Disetujui
 language: id
 companion_docs: [PRD.md, DESIGN.md]
@@ -43,6 +43,7 @@ Teknis   M0 ── M1 ── M2 ── M3 ── M4 ── M5 ── M6 ── M
 | RM-012 | Validasi konten lewat skrip build, tanpa framework test tambahan          | Teknis  |
 | RM-013 | PRD perlu revisi sebelum route spiritualitas detail diimplementasikan     | Dokumen |
 | RM-014 | Validator konten `check:content` dibuat di M4, bukan M0                   | Diskusi |
+| RM-015 | Preview dan uji Vercel dipindahkan ke M7; M0 ditutup dengan verifikasi static server lokal | Diskusi |
 
 ## 2. Kondisi Awal Repositori
 
@@ -124,19 +125,22 @@ Skala estimasi: **S** = satu sesi fokus, **M** = beberapa sesi, **L** = pekerjaa
 - Pasang DM Serif Display dan Inter melalui `next/font`, self-hosted saat build.
 - Buat struktur `src/components`, `src/content`, `src/data`, `src/lib`.
 - Tambah skrip `typecheck` dan `test`; validator konten dibuat bersama model data di M4.
-- Buat proyek Vercel, hubungkan repositori, aktifkan preview deployment, set `NEXT_PUBLIC_SITE_URL`.
+- Tunda koneksi Vercel ke M7; verifikasi hasil export dengan static server lokal.
 - Tetapkan aturan gambar: WebP/AVIF, dimensi eksplisit, target internal hero ≤ 300 KB dan gambar bawah fold ≤ 150 KB.
 
 **Gate selesai:**
 
 - `bun run lint`, `bun run typecheck`, `bun test`, dan `bun run build` lulus.
 - Folder `out/` berisi HTML untuk halaman uji.
-- Preview Vercel hijau dan dapat diakses.
+- Static server lokal menyajikan `/` 200, logo 200, dan route tidak ada 404.
+- Preview Vercel dan uji deployment ditunda ke M7 (RM-015).
 - Tidak ada fitur server, route handler, server action, atau image optimizer server.
 - Token dan font tampil benar di halaman uji.
 - Revisi PRD untuk format konten TypeScript dan hosting Vercel dicatat.
 
-**Risiko:** perilaku Next.js 16.4 di luar dokumentasi lama; `cacheComponents` dapat membatasi export. Mitigasi: uji lebih dulu, fallback ke konfigurasi statis paling sederhana.
+**Status:** Selesai 2026-11-30. Verifikasi lokal lulus; preview Vercel ditunda ke M7.
+
+**Risiko:** `vercel.json` (`framework: null`, `outputDirectory: out`) belum diuji sampai M7; siapkan fallback static host jika preset gagal.
 
 ---
 
@@ -307,6 +311,8 @@ Skala estimasi: **S** = satu sesi fokus, **M** = beberapa sesi, **L** = pekerjaa
 
 **Pekerjaan:**
 
+- Konfigurasi proyek Vercel: Framework Preset **Other**, `outputDirectory: out`, system environment variables aktif, dan `NEXT_PUBLIC_SITE_URL`.
+- Deploy preview pertama dan verifikasi `/` 200, logo 200, route tidak ada 404, serta tidak ada Vercel Function.
 - Deploy produksi Vercel dengan environment yang benar.
 - Periksa ketentuan paket Vercel yang dipakai sebelum produksi. Jika tidak layak, gunakan fallback hosting statis dan catat keputusannya.
 - Hubungkan domain resmi jika TBD-001 sudah diputuskan; jika belum, gunakan domain Vercel sementara.
@@ -319,6 +325,7 @@ Skala estimasi: **S** = satu sesi fokus, **M** = beberapa sesi, **L** = pekerjaa
 **Gate selesai:**
 
 - Checklist Bagian 7 lulus.
+- Preview Vercel lulus uji 200/404 dan tidak membuat Vercel Function.
 - Pengurus menyetujui hasil produksi.
 - Domain atau URL sementara tercatat.
 - Alur pembaruan konten diuji oleh pengelola.
@@ -497,3 +504,4 @@ Tidak dijadwalkan. Masing-masing memerlukan revisi PRD dan bukti kebutuhan.
 | ----- | ---------- | ------------------------------------------------------------------------------ |
 | 1.0   | 2026-11-30 | Versi awal disetujui, berdasarkan PRD v1.0, DESIGN v1.0, dan keputusan diskusi |
 | 1.1   | 2026-11-30 | Validator konten dipindahkan ke M4; gate M0 memakai `bun test`              |
+| 1.2   | 2026-11-30 | M0 selesai dengan verifikasi lokal; preview Vercel dipindahkan ke M7        |

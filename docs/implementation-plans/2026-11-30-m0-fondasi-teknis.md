@@ -10,6 +10,8 @@
 
 **Spec:** `docs/ROADMAP.md` §6 M0 dan §12; `docs/PRD.md` §10; `docs/DESIGN.md` §2, §3, §12.
 
+**Status eksekusi:** Task 1–4 selesai pada 2026-11-30. Task 5 ditunda ke M7 atas keputusan pengguna (ROADMAP RM-015); M0 ditutup dengan verifikasi static server lokal.
+
 ## Global Constraints
 
 - Framework: Next.js `16.4.6`, React `19.3.0`, TypeScript strict, Tailwind CSS `4.3.3` via Turbopack, Biome `2.4.2`, Bun `1.4.0`.
@@ -46,7 +48,7 @@ Tidak membuat direktori kosong. `src/components`, `src/content`, dan `src/data` 
 - `NEXT_PUBLIC_SITE_URL` tidak diset di preview produksi: metadata harus memakai host produksi Vercel, bukan diam-diam memakai `localhost`. Test ada di Task 3.
 - `NEXT_PUBLIC_SITE_URL` berisi URL tidak valid: build harus gagal di `new URL`, bukan menerbitkan canonical rusak. Verifikasi ada di Task 4.
 - Google Fonts tidak dapat diunduh saat build: build harus gagal jelas, bukan menayangkan font fallback tanpa tanda. Verifikasi ada di Task 4.
-- Preset Vercel salah (Next.js, bukan Other): build hijau tetapi semua route 404. Verifikasi HTTP ada di Task 5.
+- Preset Vercel salah (Next.js, bukan Other): build hijau tetapi semua route 404. Verifikasi HTTP ada di M7.
 - `next/image` tanpa optimizer dengan path logo salah: gambar rusak meski build lulus. Verifikasi HTML dan aset ada di Task 4.
 
 ---
@@ -638,11 +640,13 @@ Expected: semua perintah PASS; commit dibuat.
 
 ---
 
-### Task 5: Preview Vercel dan Gate M0
+### Task 5: Preview Vercel dan Gate M0 (ditunda ke M7)
+
+**Status:** Ditunda ke M7. Langkah di bawah disimpan untuk peluncuran; M0 selesai dengan verifikasi static server lokal.
 
 **Files:**
 
-- Tidak ada file kode. Verifikasi manual oleh pemilik akun Vercel.
+- Tidak ada file kode. Verifikasi manual oleh pemilik akun Vercel saat M7.
 
 **Interfaces:**
 
@@ -684,17 +688,19 @@ Expected: `lang="id"` dan label halaman uji tercetak.
 
 Di dashboard, buka deployment → Build Logs. Expected: build memakai `next build`, menghasilkan `out/`, tidak ada Vercel Function, dan tidak ada error PPR/export.
 
-- [ ] **Step 6: Catat bukti gate M0**
+- [ ] **Step 6: Catat bukti gate M0 lokal**
 
-Tempel URL preview dan hasil tiga status HTTP di deskripsi PR. Gate M0 selesai jika:
+Gate M0 selesai jika:
 
 - [ ] `bun run lint` PASS.
 - [ ] `bun run typecheck` PASS.
 - [ ] `bun test` PASS.
 - [ ] `bun run build` PASS dan `out/index.html` ada.
-- [ ] Preview Vercel `200` untuk `/` dan logo, `404` untuk route tidak ada.
+- [ ] Static server lokal: `/` 200, logo 200, route tidak ada 404.
 - [ ] Tidak ada server runtime, API route, atau Vercel Function.
+
+Preview Vercel tidak lagi menjadi gate M0; langkah Step 1–5 di atas dipakai saat M7.
 
 ## Execution Handoff
 
-Plan M0 selesai disimpan di `docs/implementation-plans/2026-11-30-m0-fondasi-teknis.md`. Review plan ini. Metode eksekusi yang tersedia: subagent-driven atau native. Rekomendasi: **native**, karena M0 hanya menyentuh konfigurasi, satu helper dengan test, dan satu halaman uji; keputusan antartask saling bergantung pada nilai konfigurasi yang sama, sehingga satu sesi lebih cepat dan tidak perlu handoff interface.
+Plan M0 selesai dan tereksekusi. Task 1–4 selesai; Task 5 ditunda ke M7 sesuai RM-015. Langkah berikutnya adalah M1 — Design System dan Shell.
