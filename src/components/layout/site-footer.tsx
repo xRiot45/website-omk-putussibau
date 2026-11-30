@@ -14,7 +14,7 @@ export function SiteFooter() {
           <div>
             <Link
               href="/"
-              className="font-display text-2xl text-white transition-colors duration-150 ease-out hover:text-omk-yellow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-omk-yellow"
+              className="inline-flex min-h-11 items-center font-display text-2xl text-white transition-colors duration-150 ease-out hover:text-omk-yellow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-omk-yellow"
             >
               OMK Santo Yohanes Berchmans
             </Link>

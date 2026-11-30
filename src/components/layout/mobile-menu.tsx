@@ -1,6 +1,7 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
+import type { KeyboardEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 
 import { BrandMark } from "@/components/layout/brand-mark";
@@ -22,6 +23,29 @@ export function MobileMenu() {
 
   function closeMenu() {
     dialogRef.current?.close();
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLDialogElement>) {
+    if (event.key !== "Tab") return;
+
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    const focusable = Array.from(
+      dialog.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
+    );
+    const first = focusable[0];
+    const last = focusable.at(-1);
+
+    if (!first || !last) return;
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 
   useEffect(() => {
@@ -79,6 +103,7 @@ export function MobileMenu() {
         ref={dialogRef}
         id="mobile-menu"
         aria-labelledby="mobile-menu-title"
+        onKeyDown={handleKeyDown}
         className="m-0 h-dvh max-h-none w-full max-w-none border-0 bg-background p-0 text-foreground backdrop:bg-omk-green-deep/50 lg:hidden"
       >
         <div className="flex min-h-dvh flex-col">
@@ -105,7 +130,10 @@ export function MobileMenu() {
           <div className="mt-auto border-t border-border">
             <Container>
               <div className="py-6">
-                <TextLink href="https://www.instagram.com/omkputussibau/">
+                <TextLink
+                  href="https://www.instagram.com/omkputussibau/"
+                  className="inline-flex min-h-11 items-center"
+                >
                   Instagram OMK Putussibau
                 </TextLink>
               </div>
