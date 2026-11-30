@@ -1,9 +1,10 @@
+import { ORGANIZATION } from "@/data/organization";
+
 export const HOME_CONTENT = {
   hero: {
-    eyebrow: "Putussibau, Kapuas Hulu",
-    title: "OMK Santo Yohanes Berchmans",
-    description:
-      "Komunitas orang muda Katolik di Putussibau, Kapuas Hulu, Kalimantan Barat.",
+    eyebrow: ORGANIZATION.shortLocation,
+    title: ORGANIZATION.name,
+    description: ORGANIZATION.description,
     primaryAction: { label: "Kenali Kami", href: "/tentang-kami/" },
     secondaryAction: { label: "Jelajahi Kegiatan", href: "/kegiatan/" },
     image: {
@@ -24,7 +25,7 @@ export const HOME_CONTENT = {
     body: "Kabar kegiatan dan dokumentasi terbaru dibagikan melalui Instagram resmi OMK Putussibau.",
     action: {
       label: "Buka Instagram OMK Putussibau",
-      href: "https://www.instagram.com/omkputussibau/",
+      href: ORGANIZATION.instagram.url,
     },
   },
 } as const;

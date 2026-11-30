@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { TextLink } from "@/components/ui/text-link";
 import { NAV_ITEMS } from "@/data/navigation";
+import { ORGANIZATION } from "@/data/organization";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -16,14 +17,14 @@ export function SiteFooter() {
               href="/"
               className="inline-flex min-h-11 items-center font-display text-2xl text-white transition-colors duration-150 ease-out hover:text-omk-yellow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-omk-yellow"
             >
-              OMK Santo Yohanes Berchmans
+              {ORGANIZATION.name}
             </Link>
             <p className="mt-3 max-w-sm text-body-sm text-surface-green">
-              Putussibau, Kapuas Hulu, Kalimantan Barat
+              {ORGANIZATION.location}
             </p>
             <p className="mt-6">
               <TextLink
-                href="https://www.instagram.com/omkputussibau/"
+                href={ORGANIZATION.instagram.url}
                 tone="inverse"
                 className="inline-flex min-h-11 items-center"
               >
@@ -51,7 +52,9 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-col gap-2 border-t border-white/20 py-5 text-body-sm text-surface-green sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} OMK Santo Yohanes Berchmans</p>
+          <p>
+            © {year} {ORGANIZATION.name}
+          </p>
           <p>
             Foto beranda:{" "}
             <a

@@ -9,6 +9,7 @@ import { NavLinks } from "@/components/layout/nav-links";
 import { Container } from "@/components/ui/container";
 import { IconButton } from "@/components/ui/icon-button";
 import { TextLink } from "@/components/ui/text-link";
+import { ORGANIZATION } from "@/data/organization";
 
 const TRIGGER_ID = "mobile-menu-trigger";
 
@@ -146,7 +147,7 @@ export function MobileMenu() {
             <Container>
               <div className="py-6">
                 <TextLink
-                  href="https://www.instagram.com/omkputussibau/"
+                  href={ORGANIZATION.instagram.url}
                   className="inline-flex min-h-11 items-center"
                 >
                   Instagram OMK Putussibau
