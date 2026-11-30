@@ -83,9 +83,11 @@
   *,
   ::before,
   ::after {
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must override utility transitions */
     animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must override utility transitions */
     transition-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: smooth scroll must stop for reduced motion */
     scroll-behavior: auto !important;
   }
 }
