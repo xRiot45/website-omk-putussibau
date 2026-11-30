@@ -1,7 +1,7 @@
 ---
 project: Website OMK Santo Yohanes Berchmans Putussibau
 doc_type: Roadmap Pengerjaan dan Peluncuran
-version: "1.3"
+version: "1.4"
 status: Disetujui
 language: id
 companion_docs: [PRD.md, DESIGN.md]
@@ -48,6 +48,9 @@ Teknis   M0 ── M1 ── M2 ── M3 ── M4 ── M5 ── M6 ── M
 | RM-017 | M1 hanya membuat komponen yang dipakai; Button penuh, Badge, dan SectionHeading ditunda | Diskusi |
 | RM-018 | Header statis tanpa CTA; menu mobile memakai dialog layar penuh | Diskusi |
 | RM-019 | Token `muted` diubah ke `#6B756B` agar lolos WCAG AA | Teknis |
+| RM-020 | Hero M2 memakai foto Jembatan Kapuas berlisensi CC BY-SA 3.0 sebagai ilustrasi wilayah, bukan dokumentasi OMK | Diskusi |
+| RM-021 | M2 hanya membangun section yang punya konten; preview kegiatan, berita, galeri, dan spiritualitas ditunda ke M4/M5 | Diskusi |
+| RM-022 | Hero memakai nama resmi dan deskripsi faktual; slogan usulan tidak dipakai | Diskusi |
 
 ## 2. Kondisi Awal Repositori
 
@@ -183,19 +186,19 @@ Skala estimasi: **S** = satu sesi fokus, **M** = beberapa sesi, **L** = pekerjaa
 
 **Pekerjaan:**
 
-- Hero sesuai DESIGN §9.1: eyebrow, headline, deskripsi, CTA, foto.
-- Section pengenalan, nilai komunitas, sorotan kegiatan, berita terbaru, pratinjau galeri, pratinjau spiritualitas, CTA penutup.
-- Data diambil dari koleksi lokal; section disembunyikan atau memakai empty state jika data belum ada.
-- CTA: Kenali Kami, Jelajahi Kegiatan, Kontak, Instagram.
-- Gambar hero memakai prioritas LCP; gambar lain lazy loading.
-- Responsif mobile-first dan uji keyboard.
+- Hero dua kolom: nama resmi, lokasi, deskripsi faktual, CTA, dan foto wilayah berlisensi.
+- Section pengenalan komunitas dengan fakta yang sudah dikonfirmasi.
+- CTA penutup ke Instagram resmi.
+- Kredit foto di footer dan `docs/ASSET-CREDITS.md`.
+- Preview kegiatan, berita, galeri, dan spiritualitas ditunda sampai data tersedia.
 
 **Gate selesai:**
 
 - Identitas komunitas terlihat tanpa menggulir.
-- Semua tautan dan CTA mengarah ke tujuan yang benar.
-- Hanya aset dan copy yang disetujui yang tampil.
-- Tidak ada overflow pada seluruh breakpoint uji.
+- Hero menampilkan foto berlisensi dengan kredit yang benar.
+- Copy tidak memuat slogan atau fakta yang belum disetujui.
+- CTA menuju Tentang Kami, Kegiatan, dan Instagram resmi.
+- Tidak ada overflow horizontal pada 320, 360, 390, 768, 1024, 1280, dan 1440px.
 - Metadata halaman tersedia.
 
 **Prasyarat konten:** C0, C1 untuk copy hero dan nilai komunitas.
@@ -511,3 +514,4 @@ Tidak dijadwalkan. Masing-masing memerlukan revisi PRD dan bukti kebutuhan.
 | 1.1   | 2026-11-30 | Validator konten dipindahkan ke M4; gate M0 memakai `bun test`              |
 | 1.2   | 2026-11-30 | M0 selesai dengan verifikasi lokal; preview Vercel dipindahkan ke M7        |
 | 1.3   | 2026-11-30 | M1: route stub, header statis, dialog mobile, scope komponen, token muted AA |
+| 1.4   | 2026-11-30 | M2: hero faktual, foto wilayah berlisensi, section berbasis konten tersedia |

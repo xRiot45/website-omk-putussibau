@@ -662,6 +662,8 @@ Untuk daftar konten kosong atau hasil pencarian tanpa hasil:
 
 Headline awal yang diusulkan: **"Bertumbuh dalam Iman, Bergerak dalam Kasih."** Kalimat ini adalah copy usulan, **bukan slogan resmi** sampai disetujui komunitas (lihat `TBD-D03`).
 
+Jika foto dokumentasi komunitas belum tersedia, hero boleh memakai foto wilayah Putussibau yang berlisensi. Foto tersebut bukan dokumentasi kegiatan OMK, wajib dikreditkan di footer, dan tidak boleh memakai caption yang menyiratkan kegiatan komunitas. H1 memakai nama resmi sampai slogan disetujui.
+
 #### Section pengenalan
 
 - Heading singkat.
