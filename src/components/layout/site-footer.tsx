@@ -50,8 +50,25 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        <div className="border-t border-white/20 py-5 text-body-sm text-surface-green">
-          © {year} OMK Santo Yohanes Berchmans
+        <div className="flex flex-col gap-2 border-t border-white/20 py-5 text-body-sm text-surface-green sm:flex-row sm:items-center sm:justify-between">
+          <p>© {year} OMK Santo Yohanes Berchmans</p>
+          <p>
+            Foto beranda:{" "}
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Kapuas_Bridge_Putussibau.jpg"
+              className="underline underline-offset-4 hover:text-omk-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-omk-yellow"
+            >
+              Lookmie
+            </a>
+            ,{" "}
+            <a
+              href="https://creativecommons.org/licenses/by-sa/3.0/"
+              className="underline underline-offset-4 hover:text-omk-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-omk-yellow"
+            >
+              CC BY-SA 3.0
+            </a>
+            , via Wikimedia Commons.
+          </p>
         </div>
       </Container>
     </footer>
