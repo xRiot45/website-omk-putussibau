@@ -501,7 +501,7 @@ Logo resmi yang diberikan pengguna adalah sumber utama identitas visual website 
 | UI              | React dengan komponen internal                    |
 | Styling         | Tailwind CSS                                      |
 | Ikon            | Lucide React                                      |
-| Konten artikel  | MDX atau data TypeScript                          |
+| Konten artikel  | Data TypeScript terstruktur (ROADMAP RM-002)      |
 | Hosting         | Static hosting yang mendukung hasil build Next.js |
 | Version control | Git dan GitHub                                    |
 
@@ -750,7 +750,7 @@ Hal berikut harus dikonfirmasi atau ditetapkan sebelum implementasi terkait. Sel
 | TBD-005 | Kontak WhatsApp publik            | Konfirmasi nomor yang boleh ditampilkan           |
 | TBD-006 | Konten dan jadwal kegiatan        | Kumpulkan materi terbaru                          |
 | TBD-007 | Persetujuan publikasi dokumentasi | Seleksi foto dan konfirmasi izin                  |
-| TBD-008 | Hosting final                     | Pastikan ketentuan penggunaan dan kebutuhan biaya |
+| TBD-008 | Hosting final                     | Diputuskan: Vercel dengan static export; periksa ketentuan paket sebelum peluncuran (ROADMAP M7) |
 | TBD-009 | Halaman wilayah                   | Putuskan berdasarkan ketersediaan konten          |
 | TBD-010 | Slogan resmi                      | Minta persetujuan komunitas atas slogan usulan    |
 

@@ -1,7 +1,7 @@
 ---
 project: Website OMK Santo Yohanes Berchmans Putussibau
 doc_type: Roadmap Pengerjaan dan Peluncuran
-version: "1.0"
+version: "1.1"
 status: Disetujui
 language: id
 companion_docs: [PRD.md, DESIGN.md]
@@ -42,6 +42,7 @@ Teknis   M0 ── M1 ── M2 ── M3 ── M4 ── M5 ── M6 ── M
 | RM-011 | Gambar dipra-optimasi; Next Image dipakai dengan `unoptimized`            | Teknis  |
 | RM-012 | Validasi konten lewat skrip build, tanpa framework test tambahan          | Teknis  |
 | RM-013 | PRD perlu revisi sebelum route spiritualitas detail diimplementasikan     | Dokumen |
+| RM-014 | Validator konten `check:content` dibuat di M4, bukan M0                   | Diskusi |
 
 ## 2. Kondisi Awal Repositori
 
@@ -65,7 +66,7 @@ Teknis   M0 ── M1 ── M2 ── M3 ── M4 ── M5 ── M6 ── M
 2. **Konten nyata atau empty state.** Jangan mengarang sejarah, visi/misi, struktur, kontak, jadwal, atau foto. Materi yang belum disetujui tidak tampil sebagai fakta.
 3. **Static-first.** Semua halaman dihasilkan saat build. Tidak ada ketergantungan server runtime.
 4. **Mobile-first.** Setiap slice diuji pada 360px sebelum dianggap selesai.
-5. **Gate per milestone.** Milestone selesai hanya jika build, lint, typecheck, validasi konten, dan review preview lulus.
+5. **Gate per milestone.** Milestone selesai hanya jika build, lint, typecheck, unit test, validasi konten bila relevan, dan review preview lulus.
 6. **Preview sebagai alat persetujuan.** Setiap perubahan konten diverifikasi lewat preview Vercel sebelum merge.
 7. **Estimasi relatif.** S/M/L bukan tanggal. Kalibrasi ulang setelah M0.
 8. **Perubahan kebutuhan lewat PRD.** Fitur baru tidak dikerjakan langsung; PRD direvisi lebih dulu.
@@ -78,7 +79,7 @@ Teknis   M0 ── M1 ── M2 ── M3 ── M4 ── M5 ── M6 ── M
 | M1 Design system         | M0                    | C0 aset dasar                | M2–M5           |
 | M2 Beranda               | M1                    | C0, C1 copy hero             | M6              |
 | M3 Tentang, Kontak       | M1                    | C1 materi organisasi         | M6              |
-| M4 Kegiatan, Berita      | M1, M0 validator      | C2 artikel dan kegiatan      | M5, M6          |
+| M4 Kegiatan, Berita      | M1, M4 validator      | C2 artikel dan kegiatan      | M5, M6          |
 | M5 Galeri, Spiritualitas | M1, M4 layout artikel | C3 foto berizin dan renungan | M6              |
 | M6 Hardening             | M2–M5                 | Konten mendekati final       | M7              |
 | M7 Peluncuran            | M6                    | C4 persetujuan akhir         | —               |
@@ -122,13 +123,13 @@ Skala estimasi: **S** = satu sesi fokus, **M** = beberapa sesi, **L** = pekerjaa
 - Pasang token warna, radius, dan spacing DESIGN di `globals.css` dengan `@theme`.
 - Pasang DM Serif Display dan Inter melalui `next/font`, self-hosted saat build.
 - Buat struktur `src/components`, `src/content`, `src/data`, `src/lib`.
-- Tambah skrip `typecheck`, `check:content`, dan pastikan `build` menjalankan validasi konten.
+- Tambah skrip `typecheck` dan `test`; validator konten dibuat bersama model data di M4.
 - Buat proyek Vercel, hubungkan repositori, aktifkan preview deployment, set `NEXT_PUBLIC_SITE_URL`.
 - Tetapkan aturan gambar: WebP/AVIF, dimensi eksplisit, target internal hero ≤ 300 KB dan gambar bawah fold ≤ 150 KB.
 
 **Gate selesai:**
 
-- `bun run lint`, `bun run typecheck`, dan `bun run build` lulus.
+- `bun run lint`, `bun run typecheck`, `bun test`, dan `bun run build` lulus.
 - Folder `out/` berisi HTML untuk halaman uji.
 - Preview Vercel hijau dan dapat diakses.
 - Tidak ada fitur server, route handler, server action, atau image optimizer server.
@@ -429,7 +430,7 @@ Tidak dijadwalkan. Masing-masing memerlukan revisi PRD dan bukti kebutuhan.
 ### 10.1 Definisi selesai per milestone
 
 1. Lingkup sesuai PRD dan DESIGN; tidak ada fitur tambahan.
-2. `bun run lint`, `bun run typecheck`, `bun run check:content`, dan `bun run build` lulus.
+2. `bun run lint`, `bun run typecheck`, `bun test`, dan `bun run build` lulus.
 3. Responsif pada 360, 390, 768, 1024, 1280, dan 1440px.
 4. Navigasi keyboard dan focus-visible berfungsi.
 5. Tidak ada error konsol yang menghalangi penggunaan.
@@ -441,7 +442,7 @@ Tidak dijadwalkan. Masing-masing memerlukan revisi PRD dan bukti kebutuhan.
 
 | Area          | Uji                                               |
 | ------------- | ------------------------------------------------- |
-| Build         | Lint, typecheck, validasi konten, build export    |
+| Build         | Lint, typecheck, unit test, build export; validasi konten di M4 |
 | Responsif     | Enam lebar viewport; tanpa overflow horizontal    |
 | Keyboard      | Navigasi, menu mobile, filter, lightbox, berbagi  |
 | Aksesibilitas | Heading, alt text, kontras, focus, reduced motion |
@@ -495,3 +496,4 @@ Tidak dijadwalkan. Masing-masing memerlukan revisi PRD dan bukti kebutuhan.
 | Versi | Tanggal    | Perubahan                                                                      |
 | ----- | ---------- | ------------------------------------------------------------------------------ |
 | 1.0   | 2026-11-30 | Versi awal disetujui, berdasarkan PRD v1.0, DESIGN v1.0, dan keputusan diskusi |
+| 1.1   | 2026-11-30 | Validator konten dipindahkan ke M4; gate M0 memakai `bun test`              |
