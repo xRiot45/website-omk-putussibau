@@ -32,10 +32,10 @@ export function NavLinks({ variant, onNavigate }: NavLinksProps) {
               onClick={onNavigate}
               className={
                 isDesktop
-                  ? `relative flex min-h-11 items-center py-2 text-sm font-medium transition-colors duration-150 ease-out hover:text-omk-green focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-omk-green after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-omk-green after:transition-opacity after:duration-150 ${
+                  ? `flex min-h-11 items-center py-2 text-sm font-medium transition-colors duration-150 ease-out hover:text-omk-green hover:underline hover:decoration-2 hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-omk-green ${
                       active
-                        ? "text-omk-green after:opacity-100"
-                        : "text-foreground after:opacity-0 hover:after:opacity-100"
+                        ? "text-omk-green underline decoration-2 underline-offset-4"
+                        : "text-foreground"
                     }`
                   : `flex min-h-14 items-center border-b border-border text-lg font-medium transition-colors duration-150 ease-out hover:text-omk-green focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-omk-green ${
                       active

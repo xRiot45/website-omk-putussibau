@@ -25,7 +25,12 @@ export function PagePlaceholder({
           <p className="mt-5 text-body-md text-muted">{message}</p>
           {action ? (
             <p className="mt-8">
-              <TextLink href={action.href}>{action.label}</TextLink>
+              <TextLink
+                href={action.href}
+                className="inline-flex min-h-11 items-center"
+              >
+                {action.label}
+              </TextLink>
             </p>
           ) : null}
         </div>

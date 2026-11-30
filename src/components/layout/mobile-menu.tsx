@@ -55,7 +55,20 @@ export function MobileMenu() {
 
     const handleClose = () => {
       setOpen(false);
-      document.getElementById(TRIGGER_ID)?.focus();
+      const trigger = document.getElementById(TRIGGER_ID);
+
+      if (trigger && trigger.getClientRects().length > 0) {
+        trigger.focus();
+        return;
+      }
+
+      const desktopNav = document.querySelector<HTMLElement>(
+        'header nav[aria-label="Navigasi utama"]',
+      );
+      const fallback =
+        desktopNav?.querySelector<HTMLElement>('a[aria-current="page"]') ??
+        desktopNav?.querySelector<HTMLElement>("a[href]");
+      fallback?.focus();
     };
 
     dialog.addEventListener("close", handleClose);
@@ -123,7 +136,9 @@ export function MobileMenu() {
               <h2 id="mobile-menu-title" className="sr-only">
                 Menu
               </h2>
-              <NavLinks variant="mobile" onNavigate={closeMenu} />
+              <nav aria-label="Navigasi utama">
+                <NavLinks variant="mobile" onNavigate={closeMenu} />
+              </nav>
             </div>
           </Container>
 

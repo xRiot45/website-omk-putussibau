@@ -21,7 +21,7 @@ export function BrandMark({ onNavigate }: BrandMarkProps) {
         priority
         className="size-12 shrink-0 lg:size-14"
       />
-      <span className="min-w-0 text-sm leading-tight font-semibold text-foreground sm:text-[0.9375rem]">
+      <span className="min-w-0 font-display text-base leading-tight text-foreground sm:text-lg md:text-xl">
         OMK Santo Yohanes Berchmans
       </span>
     </Link>
