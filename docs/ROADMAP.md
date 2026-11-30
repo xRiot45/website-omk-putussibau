@@ -1,7 +1,7 @@
 ---
 project: Website OMK Santo Yohanes Berchmans Putussibau
 doc_type: Roadmap Pengerjaan dan Peluncuran
-version: "1.4"
+version: "1.5"
 status: Disetujui
 language: id
 companion_docs: [PRD.md, DESIGN.md]
@@ -51,6 +51,9 @@ Teknis   M0 ── M1 ── M2 ── M3 ── M4 ── M5 ── M6 ── M
 | RM-020 | Hero M2 memakai foto Jembatan Kapuas berlisensi CC BY-SA 3.0 sebagai ilustrasi wilayah, bukan dokumentasi OMK | Diskusi |
 | RM-021 | M2 hanya membangun section yang punya konten; preview kegiatan, berita, galeri, dan spiritualitas ditunda ke M4/M5 | Diskusi |
 | RM-022 | Hero memakai nama resmi dan deskripsi faktual; slogan usulan tidak dipakai | Diskusi |
+| RM-023 | M3 hanya menampilkan identitas terkonfirmasi dan satu panel status untuk materi C1 yang belum ada | Diskusi |
+| RM-024 | Kontak hanya menampilkan Instagram dan lokasi; tanpa formulir, WhatsApp, peta, atau alamat | Diskusi |
+| RM-025 | Tentang Kami tidak menampilkan logo besar sampai aset SVG resmi tersedia | Diskusi |
 
 ## 2. Kondisi Awal Repositori
 
@@ -212,17 +215,19 @@ Skala estimasi: **S** = satu sesi fokus, **M** = beberapa sesi, **L** = pekerjaa
 
 **Pekerjaan:**
 
-- Tentang: identitas, sejarah, makna nama pelindung, visi/misi, nilai, struktur, dokumentasi.
-- Setiap section hanya tampil jika datanya disetujui; jika belum, section disembunyikan atau memakai empty state.
-- Kontak: Instagram resmi, WhatsApp bila disetujui, lokasi/paroki bila dikonfirmasi.
-- Tanpa formulir, peta tersemat, atau tautan yang menyiratkan penyimpanan data.
-- Tautan eksternal memakai `rel="noopener noreferrer"` saat tab baru.
+- `src/data/organization.ts` sebagai sumber tunggal nama, lokasi, deskripsi, dan Instagram.
+- Tentang Kami: intro, definition list identitas, dan satu panel status materi C1.
+- Kontak: Instagram resmi dan lokasi, tanpa formulir, WhatsApp, peta, atau alamat.
+- Refactor Beranda dan footer memakai data organisasi yang sama.
 
 **Gate selesai:**
 
-- Tidak ada sejarah, visi/misi, struktur, alamat, atau nomor yang belum dikonfirmasi.
+- Tidak ada sejarah, visi/misi, nilai, struktur, alamat, atau nomor yang belum dikonfirmasi.
+- Tentang Kami menampilkan satu panel status materi, bukan section kosong berulang.
+- Kontak hanya menampilkan Instagram dan lokasi.
 - Tautan kontak dapat dibuka dan benar.
 - Metadata dan struktur heading benar.
+- Tidak ada overflow horizontal pada 320, 360, 390, 768, 1024, 1280, dan 1440px.
 
 **Prasyarat konten:** C1.
 
@@ -515,3 +520,4 @@ Tidak dijadwalkan. Masing-masing memerlukan revisi PRD dan bukti kebutuhan.
 | 1.2   | 2026-11-30 | M0 selesai dengan verifikasi lokal; preview Vercel dipindahkan ke M7        |
 | 1.3   | 2026-11-30 | M1: route stub, header statis, dialog mobile, scope komponen, token muted AA |
 | 1.4   | 2026-11-30 | M2: hero faktual, foto wilayah berlisensi, section berbasis konten tersedia |
+| 1.5   | 2026-11-30 | M3: identitas terkonfirmasi, panel status C1, Kontak Instagram dan lokasi |

@@ -712,7 +712,7 @@ Pengelompokan yang dapat dipakai: Spiritualitas, Persaudaraan, Pelayanan. Ini ad
 
 - Layout editorial dengan teks dan foto bergantian.
 - Jangan mengisi sejarah, visi, misi, atau kepengurusan dengan teks rekaan (lihat `TBD-D07`).
-- Jika materi belum tersedia, section tidak ditampilkan di produksi, atau ditandai sebagai materi belum siap di lingkungan pengembangan.
+- Jika sejarah, visi/misi, nilai, atau struktur belum disetujui, jangan membuat section kosong berulang. Tampilkan satu panel status materi yang menyebut bagian mana yang belum tersedia. Jangan mengisi panel dengan fakta rekaan. Logo besar tidak wajib; header sudah memuat logo.
 
 ### 9.3 Kegiatan — `/kegiatan/`
 
