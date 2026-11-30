@@ -16,7 +16,7 @@ export const HOME_CONTENT = {
   intro: {
     eyebrow: "Tentang komunitas",
     title: "Komunitas orang muda Katolik di Putussibau",
-    body: "OMK Santo Yohanes Berchmans adalah komunitas orang muda Katolik di Putussibau, Kapuas Hulu. Website ini menjadi ruang informasi kegiatan, dokumentasi, dan karya komunitas.",
+    body: "Website ini menjadi ruang informasi kegiatan, dokumentasi, dan karya komunitas.",
     link: { label: "Baca Tentang Kami", href: "/tentang-kami/" },
   },
   closing: {

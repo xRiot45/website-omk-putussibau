@@ -15,7 +15,7 @@ const variants = {
   primary:
     "bg-omk-green text-white hover:bg-omk-green-dark focus-visible:outline-omk-green",
   secondary:
-    "border border-omk-green bg-transparent text-omk-green hover:bg-surface-green focus-visible:outline-omk-green",
+    "border border-omk-green bg-transparent text-omk-green hover:border-omk-green-dark hover:bg-surface-green hover:text-omk-green-dark focus-visible:outline-omk-green",
   accent:
     "bg-omk-yellow text-omk-green-deep hover:bg-omk-yellow/90 focus-visible:outline-white",
 };

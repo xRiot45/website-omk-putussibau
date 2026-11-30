@@ -31,13 +31,14 @@ export function HomeHero() {
             </div>
           </div>
 
-          <div className="relative aspect-[700/475] overflow-hidden rounded-lg border border-border bg-surface">
+          <div className="relative mx-auto aspect-[700/475] w-full max-w-2xl overflow-hidden rounded-lg border border-border bg-surface lg:max-w-none">
             <Image
               src={hero.image.src}
               alt={hero.image.alt}
               width={hero.image.width}
               height={hero.image.height}
-              priority
+              loading="eager"
+              fetchPriority="high"
               sizes="(min-width: 1024px) 42vw, 100vw"
               className="h-full w-full object-cover"
             />

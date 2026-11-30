@@ -56,14 +56,14 @@ export function SiteFooter() {
             Foto beranda:{" "}
             <a
               href="https://commons.wikimedia.org/wiki/File:Kapuas_Bridge_Putussibau.jpg"
-              className="underline underline-offset-4 hover:text-omk-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-omk-yellow"
+              className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-omk-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-omk-yellow"
             >
               Lookmie
             </a>
             ,{" "}
             <a
               href="https://creativecommons.org/licenses/by-sa/3.0/"
-              className="underline underline-offset-4 hover:text-omk-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-omk-yellow"
+              className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-omk-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-omk-yellow"
             >
               CC BY-SA 3.0
             </a>
