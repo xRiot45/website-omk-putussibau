@@ -15,7 +15,7 @@ export default function KontakPage() {
       <PageIntro
         eyebrow="Kontak"
         title="Hubungi Kami"
-        lead="Hubungi OMK Santo Yohanes Berchmans melalui kanal resmi komunitas."
+        lead={`Ikuti kabar kegiatan dan sapa ${ORGANIZATION.name} melalui Instagram resmi komunitas.`}
       />
 
       <section className="border-t border-border py-12 sm:py-16">
@@ -29,8 +29,7 @@ export default function KontakPage() {
                 {ORGANIZATION.instagram.handle}
               </p>
               <p className="mt-3 max-w-md text-body-md text-foreground">
-                Kabar kegiatan dan dokumentasi terbaru dibagikan melalui
-                Instagram resmi OMK Putussibau.
+                Sapa kami dan ikuti dokumentasi kegiatan melalui akun resmi ini.
               </p>
               <div className="mt-6">
                 <ButtonLink href={ORGANIZATION.instagram.url} variant="primary">

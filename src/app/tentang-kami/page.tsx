@@ -26,19 +26,19 @@ export default function TentangKamiPage() {
             </h2>
 
             <dl className="divide-y divide-border border-t border-border lg:border-t-0">
-              <div className="grid gap-1 py-4 sm:grid-cols-[8rem_minmax(0,1fr)]">
+              <div className="grid items-center gap-1 py-4 sm:grid-cols-[8rem_minmax(0,1fr)]">
                 <dt className="text-body-sm font-medium text-muted">Nama</dt>
                 <dd className="text-body-md text-foreground">
                   {ORGANIZATION.name}
                 </dd>
               </div>
-              <div className="grid gap-1 py-4 sm:grid-cols-[8rem_minmax(0,1fr)]">
+              <div className="grid items-center gap-1 py-4 sm:grid-cols-[8rem_minmax(0,1fr)]">
                 <dt className="text-body-sm font-medium text-muted">Lokasi</dt>
                 <dd className="text-body-md text-foreground">
                   {ORGANIZATION.location}
                 </dd>
               </div>
-              <div className="grid gap-1 py-4 sm:grid-cols-[8rem_minmax(0,1fr)]">
+              <div className="grid items-center gap-1 py-4 sm:grid-cols-[8rem_minmax(0,1fr)]">
                 <dt className="text-body-sm font-medium text-muted">
                   Instagram
                 </dt>
@@ -63,8 +63,8 @@ export default function TentangKamiPage() {
               Materi komunitas
             </h2>
             <p className="mt-3 text-body-md text-foreground">
-              Sejarah, visi dan misi, serta struktur pengurus belum tersedia
-              untuk publikasi.
+              Sejarah, makna nama Santo Yohanes Berchmans, visi dan misi, nilai
+              komunitas, serta struktur pengurus belum tersedia untuk publikasi.
             </p>
             <p className="mt-4">
               <TextLink

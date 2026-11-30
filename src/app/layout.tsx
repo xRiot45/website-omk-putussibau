@@ -4,6 +4,7 @@ import { DM_Serif_Display, Inter } from "next/font/google";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SkipLink } from "@/components/ui/skip-link";
+import { ORGANIZATION } from "@/data/organization";
 import { getSiteUrl } from "@/lib/site";
 
 import "./globals.css";
@@ -24,11 +25,10 @@ const dmSerif = DM_Serif_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "OMK Santo Yohanes Berchmans Putussibau",
-    template: "%s | OMK Santo Yohanes Berchmans",
+    default: `${ORGANIZATION.name} Putussibau`,
+    template: `%s | ${ORGANIZATION.name}`,
   },
-  description:
-    "Website komunitas OMK Santo Yohanes Berchmans Putussibau, Kapuas Hulu, Kalimantan Barat.",
+  description: `Website komunitas ${ORGANIZATION.name}, ${ORGANIZATION.shortLocation}.`,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
