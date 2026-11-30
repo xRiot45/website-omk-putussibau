@@ -31,8 +31,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="id" className={`${inter.variable} ${dmSerif.variable} h-full`}>
-      <body className="min-h-full bg-background font-sans text-foreground antialiased">
-        {children}
+      <body className="flex min-h-full flex-col bg-background font-sans text-foreground antialiased">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-omk-green"
+        >
+          {children}
+        </main>
       </body>
     </html>
   );
