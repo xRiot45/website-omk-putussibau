@@ -1,0 +1,118 @@
+"use client";
+
+import { Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+
+import { BrandMark } from "@/components/layout/brand-mark";
+import { NavLinks } from "@/components/layout/nav-links";
+import { Container } from "@/components/ui/container";
+import { IconButton } from "@/components/ui/icon-button";
+import { TextLink } from "@/components/ui/text-link";
+
+const TRIGGER_ID = "mobile-menu-trigger";
+
+export function MobileMenu() {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+
+  function openMenu() {
+    dialogRef.current?.showModal();
+    setOpen(true);
+  }
+
+  function closeMenu() {
+    dialogRef.current?.close();
+  }
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+
+    if (!dialog) return;
+
+    const handleClose = () => {
+      setOpen(false);
+      document.getElementById(TRIGGER_ID)?.focus();
+    };
+
+    dialog.addEventListener("close", handleClose);
+    return () => dialog.removeEventListener("close", handleClose);
+  }, []);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const handleDesktop = () => {
+      if (desktop.matches) {
+        dialogRef.current?.close();
+      }
+    };
+
+    desktop.addEventListener("change", handleDesktop);
+    return () => desktop.removeEventListener("change", handleDesktop);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
+
+  return (
+    <>
+      <button
+        id={TRIGGER_ID}
+        type="button"
+        aria-expanded={open}
+        aria-controls="mobile-menu"
+        onClick={openMenu}
+        className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-surface px-3 text-sm font-semibold text-foreground transition-[transform,background-color] duration-150 ease-out hover:bg-surface-soft active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-omk-green lg:hidden"
+      >
+        Menu
+        <Menu aria-hidden="true" className="size-5" />
+      </button>
+
+      <dialog
+        ref={dialogRef}
+        id="mobile-menu"
+        aria-labelledby="mobile-menu-title"
+        className="m-0 h-dvh max-h-none w-full max-w-none border-0 bg-background p-0 text-foreground backdrop:bg-omk-green-deep/50 lg:hidden"
+      >
+        <div className="flex min-h-dvh flex-col">
+          <div className="border-b border-border bg-surface">
+            <Container>
+              <div className="flex min-h-16 items-center justify-between gap-4 py-3">
+                <BrandMark onNavigate={closeMenu} />
+                <IconButton label="Tutup menu" onClick={closeMenu}>
+                  <X aria-hidden="true" className="size-5" />
+                </IconButton>
+              </div>
+            </Container>
+          </div>
+
+          <Container>
+            <div className="py-6">
+              <h2 id="mobile-menu-title" className="sr-only">
+                Menu
+              </h2>
+              <NavLinks variant="mobile" onNavigate={closeMenu} />
+            </div>
+          </Container>
+
+          <div className="mt-auto border-t border-border">
+            <Container>
+              <div className="py-6">
+                <TextLink href="https://www.instagram.com/omkputussibau/">
+                  Instagram OMK Putussibau
+                </TextLink>
+              </div>
+            </Container>
+          </div>
+        </div>
+      </dialog>
+    </>
+  );
+}

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { DM_Serif_Display, Inter } from "next/font/google";
 
+import { SiteHeader } from "@/components/layout/site-header";
+import { SkipLink } from "@/components/ui/skip-link";
 import { getSiteUrl } from "@/lib/site";
 
 import "./globals.css";
@@ -32,6 +34,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="id" className={`${inter.variable} ${dmSerif.variable} h-full`}>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground antialiased">
+        <SkipLink />
+        <SiteHeader />
         <main
           id="main-content"
           tabIndex={-1}
