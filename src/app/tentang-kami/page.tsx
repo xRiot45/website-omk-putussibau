@@ -43,7 +43,10 @@ export default function TentangKamiPage() {
                   Instagram
                 </dt>
                 <dd className="text-body-md text-foreground">
-                  <TextLink href={ORGANIZATION.instagram.url}>
+                  <TextLink
+                    href={ORGANIZATION.instagram.url}
+                    className="inline-flex min-h-11 items-center"
+                  >
                     {ORGANIZATION.instagram.handle}
                   </TextLink>
                 </dd>
