@@ -24,4 +24,10 @@ describe("getSiteUrl", () => {
   test("falls back to localhost", () => {
     expect(getSiteUrl({})).toBe("http://localhost:3000");
   });
+
+  test("fails fast on Vercel when no site URL is available", () => {
+    expect(() => getSiteUrl({ VERCEL: "1" })).toThrow(
+      "NEXT_PUBLIC_SITE_URL or VERCEL_PROJECT_PRODUCTION_URL is required on Vercel",
+    );
+  });
 });

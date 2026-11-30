@@ -13,5 +13,11 @@ export function getSiteUrl(env: SiteEnv = process.env): string {
     return `https://${vercelHost}`;
   }
 
+  if (env.VERCEL === "1") {
+    throw new Error(
+      "NEXT_PUBLIC_SITE_URL or VERCEL_PROJECT_PRODUCTION_URL is required on Vercel",
+    );
+  }
+
   return LOCAL_SITE_URL;
 }

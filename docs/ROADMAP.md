@@ -1,7 +1,7 @@
 ---
 project: Website OMK Santo Yohanes Berchmans Putussibau
 doc_type: Roadmap Pengerjaan dan Peluncuran
-version: "1.2"
+version: "1.3"
 status: Disetujui
 language: id
 companion_docs: [PRD.md, DESIGN.md]
@@ -44,6 +44,10 @@ Teknis   M0 ── M1 ── M2 ── M3 ── M4 ── M5 ── M6 ── M
 | RM-013 | PRD perlu revisi sebelum route spiritualitas detail diimplementasikan     | Dokumen |
 | RM-014 | Validator konten `check:content` dibuat di M4, bukan M0                   | Diskusi |
 | RM-015 | Preview dan uji Vercel dipindahkan ke M7; M0 ditutup dengan verifikasi static server lokal | Diskusi |
+| RM-016 | M1 memakai tujuh route stub agar seluruh tautan nav memiliki tujuan | Diskusi |
+| RM-017 | M1 hanya membuat komponen yang dipakai; Button penuh, Badge, dan SectionHeading ditunda | Diskusi |
+| RM-018 | Header statis tanpa CTA; menu mobile memakai dialog layar penuh | Diskusi |
+| RM-019 | Token `muted` diubah ke `#6B756B` agar lolos WCAG AA | Teknis |
 
 ## 2. Kondisi Awal Repositori
 
@@ -151,19 +155,20 @@ Skala estimasi: **S** = satu sesi fokus, **M** = beberapa sesi, **L** = pekerjaa
 
 **Pekerjaan:**
 
-- Komponen internal: `Container`, `Button`, `Link`, `Badge`, `SectionHeading`, `EmptyState`, `SkipLink`.
+- Komponen yang dipakai shell: `Container`, `TextLink`, `PagePlaceholder`, `IconButton`, `SkipLink`; `Button` penuh, `Badge`, dan `SectionHeading` ditunda ke milestone yang memakainya.
 - Navbar desktop dan menu mobile dengan `aria-expanded`, `aria-controls`, Escape, fokus terkelola, dan penutupan saat navigasi.
 - Footer hijau gelap sesuai DESIGN.
 - Logo PNG dipakai apa adanya; ajukan SVG resmi dan favicon simbol.
 - Pasang Lucide React untuk ikon.
 - State hover, focus-visible, active, disabled; baseline `prefers-reduced-motion`.
 - Layout shell: header, main, footer, skip link.
+- Tujuh route stub dengan empty state jujur agar nav tidak menuju 404.
 
 **Gate selesai:**
 
-- Navigasi menjangkau tujuh halaman utama dan aktif sesuai route.
-- Menu mobile dapat dibuka dan ditutup dengan keyboard.
-- Tidak ada overflow horizontal pada 360, 390, 768, 1024, 1280, dan 1440px.
+- Tujuh route utama ada sebagai stub jujur dan seluruh tautan nav menuju halaman yang ada.
+- Menu mobile dapat dibuka dan ditutup dengan keyboard, Escape, dan tombol tutup; fokus kembali ke pemicu.
+- Tidak ada overflow horizontal pada 320, 360, 390, 768, 1024, 1280, dan 1440px.
 - Logo tidak diubah proporsi atau warnanya.
 - Semua kontrol memiliki accessible name.
 
@@ -505,3 +510,4 @@ Tidak dijadwalkan. Masing-masing memerlukan revisi PRD dan bukti kebutuhan.
 | 1.0   | 2026-11-30 | Versi awal disetujui, berdasarkan PRD v1.0, DESIGN v1.0, dan keputusan diskusi |
 | 1.1   | 2026-11-30 | Validator konten dipindahkan ke M4; gate M0 memakai `bun test`              |
 | 1.2   | 2026-11-30 | M0 selesai dengan verifikasi lokal; preview Vercel dipindahkan ke M7        |
+| 1.3   | 2026-11-30 | M1: route stub, header statis, dialog mobile, scope komponen, token muted AA |

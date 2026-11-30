@@ -189,7 +189,7 @@ Bentuk, proporsi, susunan simbol, dan warna logo **tidak boleh diubah** saat dig
 | `surface-soft`  | `#F2F4ED` | Section alternatif        |
 | `surface-green` | `#EAF1E8` | Highlight lembut          |
 | `foreground`    | `#263426` | Teks utama                |
-| `muted`         | `#707A70` | Teks sekunder             |
+| `muted`         | `#6B756B` | Teks sekunder             |
 | `border`        | `#E2E8DE` | Border dan divider        |
 | `border-strong` | `#C8D3C5` | Border dengan penekanan   |
 | `white`         | `#FFFFFF` | Teks pada latar gelap     |
@@ -929,7 +929,7 @@ Struktur ini rekomendasi awal. Penyesuaian nama folder diperbolehkan selama pemi
   --color-surface-soft: #F2F4ED;
   --color-surface-green: #EAF1E8;
   --color-foreground: #263426;
-  --color-muted: #707A70;
+  --color-muted: #6B756B;
   --color-border: #E2E8DE;
 
   --font-display: "DM Serif Display", Georgia, serif;
