@@ -17,7 +17,7 @@ export default function NotFound() {
       <Container>
         <p className="text-sm tracking-[0.18em] text-gold">404</p>
         <h1 className="mt-5 max-w-3xl font-display text-display-xl font-light leading-[1.02]">
-          Halaman ini tidak ada di dalam cerita.
+          Halaman ini tidak ada.
         </h1>
         <p className="mt-6 max-w-xl text-body-lg leading-relaxed text-ivory/70">
           Tautan mungkin sudah berubah. Kembali ke landing untuk melanjutkan.

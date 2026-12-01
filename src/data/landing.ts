@@ -27,7 +27,7 @@ export const LANDING = {
     eyebrow: "Tentang",
     title: "Komunitas yang bertumbuh dari hal-hal sederhana.",
     body: [
-      "OMK Santo Yohanes Berchmans adalah ruang bagi orang muda Katolik di Putussibau untuk berjumpa, berdoa, dan bergerak bersama. Halaman ini adalah pratinjau desain; seluruh cerita di dalamnya adalah contoh.",
+      "OMK Santo Yohanes Berchmans adalah ruang bagi orang muda Katolik di Putussibau untuk berjumpa, berdoa, dan bergerak bersama. Halaman ini adalah pratinjau desain; seluruh isi di dalamnya adalah contoh.",
       "Kami membayangkan komunitas yang tidak takut bertanya, yang merawat persaudaraan, dan yang belajar melayani dari hal-hal kecil di sekitar.",
     ],
     pullQuote:
@@ -78,16 +78,6 @@ export const LANDING = {
     title: "Suasana yang menyimpan cerita.",
     lead: "Enam foto stok tanpa wajah, dipakai sebagai contoh arah visual.",
   },
-  stories: {
-    eyebrow: "Cerita",
-    title: "Catatan dari perjalanan bersama.",
-    lead: "Tiga artikel contoh dengan route detail yang berfungsi.",
-  },
-  reflections: {
-    eyebrow: "Renungan",
-    title: "Ruang untuk berhenti dan mendengar.",
-    lead: "Dua renungan contoh untuk menunjukkan pengalaman membaca yang tenang.",
-  },
   quote: {
     text: "Iman tidak tumbuh dalam ruang yang selalu terang. Ia bertumbuh di tengah pertanyaan, persaudaraan, dan langkah kecil yang setia.",
     label: "Kutipan contoh",
@@ -99,6 +89,6 @@ export const LANDING = {
     action: { label: "Buka Instagram", href: ORGANIZATION.instagram.url },
   },
   footer: {
-    note: "Situs pratinjau desain. Seluruh kegiatan, cerita, renungan, tanggal, dan foto stok adalah contoh, bukan publikasi resmi komunitas.",
+    note: "Situs pratinjau desain. Seluruh kegiatan, tanggal, dan foto stok adalah contoh, bukan publikasi resmi komunitas.",
   },
 } as const;

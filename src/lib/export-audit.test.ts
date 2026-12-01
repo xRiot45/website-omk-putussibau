@@ -60,4 +60,16 @@ describe("auditExport", () => {
       "berita/example/index.html: konten first paint disembunyikan opacity 0",
     );
   });
+
+  test("rejects removed route directories", () => {
+    const errors = auditExport({
+      html,
+      robots,
+      sitemapExists: false,
+      removedRouteDirs: ["berita", "spiritualitas"],
+    });
+
+    expect(errors).toContain("out/berita/ tidak boleh ada");
+    expect(errors).toContain("out/spiritualitas/ tidak boleh ada");
+  });
 });

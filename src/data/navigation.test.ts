@@ -12,4 +12,11 @@ describe("LANDING_NAV", () => {
       expect(item.label.length).toBeGreaterThan(0);
     }
   });
+
+  test("removes Cerita and Renungan anchors", () => {
+    const ids = LANDING_NAV.map((item) => item.id);
+
+    expect(ids).not.toContain("cerita");
+    expect(ids).not.toContain("renungan");
+  });
 });

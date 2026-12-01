@@ -7,6 +7,7 @@ export type ExportSnapshot = {
   html: readonly ExportHtmlFile[];
   robots: string;
   sitemapExists: boolean;
+  removedRouteDirs?: readonly string[];
 };
 
 const removedRoutes = [
@@ -23,6 +24,10 @@ export function auditExport(snapshot: ExportSnapshot): string[] {
 
   if (snapshot.sitemapExists) {
     errors.push("out/sitemap.xml tidak boleh ada");
+  }
+
+  for (const directory of snapshot.removedRouteDirs ?? []) {
+    errors.push(`out/${directory}/ tidak boleh ada`);
   }
 
   if (!/^User-Agent:\s*\*\s*$/m.test(snapshot.robots)) {

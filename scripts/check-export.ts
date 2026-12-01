@@ -22,8 +22,16 @@ const html: ExportHtmlFile[] = walk(outDir)
 const robotsPath = join(outDir, "robots.txt");
 const robots = existsSync(robotsPath) ? readFileSync(robotsPath, "utf8") : "";
 const sitemapExists = existsSync(join(outDir, "sitemap.xml"));
+const removedRouteDirs = ["berita", "spiritualitas"].filter((directory) =>
+  existsSync(join(outDir, directory)),
+);
 
-const errors = auditExport({ html, robots, sitemapExists });
+const errors = auditExport({
+  html,
+  robots,
+  sitemapExists,
+  removedRouteDirs,
+});
 
 if (errors.length > 0) {
   console.error("Export audit gagal:");
