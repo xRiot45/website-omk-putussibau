@@ -27,6 +27,7 @@ export default function Home() {
   const album = GALLERY_ALBUMS.find(
     (item) => item.slug === "galeri-kegiatan" && item.published,
   );
+  const galleryPhotos = album?.photos ?? [];
 
   return (
     <>
@@ -38,7 +39,7 @@ export default function Home() {
       <ActivitiesSection activities={activities} />
       {album ? <GallerySection album={album} /> : null}
       <QuoteSection />
-      <InstagramSection />
+      <InstagramSection photos={galleryPhotos.slice(0, 3)} />
     </>
   );
 }

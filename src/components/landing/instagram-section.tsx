@@ -4,11 +4,17 @@ import Image from "next/image";
 import { SectionHeading } from "@/components/landing/section-heading";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
+import type { GalleryPhoto } from "@/content/types";
 import { LANDING } from "@/data/landing";
 import { ORGANIZATION } from "@/data/organization";
-import { STOCK_IMAGES } from "@/data/stock-images";
 
-export function InstagramSection() {
+export function InstagramSection({
+  photos,
+}: {
+  photos: readonly GalleryPhoto[];
+}) {
+  const [leadPhoto, secondPhoto, thirdPhoto] = photos;
+
   return (
     <section id="instagram" className="bg-ivory py-24 lg:py-32">
       <Container>
@@ -34,35 +40,37 @@ export function InstagramSection() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 lg:col-span-7">
-            <div className="relative col-span-2 aspect-[16/9] overflow-hidden bg-forest">
-              <Image
-                src={STOCK_IMAGES.forestBridge.src}
-                alt={STOCK_IMAGES.forestBridge.alt}
-                fill
-                sizes="(min-width: 1024px) 58vw, 100vw"
-                className="object-cover"
-              />
+          {leadPhoto && secondPhoto && thirdPhoto ? (
+            <div className="grid grid-cols-2 gap-3 lg:col-span-7">
+              <div className="relative col-span-2 aspect-[16/9] overflow-hidden bg-forest">
+                <Image
+                  src={leadPhoto.src}
+                  alt={leadPhoto.alt}
+                  fill
+                  sizes="(min-width: 1024px) 58vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="relative aspect-square overflow-hidden bg-forest">
+                <Image
+                  src={secondPhoto.src}
+                  alt={secondPhoto.alt}
+                  fill
+                  sizes="(min-width: 1024px) 29vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="relative aspect-square overflow-hidden bg-forest">
+                <Image
+                  src={thirdPhoto.src}
+                  alt={thirdPhoto.alt}
+                  fill
+                  sizes="(min-width: 1024px) 29vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
-            <div className="relative aspect-square overflow-hidden bg-forest">
-              <Image
-                src={STOCK_IMAGES.lake.src}
-                alt={STOCK_IMAGES.lake.alt}
-                fill
-                sizes="(min-width: 1024px) 29vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="relative aspect-square overflow-hidden bg-forest">
-              <Image
-                src={STOCK_IMAGES.churchInterior.src}
-                alt={STOCK_IMAGES.churchInterior.alt}
-                fill
-                sizes="(min-width: 1024px) 29vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
+          ) : null}
         </div>
       </Container>
     </section>
