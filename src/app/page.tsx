@@ -1,25 +1,22 @@
 import type { Metadata } from "next";
 
+import { LandingHero } from "@/components/landing/landing-hero";
+import { ManifestoMarquee } from "@/components/landing/manifesto-marquee";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createPageMetadata({
   title: "OMK Santo Yohanes Berchmans Putussibau",
   description:
-    "Website komunitas OMK Santo Yohanes Berchmans, Putussibau, Kapuas Hulu.",
+    "Pratinjau desain landing OMK Santo Yohanes Berchmans Putussibau.",
   path: "/",
   absoluteTitle: true,
 });
 
-import { HomeClosingCta } from "@/components/home/home-closing-cta";
-import { HomeHero } from "@/components/home/home-hero";
-import { HomeIntro } from "@/components/home/home-intro";
-
 export default function Home() {
   return (
     <>
-      <HomeHero />
-      <HomeIntro />
-      <HomeClosingCta />
+      <LandingHero />
+      <ManifestoMarquee />
     </>
   );
 }

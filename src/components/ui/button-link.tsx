@@ -9,15 +9,15 @@ type ButtonLinkProps = {
 };
 
 const base =
-  "inline-flex min-h-11 items-center justify-center rounded-md px-5 text-sm font-semibold transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2";
+  "inline-flex min-h-12 items-center justify-center rounded-none px-6 text-xs font-semibold uppercase tracking-[0.12em] transition-colors duration-200 ease-out active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-4";
 
 const variants = {
   primary:
-    "bg-omk-green text-white hover:bg-omk-green-dark focus-visible:outline-omk-green",
+    "bg-gold text-forest hover:bg-gold-light focus-visible:outline-forest",
   secondary:
-    "border border-omk-green bg-transparent text-omk-green hover:border-omk-green-dark hover:bg-surface-green hover:text-omk-green-dark focus-visible:outline-omk-green",
+    "border border-ivory/60 bg-transparent text-ivory hover:bg-ivory/10 focus-visible:outline-gold-light",
   accent:
-    "bg-omk-yellow text-omk-green-deep hover:bg-omk-yellow/90 focus-visible:outline-white",
+    "bg-gold text-forest hover:bg-gold-light focus-visible:outline-forest",
 };
 
 export function ButtonLink({
