@@ -31,8 +31,20 @@ export const LANDING = {
       "Kami membayangkan komunitas yang tidak takut bertanya, yang merawat persaudaraan, dan yang belajar melayani dari hal-hal kecil di sekitar.",
     ],
     pullQuote:
-      "Iman tidak hanya diwarisi. Ia dirawat, dipertanyakan, dan dihidupkan bersama.",
+      "Apa pun yang kamu perbuat, perbuatlah dengan segenap hatimu seperti untuk Tuhan dan bukan untuk manusia.",
+    pullQuoteReference: "Kolose 3:23",
     note: "Konten contoh untuk pratinjau desain.",
+  },
+  visionMission: {
+    badge: "Konten contoh",
+    vision:
+      "Menjadi komunitas orang muda Katolik yang bertumbuh dalam iman, merawat persaudaraan, dan hadir bagi sesama di Putussibau.",
+    mission: [
+      "Menumbuhkan hidup doa dan kedekatan dengan Sabda Allah.",
+      "Membangun persaudaraan yang terbuka dan saling mendengarkan.",
+      "Melayani lingkungan sekitar melalui tindakan kecil yang konsisten.",
+    ],
+    note: "Contoh untuk pratinjau desain.",
   },
   values: {
     eyebrow: "Nilai",
@@ -79,8 +91,10 @@ export const LANDING = {
     lead: "Enam foto stok tanpa wajah, dipakai sebagai contoh arah visual.",
   },
   quote: {
-    text: "Iman tidak tumbuh dalam ruang yang selalu terang. Ia bertumbuh di tengah pertanyaan, persaudaraan, dan langkah kecil yang setia.",
-    label: "Kutipan contoh",
+    label: "Sabda untuk Orang Muda",
+    text: "Jangan seorangpun menganggap engkau rendah karena engkau muda. Jadilah teladan bagi orang-orang percaya, dalam perkataanmu, dalam tingkah lakumu, dalam kasihmu, dalam kesetiaanmu dan dalam kesucianmu.",
+    reference: "1 Timotius 4:12",
+    attribution: "Alkitab Deuterokanonika (TB), © Lembaga Alkitab Indonesia",
   },
   instagram: {
     eyebrow: "Instagram",
@@ -90,5 +104,7 @@ export const LANDING = {
   },
   footer: {
     note: "Situs pratinjau desain. Seluruh kegiatan, tanggal, dan foto stok adalah contoh, bukan publikasi resmi komunitas.",
+    bibleNote:
+      "Kutipan Alkitab: Alkitab Deuterokanonika (TB), © Lembaga Alkitab Indonesia.",
   },
 } as const;

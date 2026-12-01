@@ -2,6 +2,7 @@ import { ArrowUpRight, MapPin } from "lucide-react";
 
 import { SampleBadge } from "@/components/landing/sample-badge";
 import { SectionHeading } from "@/components/landing/section-heading";
+import { VisionMission } from "@/components/landing/vision-mission";
 import { ParallaxImage } from "@/components/motion/parallax-image";
 import { Container } from "@/components/ui/container";
 import { TextLink } from "@/components/ui/text-link";
@@ -41,6 +42,9 @@ export function AboutSection() {
 
             <blockquote className="mt-9 border-l border-gold pl-6 font-display text-2xl italic leading-snug text-forest-800">
               {LANDING.about.pullQuote}
+              <footer className="mt-3 font-sans text-sm not-italic text-muted">
+                {LANDING.about.pullQuoteReference}
+              </footer>
             </blockquote>
 
             <div className="mt-10 bg-forest p-7 text-ivory">
@@ -77,6 +81,8 @@ export function AboutSection() {
             </div>
           </div>
         </div>
+
+        <VisionMission />
       </Container>
     </section>
   );

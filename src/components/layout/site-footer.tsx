@@ -44,6 +44,9 @@ export function SiteFooter() {
             <p className="mt-8 max-w-xl text-sm leading-relaxed text-ivory/60">
               {LANDING.footer.note}
             </p>
+            <p className="mt-3 max-w-xl text-xs leading-relaxed text-ivory/50">
+              {LANDING.footer.bibleNote}
+            </p>
           </div>
 
           <nav aria-label="Navigasi footer" className="lg:col-span-6">

@@ -21,9 +21,15 @@ export function QuoteSection() {
             <p className="text-sm tracking-[0.16em] text-gold">
               {LANDING.quote.label}
             </p>
-            <blockquote className="mt-7 text-balance font-display text-display-xl font-light italic leading-[1.05] text-ivory">
+            <blockquote className="mt-7 text-balance font-display text-display-lg font-light italic leading-[1.05] text-ivory">
               {LANDING.quote.text}
             </blockquote>
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+              <cite className="not-italic text-gold">
+                {LANDING.quote.reference}
+              </cite>
+              <span className="text-ivory/55">{LANDING.quote.attribution}</span>
+            </div>
             <div aria-hidden="true" className="mt-8 h-px w-24 bg-gold" />
           </div>
         </Container>
