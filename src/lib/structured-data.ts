@@ -1,10 +1,5 @@
 import { ORGANIZATION } from "@/data/organization";
 
-type BreadcrumbItem = {
-  name: string;
-  path: string;
-};
-
 export function buildOrganizationJsonLd(
   siteUrl: string,
 ): Record<string, unknown> {
@@ -41,21 +36,5 @@ export function buildOrganizationJsonLd(
         },
       },
     ],
-  };
-}
-
-export function buildBreadcrumbJsonLd(
-  items: readonly BreadcrumbItem[],
-  siteUrl: string,
-): Record<string, unknown> {
-  return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.name,
-      item: new URL(item.path, siteUrl).toString(),
-    })),
   };
 }

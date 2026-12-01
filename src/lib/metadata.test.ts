@@ -6,8 +6,8 @@ const siteUrl = "https://omk.example.org";
 
 describe("absoluteUrl", () => {
   test("resolves a path against the site URL", () => {
-    expect(absoluteUrl("/berita/", siteUrl)).toBe(
-      "https://omk.example.org/berita/",
+    expect(absoluteUrl("/contoh/", siteUrl)).toBe(
+      "https://omk.example.org/contoh/",
     );
   });
 });
@@ -16,18 +16,18 @@ describe("createPageMetadata", () => {
   test("builds canonical, Open Graph, and Twitter metadata", () => {
     const metadata = createPageMetadata(
       {
-        title: "Berita",
+        title: "Halaman contoh",
         description: "Kabar komunitas.",
-        path: "/berita/",
+        path: "/contoh/",
       },
       siteUrl,
     );
 
     expect(metadata.alternates?.canonical).toBe(
-      "https://omk.example.org/berita/",
+      "https://omk.example.org/contoh/",
     );
     expect(metadata.openGraph).toMatchObject({
-      title: "Berita | OMK Santo Yohanes Berchmans",
+      title: "Halaman contoh | OMK Santo Yohanes Berchmans",
       type: "website",
       images: [
         {
@@ -47,7 +47,7 @@ describe("createPageMetadata", () => {
       {
         title: "Judul",
         description: "Ringkasan",
-        path: "/berita/judul/",
+        path: "/contoh/judul/",
         type: "article",
         publishedTime: "2026-12-01",
         authors: ["Penulis"],

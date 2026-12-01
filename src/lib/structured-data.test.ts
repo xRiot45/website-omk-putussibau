@@ -1,9 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
-import {
-  buildBreadcrumbJsonLd,
-  buildOrganizationJsonLd,
-} from "@/lib/structured-data";
+import { buildOrganizationJsonLd } from "@/lib/structured-data";
 
 const siteUrl = "https://omk.example.org";
 
@@ -29,26 +26,5 @@ describe("buildOrganizationJsonLd", () => {
     expect(address.addressRegion).toBe("Kalimantan Barat");
     expect(address.addressCountry).toBe("ID");
     expect(JSON.stringify(data)).not.toContain("Article");
-  });
-});
-
-describe("buildBreadcrumbJsonLd", () => {
-  test("emits absolute breadcrumb URLs with positions", () => {
-    const data = buildBreadcrumbJsonLd(
-      [
-        { name: "Beranda", path: "/" },
-        { name: "Berita", path: "/berita/" },
-        {
-          name: "Website komunitas sedang disiapkan",
-          path: "/berita/website-komunitas-sedang-disiapkan/",
-        },
-      ],
-      siteUrl,
-    );
-    const items = data.itemListElement as Array<Record<string, unknown>>;
-
-    expect(items[0]?.position).toBe(1);
-    expect(items[1]?.item).toBe("https://omk.example.org/berita/");
-    expect(items[2]?.name).toBe("Website komunitas sedang disiapkan");
   });
 });

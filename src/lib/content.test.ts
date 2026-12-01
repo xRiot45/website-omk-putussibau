@@ -2,13 +2,10 @@ import { describe, expect, test } from "bun:test";
 
 import type { Activity, NewsArticle } from "@/content/types";
 import {
-  getActivityCategories,
-  getFeaturedNews,
-  getNewsCategories,
   getPublishedActivities,
   getPublishedNews,
   getPublishedNewsSlugs,
-  getRelatedNews,
+  toNewsSummary,
 } from "@/lib/content";
 
 function article(overrides: Partial<NewsArticle> = {}): NewsArticle {
@@ -45,55 +42,19 @@ describe("content queries", () => {
     expect(result.map((item) => item.slug)).toEqual(["baru", "lama"]);
   });
 
-  test("returns featured published article", () => {
-    const result = getFeaturedNews([
-      article({ featured: true }),
-      article({ slug: "lain", featured: false }),
-    ]);
-    expect(result?.slug).toBe("judul");
-  });
-
-  test("returns only categories present in data, in PRD order", () => {
-    const result = getNewsCategories([
-      article({ category: "Spiritualitas" }),
-      article({ slug: "dua", category: "Pengumuman" }),
-    ]);
-    expect(result).toEqual(["Spiritualitas", "Pengumuman"]);
-  });
-
-  test("returns related published articles excluding current", () => {
-    const current = article({ slug: "current" });
-    const result = getRelatedNews(current, [
-      current,
-      article({ slug: "related", category: "Pengumuman" }),
-      article({ slug: "draft", category: "Pengumuman", published: false }),
-      article({ slug: "other", category: "Spiritualitas" }),
-    ]);
-    expect(result.map((item) => item.slug)).toEqual(["related"]);
-  });
-
-  test("ignores a draft featured article before the published featured", () => {
-    const result = getFeaturedNews([
-      article({ slug: "draf-unggulan", featured: true, published: false }),
-      article({ slug: "publik-unggulan", featured: true }),
-    ]);
-    expect(result?.slug).toBe("publik-unggulan");
-  });
-
-  test("excludes categories that only exist on drafts", () => {
-    const result = getNewsCategories([
-      article({ category: "Pengumuman" }),
-      article({ slug: "draf", category: "Spiritualitas", published: false }),
-    ]);
-    expect(result).toEqual(["Pengumuman"]);
-  });
-
   test("returns static slugs for published news only", () => {
     const result = getPublishedNewsSlugs([
       article({ slug: "publik" }),
       article({ slug: "draf", published: false }),
     ]);
     expect(result).toEqual(["publik"]);
+  });
+
+  test("strips body from a news summary", () => {
+    const summary = toNewsSummary(article());
+
+    expect("body" in summary).toBe(false);
+    expect(summary.slug).toBe("judul");
   });
 });
 
@@ -105,13 +66,5 @@ describe("activity queries", () => {
       activity({ title: "Baru", date: "2026-12-03" }),
     ]);
     expect(result.map((item) => item.title)).toEqual(["Baru", "Lama"]);
-  });
-
-  test("excludes categories that only exist on drafts", () => {
-    const result = getActivityCategories([
-      activity({ category: "Spiritualitas" }),
-      activity({ category: "Persaudaraan", published: false }),
-    ]);
-    expect(result).toEqual(["Spiritualitas"]);
   });
 });

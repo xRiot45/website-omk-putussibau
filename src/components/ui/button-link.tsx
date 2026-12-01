@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 type ButtonLinkProps = {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "secondary" | "accent";
+  variant?: "primary" | "secondary";
   className?: string;
 };
 
@@ -16,8 +16,6 @@ const variants = {
     "bg-gold text-forest hover:bg-gold-light focus-visible:outline-forest",
   secondary:
     "border border-ivory/60 bg-transparent text-ivory hover:bg-ivory/10 focus-visible:outline-gold-light",
-  accent:
-    "bg-gold text-forest hover:bg-gold-light focus-visible:outline-forest",
 };
 
 export function ButtonLink({
