@@ -51,9 +51,9 @@ File ini adalah potret historis, bukan foto stok. Crop dilakukan hanya lewat CSS
 
 ## OG Image
 
-| File | Deskripsi | Dipakai di |
-| --- | --- | --- |
-| `public/assets/og-default.jpg` | Gambar OG bawaan situs | Metadata Open Graph |
+| File | Deskripsi | Kredit | Sumber | Lisensi | Dipakai di |
+| --- | --- | --- | --- | --- | --- |
+| `public/assets/og-default.jpg` | Gambar OG bawaan situs, turunan foto Jembatan Kapuas | Lookmie | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kapuas_Bridge_Putussibau.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Metadata Open Graph |
 
 ## Kutipan Alkitab
 

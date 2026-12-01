@@ -4,6 +4,7 @@ import { join } from "node:path";
 
 import { ACTIVITIES } from "@/content/activities";
 import { GALLERY_ALBUMS } from "@/content/gallery";
+import { PHOTO_CREDITS } from "@/data/credits";
 import { STOCK_IMAGES } from "@/data/stock-images";
 
 const exists = (src: string) =>
@@ -44,6 +45,14 @@ describe("preview content", () => {
       expect(image.source.startsWith("https://")).toBe(true);
       expect(image.license.length).toBeGreaterThan(0);
     }
+  });
+
+  test("credits the OG image derivative", () => {
+    const credit = PHOTO_CREDITS.find((item) => item.name === "Lookmie");
+
+    expect(credit?.license).toBe("CC BY-SA 3.0");
+    expect(credit?.source).toContain("Kapuas_Bridge_Putussibau");
+    expect(exists("/assets/og-default.jpg")).toBe(true);
   });
 
   test("has the Saint John Berchmans portrait", () => {
