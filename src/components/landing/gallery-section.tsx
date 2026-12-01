@@ -36,11 +36,7 @@ export function GallerySection({ album }: { album: GalleryAlbum }) {
     <section id="galeri" className="bg-forest py-24 text-ivory lg:py-32">
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading
-            tone="dark"
-            title={LANDING.gallery.title}
-            lead={LANDING.gallery.lead}
-          />
+          <SectionHeading tone="dark" title={LANDING.gallery.title} />
           <SampleBadge tone="dark" />
         </div>
 

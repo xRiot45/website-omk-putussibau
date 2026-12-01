@@ -25,7 +25,7 @@ export const metadata: Metadata = createPageMetadata({
 export default function Home() {
   const activities = getPublishedActivities(ACTIVITIES);
   const album = GALLERY_ALBUMS.find(
-    (item) => item.slug === "galeri-contoh" && item.published,
+    (item) => item.slug === "galeri-kegiatan" && item.published,
   );
 
   return (

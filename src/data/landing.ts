@@ -118,7 +118,6 @@ export const LANDING = {
   gallery: {
     eyebrow: "Galeri",
     title: "Suasana yang menyimpan cerita.",
-    lead: "Enam foto stok tanpa wajah, dipakai sebagai contoh arah visual.",
   },
   quote: {
     label: "Sabda untuk Orang Muda",

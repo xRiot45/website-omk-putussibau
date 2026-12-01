@@ -10,9 +10,21 @@ const exists = (src: string) =>
   existsSync(join(process.cwd(), "public", src.replace(/^\//, "")));
 
 describe("preview content", () => {
-  test("has three activities and six gallery photos", () => {
-    expect(ACTIVITIES.filter((item) => item.published)).toHaveLength(3);
-    expect(GALLERY_ALBUMS.flatMap((album) => album.photos)).toHaveLength(6);
+  test("has the real gallery album", () => {
+    const album = GALLERY_ALBUMS[0];
+    const ids = Array.from(
+      { length: 17 },
+      (_, index) => `galeri-${String(index + 1).padStart(2, "0")}`,
+    );
+
+    expect(GALLERY_ALBUMS).toHaveLength(1);
+    expect(album.title).toBe("Galeri Kegiatan");
+    expect(album.slug).toBe("galeri-kegiatan");
+    expect(album.photos).toHaveLength(17);
+    expect(album.photos.map((photo) => photo.id)).toEqual(ids);
+    expect(album.photos.every((photo) => photo.consent)).toBe(true);
+    expect(album.photos[10]).toMatchObject({ width: 1000, height: 1500 });
+    expect(album.photos[14]).toMatchObject({ width: 1000, height: 1500 });
   });
 
   test("has every referenced content image on disk", () => {
