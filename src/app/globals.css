@@ -8,6 +8,15 @@
   --color-omk-red: #d40000;
   --color-omk-blue: #0647ca;
   --color-omk-brown: #98500e;
+  --color-forest: #071c10;
+  --color-forest-800: #123d19;
+  --color-forest-700: #1b5226;
+  --color-ivory: #f7f2e7;
+  --color-paper: #fcfaf4;
+  --color-gold: #c6a15b;
+  --color-gold-light: #e8c879;
+  --color-ink: #1b241c;
+  --color-line: #d8cdb8;
   --color-background: #fcfcf8;
   --color-surface: #ffffff;
   --color-surface-soft: #f2f4ed;
@@ -17,12 +26,15 @@
   --color-border: #e2e8de;
   --color-border-strong: #c8d3c5;
   --color-white: #ffffff;
-  --font-display: var(--font-dm-serif), Georgia, serif;
-  --font-sans: var(--font-inter), Arial, sans-serif;
-  --text-display-xl: clamp(2.75rem, 6vw, 4rem);
-  --text-display-xl--line-height: 1.05;
-  --text-display-lg: clamp(2.25rem, 4.5vw, 3.25rem);
-  --text-display-lg--line-height: 1.1;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-manrope), Arial, sans-serif;
+  --text-display-hero: clamp(2.75rem, 7vw, 6rem);
+  --text-display-hero--line-height: 0.98;
+  --text-display-hero--letter-spacing: -0.035em;
+  --text-display-xl: clamp(2.5rem, 5vw, 4.5rem);
+  --text-display-xl--line-height: 1.02;
+  --text-display-lg: clamp(2.1rem, 4vw, 3.5rem);
+  --text-display-lg--line-height: 1.08;
   --text-heading-xl: clamp(2rem, 4vw, 2.5rem);
   --text-heading-xl--line-height: 1.15;
   --text-heading-lg: clamp(1.5rem, 3vw, 2rem);
@@ -47,13 +59,38 @@
   --radius-card: 1rem;
   --radius-panel: 1.5rem;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --animate-marquee: marquee 28s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    background: var(--color-background);
-    color: var(--color-foreground);
+    background: var(--color-paper);
+    color: var(--color-ink);
     font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  section[id],
+  footer[id] {
+    scroll-margin-top: 7rem;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-forest);
   }
 
   button:not(:disabled),

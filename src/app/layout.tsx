@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { DM_Serif_Display, Inter } from "next/font/google";
+import { Fraunces, Manrope } from "next/font/google";
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { MotionProvider } from "@/components/motion/motion-provider";
 import { JsonLd } from "@/components/seo/json-ld";
 import { SkipLink } from "@/components/ui/skip-link";
 import { ORGANIZATION } from "@/data/organization";
@@ -11,16 +12,17 @@ import { buildOrganizationJsonLd } from "@/lib/structured-data";
 
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
   display: "swap",
 });
 
-const dmSerif = DM_Serif_Display({
-  variable: "--font-dm-serif",
-  weight: "400",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
   display: "swap",
 });
 
@@ -31,23 +33,32 @@ export const metadata: Metadata = {
     template: `%s | ${ORGANIZATION.name}`,
   },
   description: `Website komunitas ${ORGANIZATION.name}, ${ORGANIZATION.shortLocation}.`,
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id" className={`${inter.variable} ${dmSerif.variable} h-full`}>
+    <html
+      lang="id"
+      className={`${manrope.variable} ${fraunces.variable} h-full`}
+    >
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground antialiased">
-        <SkipLink />
-        <SiteHeader />
-        <main
-          id="main-content"
-          tabIndex={-1}
-          className="flex-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-omk-green"
-        >
-          {children}
-        </main>
-        <JsonLd data={buildOrganizationJsonLd(getSiteUrl())} />
-        <SiteFooter />
+        <MotionProvider>
+          <SkipLink />
+          <SiteHeader />
+          <main
+            id="main-content"
+            tabIndex={-1}
+            className="flex-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-omk-green"
+          >
+            {children}
+          </main>
+          <JsonLd data={buildOrganizationJsonLd(getSiteUrl())} />
+          <SiteFooter />
+        </MotionProvider>
       </body>
     </html>
   );

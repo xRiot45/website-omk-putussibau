@@ -62,6 +62,15 @@ describe("createPageMetadata", () => {
     });
   });
 
+  test("marks every generated page as noindex and nofollow", () => {
+    const metadata = createPageMetadata(
+      { title: "Pratinjau", description: "Konten contoh.", path: "/" },
+      siteUrl,
+    );
+
+    expect(metadata.robots).toEqual({ index: false, follow: false });
+  });
+
   test("supports an absolute home title", () => {
     const metadata = createPageMetadata(
       {
