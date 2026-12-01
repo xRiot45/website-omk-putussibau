@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-import { PagePlaceholder } from "@/components/ui/page-placeholder";
+import { ButtonLink } from "@/components/ui/button-link";
+import { Container } from "@/components/ui/container";
 
 export const metadata: Metadata = {
   title: "Halaman tidak ditemukan",
@@ -12,10 +13,21 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <PagePlaceholder
-      title="Halaman tidak ditemukan"
-      message="Halaman yang Anda cari tidak tersedia atau sudah dipindahkan."
-      action={{ label: "Kembali ke Beranda", href: "/" }}
-    />
+    <section className="flex min-h-[80svh] items-center bg-forest pb-24 pt-36 text-ivory">
+      <Container>
+        <p className="text-sm tracking-[0.18em] text-gold">404</p>
+        <h1 className="mt-5 max-w-3xl font-display text-display-xl font-light leading-[1.02]">
+          Halaman ini tidak ada di dalam cerita.
+        </h1>
+        <p className="mt-6 max-w-xl text-body-lg leading-relaxed text-ivory/70">
+          Tautan mungkin sudah berubah. Kembali ke landing untuk melanjutkan.
+        </p>
+        <div className="mt-9">
+          <ButtonLink href="/" variant="primary">
+            Kembali ke Beranda
+          </ButtonLink>
+        </div>
+      </Container>
+    </section>
   );
 }

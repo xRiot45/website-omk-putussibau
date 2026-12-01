@@ -11,6 +11,7 @@ import {
   validateNewsArticles,
   validateReflections,
 } from "../src/content/validate";
+import { STOCK_IMAGES } from "../src/data/stock-images";
 
 const assetExists = (src: string) =>
   existsSync(join(process.cwd(), "public", src.replace(/^\//, "")));
@@ -21,6 +22,12 @@ const errors = [
   ...validateGallery(GALLERY_ALBUMS, { assetExists }),
   ...validateReflections(REFLECTIONS, { assetExists }),
 ];
+
+for (const [key, image] of Object.entries(STOCK_IMAGES)) {
+  if (!assetExists(image.src)) {
+    errors.push(`Aset stok tidak ditemukan: ${key} (${image.src})`);
+  }
+}
 
 const reflectionDetailPage = join(
   process.cwd(),
