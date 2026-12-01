@@ -13,6 +13,8 @@ source_of_truth_for: kebutuhan produk (apa yang dibangun dan mengapa)
 
 # PRD — Website OMK Santo Yohanes Berchmans Putussibau
 
+> **Pratinjau Desain (M7):** konten contoh hanya diizinkan pada pratinjau `noindex`. Sebelum produksi, seluruh konten dummy harus diganti, label contoh dihapus, dan indexing diaktifkan kembali. Lihat `DESIGN-PREVIEW.md`.
+
 ## Daftar Isi
 
 0. [Ringkasan Cepat dan Instruksi untuk AI Agent](#0-ringkasan-cepat-dan-instruksi-untuk-ai-agent)

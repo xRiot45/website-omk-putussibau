@@ -1,7 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import type { ReactNode } from "react";
+
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion";
 
 type RevealProps = {
   children: ReactNode;
@@ -16,7 +18,7 @@ export function Reveal({
   delay = 0,
   y = 24,
 }: RevealProps) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
 
   return (
     <motion.div

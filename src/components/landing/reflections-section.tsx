@@ -53,7 +53,7 @@ export function ReflectionsSection({
                     <h3 className="mt-3 text-balance font-display text-3xl font-light leading-tight text-forest-800">
                       <Link
                         href={`/spiritualitas/${reflection.slug}/`}
-                        className="underline decoration-transparent underline-offset-[6px] transition-colors duration-200 hover:decoration-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
+                        className="inline py-1 underline decoration-transparent underline-offset-[6px] transition-colors duration-200 hover:decoration-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
                       >
                         {reflection.title}
                       </Link>

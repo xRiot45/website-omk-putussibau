@@ -543,3 +543,12 @@ Tidak dijadwalkan. Masing-masing memerlukan revisi PRD dan bukti kebutuhan.
 | 1.6   | 2026-12-01 | M4: model konten tervalidasi, satu pengumuman faktual, filter, detail berita statis |
 | 1.7   | 2026-12-01 | M5: model galeri dan renungan tervalidasi, lightbox native, empty state sampai C3, detail renungan ditunda |
 | 1.8   | 2026-12-01 | M6: metadata, canonical, OG, sitemap, robots, 404, JSON-LD, audit aksesibilitas dan performa |
+
+## 15. M7: Pratinjau Sinematik
+
+- Scope: landing satu halaman, 3 berita contoh, 2 renungan contoh, 404 baru.
+- Route lama dihapus; navigasi menjadi anchor.
+- Seluruh halaman `noindex, nofollow`; `robots.txt` menolak semua crawler; sitemap dihapus.
+- Framer Motion untuk hero, pinned activities, parallax gambar, dan quote reveal.
+- Mobile dan `prefers-reduced-motion` memakai layout stacked statis.
+- Sebelum peluncuran produksi: ganti semua konten contoh, hapus label pratinjau, aktifkan indexing, dan pulihkan metadata produksi.

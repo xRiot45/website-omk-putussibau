@@ -1,15 +1,11 @@
 "use client";
 
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import { useRef } from "react";
 
 import type { StockImage } from "@/data/stock-images";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion";
 
 type ParallaxImageProps = {
   image: StockImage;
@@ -27,7 +23,7 @@ export function ParallaxImage({
   strength = 48,
 }: ParallaxImageProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],

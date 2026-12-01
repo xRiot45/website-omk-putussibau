@@ -41,6 +41,21 @@
   }
 }
 
+@keyframes hero-image-in {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-image-in {
+    animation: hero-image-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

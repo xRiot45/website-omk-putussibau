@@ -13,7 +13,7 @@ export function BrandMark({ onNavigate }: BrandMarkProps) {
       href="/"
       onClick={onNavigate}
       aria-label={`${ORGANIZATION.name}, Beranda`}
-      className="flex min-w-0 items-center gap-3 text-ivory transition-colors duration-200 hover:text-gold-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-light"
+      className="flex min-h-11 min-w-0 items-center gap-3 text-ivory transition-colors duration-200 hover:text-gold-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-light"
     >
       <Image
         src="/assets/logo-128.png"

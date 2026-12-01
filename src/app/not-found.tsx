@@ -23,7 +23,11 @@ export default function NotFound() {
           Tautan mungkin sudah berubah. Kembali ke landing untuk melanjutkan.
         </p>
         <div className="mt-9">
-          <ButtonLink href="/" variant="primary">
+          <ButtonLink
+            href="/"
+            variant="primary"
+            className="ring-gold-light ring-offset-4 ring-offset-forest focus-visible:ring-2"
+          >
             Kembali ke Beranda
           </ButtonLink>
         </div>

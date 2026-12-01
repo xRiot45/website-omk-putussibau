@@ -1,8 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { ArrowDown } from "lucide-react";
-import { useRef } from "react";
 
 import { ParallaxImage } from "@/components/motion/parallax-image";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -10,6 +9,7 @@ import { Container } from "@/components/ui/container";
 import { LANDING } from "@/data/landing";
 import { ORGANIZATION } from "@/data/organization";
 import { STOCK_IMAGES } from "@/data/stock-images";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion";
 
 const container: Variants = {
   hidden: {},
@@ -28,20 +28,11 @@ const item: Variants = {
 };
 
 export function LandingHero() {
-  const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
 
   return (
-    <section
-      ref={ref}
-      className="relative min-h-[100svh] overflow-hidden bg-forest"
-    >
-      <motion.div
-        className="absolute inset-0"
-        initial={reduce ? false : { scale: 1.06 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
-      >
+    <section className="relative min-h-[100svh] overflow-hidden bg-forest">
+      <div className="hero-image-in absolute inset-0">
         <ParallaxImage
           image={STOCK_IMAGES.forestLight}
           sizes="100vw"
@@ -49,7 +40,7 @@ export function LandingHero() {
           strength={64}
           className="h-full w-full"
         />
-      </motion.div>
+      </div>
       <div className="absolute inset-0 bg-forest/55" />
       <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/35 to-forest/10" />
 
@@ -58,7 +49,7 @@ export function LandingHero() {
           <motion.div
             variants={container}
             initial={reduce ? false : "hidden"}
-            animate={reduce ? undefined : "show"}
+            animate="show"
             className="max-w-5xl"
           >
             <motion.h1

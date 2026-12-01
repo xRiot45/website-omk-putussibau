@@ -2,7 +2,7 @@
 project: Website OMK Santo Yohanes Berchmans Putussibau
 doc_type: Design System dan Spesifikasi UI
 version: "1.0"
-status: Draft spesifikasi desain
+status: Superseded untuk pratinjau oleh DESIGN-PREVIEW.md
 language: id
 parent_doc: PRD.md v1.0
 framework: Next.js App Router
@@ -13,6 +13,8 @@ source_of_truth_for: sistem visual, layout, komponen, interaksi, dan aturan UI
 ---
 
 # DESIGN — Website OMK Santo Yohanes Berchmans Putussibau
+
+> **Catatan pratinjau:** dokumen ini adalah sistem visual v1.0 untuk situs produksi. Untuk landing sinematik pratinjau, lihat `DESIGN-PREVIEW.md`. Dokumen ini dipertahankan sebagai riwayat dan tidak lagi menjadi sumber kebenaran visual untuk pratinjau.
 
 > Dokumen ini menerjemahkan kebutuhan produk di `PRD.md` menjadi arahan visual, sistem desain, tata letak halaman, perilaku responsif, dan spesifikasi interaksi. **Jika ada konflik kebutuhan produk, `PRD.md` menjadi sumber kebenaran.**
 
