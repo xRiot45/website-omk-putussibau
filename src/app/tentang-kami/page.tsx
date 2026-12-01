@@ -4,10 +4,14 @@ import { Container } from "@/components/ui/container";
 import { PageIntro } from "@/components/ui/page-intro";
 import { TextLink } from "@/components/ui/text-link";
 import { ORGANIZATION } from "@/data/organization";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Tentang Kami",
-};
+  description:
+    "Identitas, lokasi, dan kanal resmi OMK Santo Yohanes Berchmans Putussibau.",
+  path: "/tentang-kami/",
+});
 
 export default function TentangKamiPage() {
   return (

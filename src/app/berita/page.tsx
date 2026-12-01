@@ -11,10 +11,14 @@ import {
   getPublishedNews,
   toNewsSummary,
 } from "@/lib/content";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Berita",
-};
+  description:
+    "Kabar dan cerita kegiatan OMK Santo Yohanes Berchmans Putussibau.",
+  path: "/berita/",
+});
 
 export default function BeritaPage() {
   const articles = getPublishedNews(NEWS_ARTICLES);

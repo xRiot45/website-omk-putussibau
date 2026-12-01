@@ -6,10 +6,13 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { PageIntro } from "@/components/ui/page-intro";
 import { ACTIVITIES } from "@/content/activities";
 import { getActivityCategories, getPublishedActivities } from "@/lib/content";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Kegiatan",
-};
+  description: "Informasi kegiatan OMK Santo Yohanes Berchmans Putussibau.",
+  path: "/kegiatan/",
+});
 
 export default function KegiatanPage() {
   const activities = getPublishedActivities(ACTIVITIES);

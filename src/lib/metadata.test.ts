@@ -1,0 +1,83 @@
+import { describe, expect, test } from "bun:test";
+
+import { absoluteUrl, createPageMetadata } from "@/lib/metadata";
+
+const siteUrl = "https://omk.example.org";
+
+describe("absoluteUrl", () => {
+  test("resolves a path against the site URL", () => {
+    expect(absoluteUrl("/berita/", siteUrl)).toBe(
+      "https://omk.example.org/berita/",
+    );
+  });
+});
+
+describe("createPageMetadata", () => {
+  test("builds canonical, Open Graph, and Twitter metadata", () => {
+    const metadata = createPageMetadata(
+      {
+        title: "Berita",
+        description: "Kabar komunitas.",
+        path: "/berita/",
+      },
+      siteUrl,
+    );
+
+    expect(metadata.alternates?.canonical).toBe(
+      "https://omk.example.org/berita/",
+    );
+    expect(metadata.openGraph).toMatchObject({
+      title: "Berita | OMK Santo Yohanes Berchmans",
+      type: "website",
+      images: [
+        {
+          url: "https://omk.example.org/assets/og-default.jpg",
+          width: 1200,
+          height: 630,
+        },
+      ],
+    });
+    expect(metadata.twitter).toMatchObject({
+      card: "summary_large_image",
+    });
+  });
+
+  test("builds article metadata with published time and authors", () => {
+    const metadata = createPageMetadata(
+      {
+        title: "Judul",
+        description: "Ringkasan",
+        path: "/berita/judul/",
+        type: "article",
+        publishedTime: "2026-12-01",
+        authors: ["Penulis"],
+      },
+      siteUrl,
+    );
+
+    expect(metadata.openGraph).toMatchObject({
+      type: "article",
+      publishedTime: "2026-12-01",
+      authors: ["Penulis"],
+    });
+  });
+
+  test("supports an absolute home title", () => {
+    const metadata = createPageMetadata(
+      {
+        title: "OMK Santo Yohanes Berchmans Putussibau",
+        description: "Website komunitas.",
+        path: "/",
+        absoluteTitle: true,
+      },
+      siteUrl,
+    );
+
+    expect(metadata.title).toEqual({
+      absolute: "OMK Santo Yohanes Berchmans Putussibau",
+    });
+    expect(metadata.openGraph).toMatchObject({
+      title: "OMK Santo Yohanes Berchmans Putussibau",
+    });
+  });
+});

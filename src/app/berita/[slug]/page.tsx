@@ -16,6 +16,7 @@ import {
   toNewsSummary,
 } from "@/lib/content";
 import { formatDate } from "@/lib/date";
+import { createPageMetadata } from "@/lib/metadata";
 
 export const dynamicParams = false;
 
@@ -35,10 +36,14 @@ export async function generateMetadata({
 
   if (!article) return {};
 
-  return {
+  return createPageMetadata({
     title: article.title,
     description: article.excerpt,
-  };
+    path: `/berita/${article.slug}/`,
+    type: "article",
+    publishedTime: article.date,
+    authors: [article.author],
+  });
 }
 
 export default async function BeritaDetailPage({

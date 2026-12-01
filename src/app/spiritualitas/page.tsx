@@ -5,15 +5,19 @@ import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageIntro } from "@/components/ui/page-intro";
 import { REFLECTIONS } from "@/content/reflections";
+import { createPageMetadata } from "@/lib/metadata";
 import {
   getPublishedReflections,
   getReflectionCategories,
   toReflectionSummary,
 } from "@/lib/reflections";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Spiritualitas",
-};
+  description:
+    "Renungan, refleksi, dan inspirasi iman untuk orang muda Katolik.",
+  path: "/spiritualitas/",
+});
 
 export default function SpiritualitasPage() {
   const reflections = getPublishedReflections(REFLECTIONS);

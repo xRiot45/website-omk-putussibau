@@ -4,10 +4,14 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { PageIntro } from "@/components/ui/page-intro";
 import { ORGANIZATION } from "@/data/organization";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Kontak",
-};
+  description:
+    "Kanal Instagram resmi dan lokasi OMK Santo Yohanes Berchmans Putussibau.",
+  path: "/kontak/",
+});
 
 export default function KontakPage() {
   return (

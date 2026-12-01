@@ -6,10 +6,13 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { PageIntro } from "@/components/ui/page-intro";
 import { GALLERY_ALBUMS } from "@/content/gallery";
 import { getPublishedAlbums } from "@/lib/gallery";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Galeri",
-};
+  description: "Dokumentasi kegiatan OMK Santo Yohanes Berchmans Putussibau.",
+  path: "/galeri/",
+});
 
 export default function GaleriPage() {
   const albums = getPublishedAlbums(GALLERY_ALBUMS);
