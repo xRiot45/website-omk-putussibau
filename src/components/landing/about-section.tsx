@@ -43,7 +43,8 @@ export function AboutSection() {
             <blockquote className="mt-9 border-l border-gold pl-6 font-display text-2xl italic leading-snug text-forest-800">
               {LANDING.about.pullQuote}
               <footer className="mt-3 font-sans text-sm not-italic text-muted">
-                {LANDING.about.pullQuoteReference}
+                <p>{LANDING.about.pullQuoteReference}</p>
+                <p className="mt-1 text-xs">{LANDING.quote.attribution}</p>
               </footer>
             </blockquote>
 

@@ -120,7 +120,7 @@ export const STOCK_IMAGES = {
   },
   saintBerchmans: {
     src: "/assets/stock/saint-berchmans.webp",
-    alt: "Engraving Santo Yohanes Berchmans berlutut di depan altar sambil memegang salib.",
+    alt: "Ukiran Santo Yohanes Berchmans berlutut di dekat meja altar sambil memegang salib dan rosario, dengan tengkorak di depannya.",
     width: 960,
     height: 1379,
     credit: "Rijksmuseum",

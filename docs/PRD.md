@@ -312,6 +312,8 @@ Halaman `/wilayah/` hanya opsi pengembangan. Halaman ini dibuat hanya jika komun
 
 ### 6.5 Berita — `/berita/` dan `/berita/[slug]/`
 
+> **Status: ditunda.** Situs statis belum punya CMS/CRUD. Spesifikasi ini menjadi scope produksi setelah alur konten tersedia.
+
 **Tujuan:** menyediakan publikasi dan cerita kegiatan komunitas.
 
 **Fitur:**
@@ -352,6 +354,8 @@ Halaman `/wilayah/` hanya opsi pengembangan. Halaman ini dibuat hanya jika komun
 > **Privasi:** foto yang menampilkan anggota atau masyarakat harus dipublikasikan dengan memperhatikan persetujuan dan privasi pihak yang bersangkutan, terutama anak di bawah umur (lihat `TBD-007`).
 
 ### 6.7 Spiritualitas — `/spiritualitas/`
+
+> **Status: ditunda.** Situs statis belum punya CMS/CRUD. Spesifikasi ini menjadi scope produksi setelah alur konten tersedia.
 
 **Tujuan:** menyediakan konten pembinaan dan inspirasi iman.
 

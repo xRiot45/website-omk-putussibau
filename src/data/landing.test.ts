@@ -11,16 +11,19 @@ describe("Visi Misi dan kutipan Alkitab", () => {
 
   test("uses Kolose 3:23 in Tentang", () => {
     expect(LANDING.about.pullQuoteReference).toBe("Kolose 3:23");
-    expect(LANDING.about.pullQuote).toContain("segenap hatimu");
+    expect(LANDING.about.pullQuote).toBe(
+      "Apa pun juga yang kamu perbuat, perbuatlah dengan segenap hatimu seperti untuk Tuhan dan bukan untuk manusia.",
+    );
   });
 
   test("uses 1 Timotius 4:12 with Catholic Bible attribution", () => {
     expect(LANDING.quote.reference).toBe("1 Timotius 4:12");
-    expect(LANDING.quote.text).toContain(
-      "Jangan seorangpun menganggap engkau rendah",
+    expect(LANDING.quote.text).toBe(
+      "Jangan seorangpun menganggap engkau rendah karena engkau muda. Jadilah teladan bagi orang-orang percaya, dalam perkataanmu, dalam tingkah lakumu, dalam kasihmu, dalam kesetiaanmu dan dalam kesucianmu.",
     );
-    expect(LANDING.quote.attribution).toContain("Alkitab Deuterokanonika (TB)");
-    expect(LANDING.quote.attribution).toContain("Lembaga Alkitab Indonesia");
+    expect(LANDING.quote.attribution).toBe(
+      "Alkitab Deuterokanonika (TB), © Lembaga Alkitab Indonesia",
+    );
   });
 });
 

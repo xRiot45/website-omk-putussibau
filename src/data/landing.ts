@@ -27,11 +27,11 @@ export const LANDING = {
     eyebrow: "Tentang",
     title: "Komunitas yang bertumbuh dari hal-hal sederhana.",
     body: [
-      "OMK Santo Yohanes Berchmans adalah ruang bagi orang muda Katolik di Putussibau untuk berjumpa, berdoa, dan bergerak bersama. Halaman ini adalah pratinjau desain; seluruh isi di dalamnya adalah contoh.",
+      "OMK Santo Yohanes Berchmans adalah ruang bagi orang muda Katolik di Putussibau untuk berjumpa, berdoa, dan bergerak bersama. Halaman ini adalah pratinjau desain; seluruh kegiatan, tanggal, dan foto di dalamnya adalah contoh.",
       "Kami membayangkan komunitas yang tidak takut bertanya, yang merawat persaudaraan, dan yang belajar melayani dari hal-hal kecil di sekitar.",
     ],
     pullQuote:
-      "Apa pun yang kamu perbuat, perbuatlah dengan segenap hatimu seperti untuk Tuhan dan bukan untuk manusia.",
+      "Apa pun juga yang kamu perbuat, perbuatlah dengan segenap hatimu seperti untuk Tuhan dan bukan untuk manusia.",
     pullQuoteReference: "Kolose 3:23",
     note: "Konten contoh untuk pratinjau desain.",
   },

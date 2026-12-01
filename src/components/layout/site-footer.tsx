@@ -73,7 +73,7 @@ export function SiteFooter() {
             © {year} {ORGANIZATION.name}
           </p>
           <p className="max-w-2xl leading-relaxed">
-            Foto:{" "}
+            Kredit gambar:{" "}
             {PHOTO_CREDITS.map((credit, index) => (
               <span key={credit.name}>
                 {index > 0 ? ", " : null}

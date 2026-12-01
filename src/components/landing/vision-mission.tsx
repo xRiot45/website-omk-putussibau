@@ -8,7 +8,7 @@ export function VisionMission() {
         <h3 className="font-display text-3xl font-light text-ivory">
           Visi &amp; Misi
         </h3>
-        <SampleBadge tone="dark" />
+        <SampleBadge tone="dark" label={LANDING.visionMission.badge} />
       </div>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-14">

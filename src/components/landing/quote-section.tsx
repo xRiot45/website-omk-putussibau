@@ -28,7 +28,7 @@ export function QuoteSection() {
               <cite className="not-italic text-gold">
                 {LANDING.quote.reference}
               </cite>
-              <span className="text-ivory/55">{LANDING.quote.attribution}</span>
+              <span className="text-ivory/70">{LANDING.quote.attribution}</span>
             </div>
             <div aria-hidden="true" className="mt-8 h-px w-24 bg-gold" />
           </div>

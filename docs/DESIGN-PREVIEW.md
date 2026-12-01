@@ -47,7 +47,7 @@ Aturan:
 
 ## 3. Tipografi
 
-- Display: **Fraunces**, weight 300/400, normal dan italic. Italic hanya untuk kata aksen di hero, kutipan, dan statement Visi.
+- Display: **Fraunces**, weight 300/400, normal dan italic. Italic hanya untuk kata aksen di hero, kutipan, statement Visi, dan refleksi Santo.
 - Body/UI: **Manrope**, weight 400/600.
 - H1: `clamp(2.75rem, 7vw, 6rem)`, line-height `0.98`, tracking `-0.035em`.
 - H2 section: `clamp(2.1rem, 4vw, 3.5rem)`, line-height `1.08`.
@@ -81,7 +81,7 @@ INSTAGRAM mosaic dan CTA
 FOOTER
 ```
 
-Section ID: `#tentang`, `#santo`, `#nilai`, `#kegiatan`, `#galeri`, `#kontak`.
+Section ID: `#tentang`, `#santo`, `#nilai`, `#kegiatan`, `#galeri`, `#instagram`, `#kontak`.
 
 ## 6. Motion
 
@@ -92,6 +92,7 @@ Section ID: `#tentang`, `#santo`, `#nilai`, `#kegiatan`, `#galeri`, `#kontak`.
 | Marquee | CSS 28s linear | berhenti |
 | Activities | pin 300vh hanya jika lebar >= 1024px dan tinggi >= 760px | stacked |
 | Quote | statis, tanpa reveal | statis |
+| Santo | statis, tanpa animasi | statis |
 | Hover kartu | image scale 1.03-1.04 | tidak ada |
 | Header | transisi warna 300ms | tetap |
 

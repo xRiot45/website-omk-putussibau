@@ -10,7 +10,7 @@ export function SaintSection() {
     <section id="santo" className="bg-paper py-24 lg:py-32">
       <Container>
         <div className="grid items-start gap-14 lg:grid-cols-12 lg:gap-16">
-          <div className="relative lg:col-span-5">
+          <div className="relative order-2 mx-auto w-full max-w-md lg:order-1 lg:col-span-5 lg:max-w-none">
             <div
               aria-hidden="true"
               className="absolute -inset-2 translate-x-2 translate-y-2 border border-gold/40"
@@ -26,7 +26,7 @@ export function SaintSection() {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="order-1 max-w-2xl lg:order-2 lg:col-span-7">
             <SectionHeading
               title={LANDING.saint.title}
               lead={LANDING.saint.subtitle}
@@ -46,7 +46,7 @@ export function SaintSection() {
               ))}
             </div>
 
-            <p className="mt-8 border-t border-line pt-6 font-display text-2xl font-light italic leading-snug text-forest-800">
+            <p className="mt-8 border-t border-gold pt-6 font-display text-2xl font-light italic leading-snug text-forest-800">
               {LANDING.saint.paragraphs[2]}
             </p>
           </div>
