@@ -4,11 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "bun run check:content && next build",
     "lint": "biome check",
     "format": "biome format --write",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "bun test"
+    "test": "bun test",
+    "check:content": "bun scripts/check-content.ts"
   },
   "dependencies": {
     "lucide-react": "1.84.0",
