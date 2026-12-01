@@ -34,8 +34,12 @@ describe("Santo Yohanes Berchmans", () => {
       "1599",
       "1616",
       "1621",
+      "1865",
       "1888",
     ]);
+    expect(
+      LANDING.saint.timeline.find((item) => item.year === "1865")?.body,
+    ).toBe("Oleh Paus Pius IX.");
     expect(LANDING.saint.feast).toBe("Pesta 26 November");
   });
 

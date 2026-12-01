@@ -11,7 +11,7 @@ export const LANDING = {
       { text: ".", accent: false },
     ],
     description:
-      "Ruang bagi orang muda Katolik di Putussibau untuk berdoa, bertumbuh, dan melayani bersama.",
+      "Kami adalah Orang Muda Katolik (OMK) Paroki Hati Santa Maria Perawan Tak Bernoda Putussibau. Sebuah komunitas bagi kaum muda Katolik untuk bertumbuh bersama dalam iman, mempererat persaudaraan, mengembangkan potensi diri, serta menghadirkan kasih Kristus melalui tindakan nyata dalam kehidupan sehari-hari.",
     primaryAction: { label: "Kenali Komunitas", href: "#tentang" },
     secondaryAction: { label: "Lihat Kegiatan", href: "#kegiatan" },
     scrollLabel: "Gulir untuk menjelajah",
@@ -27,8 +27,7 @@ export const LANDING = {
     eyebrow: "Tentang",
     title: "Komunitas yang bertumbuh dari hal-hal sederhana.",
     body: [
-      "OMK Santo Yohanes Berchmans adalah ruang bagi orang muda Katolik di Putussibau untuk berjumpa, berdoa, dan bergerak bersama. Halaman ini adalah pratinjau desain; seluruh kegiatan, tanggal, dan foto di dalamnya adalah contoh.",
-      "Kami membayangkan komunitas yang tidak takut bertanya, yang merawat persaudaraan, dan yang belajar melayani dari hal-hal kecil di sekitar.",
+      "Orang Muda Katolik (OMK) merupakan bagian dari kehidupan Gereja yang menjadi ruang bagi kaum muda untuk mengenal, menghidupi, dan mengembangkan iman Katolik. Di Paroki Hati Santa Maria Perawan Tak Bernoda Putussibau, OMK menjadi wadah bagi kaum muda untuk saling mengenal, berbagi pengalaman, mengembangkan talenta, serta mengambil bagian dalam berbagai kegiatan gerejawi dan sosial. Kami percaya bahwa kaum muda bukan hanya bagian dari masa depan Gereja, melainkan juga bagian penting dari kehidupan Gereja saat ini. Melalui kebersamaan, pelayanan, dan semangat persaudaraan, kami ingin terus bertumbuh menjadi pribadi yang beriman, peduli, dan mampu membawa nilai-nilai Kristiani ke tengah masyarakat.",
     ],
     pullQuote:
       "Apa pun juga yang kamu perbuat, perbuatlah dengan segenap hatimu seperti untuk Tuhan dan bukan untuk manusia.",
@@ -66,6 +65,11 @@ export const LANDING = {
         year: "1621",
         title: "Wafat di Roma",
         body: "13 Agustus, usia 22 tahun.",
+      },
+      {
+        year: "1865",
+        title: "Beatifikasi",
+        body: "Oleh Paus Pius IX.",
       },
       { year: "1888", title: "Dikanonisasi", body: "Oleh Paus Leo XIII." },
     ],

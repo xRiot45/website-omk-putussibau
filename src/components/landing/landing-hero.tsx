@@ -5,14 +5,15 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { LANDING } from "@/data/landing";
 import { ORGANIZATION } from "@/data/organization";
-import { STOCK_IMAGES } from "@/data/stock-images";
+import HeroSectionImage from "../../../public/assets/hero-section.webp";
 
 export function LandingHero() {
   return (
-    <section className="relative min-h-[100svh] overflow-hidden bg-forest">
+    <section className="relative min-h-svh overflow-hidden bg-forest">
       <div className="hero-image-in absolute inset-0">
         <ParallaxImage
-          image={STOCK_IMAGES.forestLight}
+          image={HeroSectionImage}
+          alt="Anggota OMK berfoto bersama di depan altar gereja."
           sizes="100vw"
           priority
           strength={64}
@@ -20,13 +21,13 @@ export function LandingHero() {
         />
       </div>
       <div className="absolute inset-0 bg-forest/55" />
-      <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/35 to-forest/10" />
+      <div className="absolute inset-0 bg-linear-to-t from-forest via-forest/35 to-forest/10" />
 
-      <div className="relative z-10 flex min-h-[100svh] flex-col justify-end pb-8 pt-40">
+      <div className="relative z-10 flex min-h-svh flex-col justify-end pb-8 pt-60">
         <Container>
           <div className="max-w-5xl">
             <h1
-              className="hero-copy-item text-balance font-display text-display-hero font-light leading-[0.98] tracking-[-0.035em] text-ivory"
+              className="hero-copy-item text-balance font-display text-display-hero font-medium leading-[0.98] tracking-[-0.035em] text-ivory"
               style={{ animationDelay: "0.15s" }}
             >
               {LANDING.hero.title.map((segment, index) =>
@@ -43,7 +44,7 @@ export function LandingHero() {
               )}
             </h1>
             <p
-              className="hero-copy-item mt-7 max-w-xl text-pretty text-body-lg leading-relaxed text-ivory/80 sm:text-xl"
+              className="hero-copy-item mt-7 max-w-5xl text-pretty text-body-md leading-relaxed text-ivory/80 sm:text-lg"
               style={{ animationDelay: "0.3s" }}
             >
               {LANDING.hero.description}

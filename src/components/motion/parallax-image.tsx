@@ -1,14 +1,15 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { useRef } from "react";
 
 import type { StockImage } from "@/data/stock-images";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion";
 
 type ParallaxImageProps = {
-  image: StockImage;
+  image: StaticImageData | StockImage;
+  alt: string;
   className?: string;
   sizes: string;
   priority?: boolean;
@@ -17,6 +18,7 @@ type ParallaxImageProps = {
 
 export function ParallaxImage({
   image,
+  alt,
   className = "",
   sizes,
   priority = false,
@@ -38,7 +40,7 @@ export function ParallaxImage({
       >
         <Image
           src={image.src}
-          alt={image.alt}
+          alt={alt}
           fill
           priority={priority}
           sizes={sizes}
