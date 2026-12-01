@@ -16,7 +16,7 @@ function activity(overrides: Partial<Activity> = {}): Activity {
 function photo(overrides: Partial<GalleryPhoto> = {}): GalleryPhoto {
   return {
     id: "foto-1",
-    src: "/assets/hero-kapuas-bridge.jpg",
+    src: "/assets/fixture.jpg",
     alt: "Foto",
     width: 700,
     height: 475,
@@ -115,7 +115,7 @@ describe("validateGallery", () => {
           ],
         }),
       ],
-      { assetExists: (src) => src === "/assets/hero-kapuas-bridge.jpg" },
+      { assetExists: (src) => src === "/assets/fixture.jpg" },
     );
     expect(errors).toEqual([]);
   });

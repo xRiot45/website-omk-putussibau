@@ -11,7 +11,7 @@ source_of_truth_for: sistem visual dan perilaku landing pratinjau
 
 # DESIGN PREVIEW: OMK Sinematik
 
-> **Status: pratinjau desain, bukan publikasi resmi.** Seluruh halaman memakai `noindex, nofollow`, `robots.txt` menolak semua crawler, dan seluruh kegiatan, tanggal, foto stok, serta Visi/Misi contoh adalah contoh.
+> **Status: pratinjau desain, bukan publikasi resmi.** Seluruh halaman memakai `noindex, nofollow` dan `robots.txt` menolak semua crawler. Konten kegiatan, foto dokumentasi, dan Visi/Misi sudah memakai materi komunitas; indexing tetap ditunda sampai keputusan produksi.
 
 ## 1. Arah
 
@@ -108,24 +108,24 @@ Aturan:
 
 ## 7. Gambar
 
-- Semua foto lokal di `public/assets/stock/`, format WebP.
-- Tanpa wajah untuk foto stok suasana. Foto stok hanya atmosfer, bukan dokumentasi kegiatan.
+- Foto dokumentasi komunitas berada di `public/assets/activities/`, `public/assets/galleries/`, `public/assets/hero-section.webp`, dan `public/assets/about-section.webp`. Semua berformat WebP.
+- Galeri berisi 17 foto dokumentasi dengan izin tampil, disusun sebagai masonry Pinterest: dua kolom di bawah `lg`, tiga kolom di atas `lg`.
+- Foto stok hanya dipakai sebagai atmosfer quote, bukan dokumentasi kegiatan.
 - Pengecualian: engraving sejarah Santo Yohanes Berchmans dari Rijksmuseum. Ini bukan foto orang modern dan dipakai sebagai potret historis.
 - Hero memakai `priority` dan `sizes="100vw"`.
 - Foto lain lazy dan memakai `sizes` sesuai slot.
 - Kredit di footer dan `docs/ASSET-CREDITS.md`.
 - Tidak ada caption penjelas di bawah setiap foto. Kredit cukup satu baris footer, lightbox menampilkan kredit foto.
-- Foto Jembatan Kapuas adalah konversi WebP dari Wikimedia Commons, CC BY-SA 3.0, kredit Lookmie.
 - Engraving Santo adalah Rijksmuseum, CC0 1.0, kredit Rijksmuseum.
 
 ## 8. Konten
 
 - Nama organisasi, logo, lokasi, dan Instagram memakai identitas asli.
-- Kegiatan, tanggal, dan foto adalah contoh.
-- Visi dan Misi adalah contoh, wajib berlabel **Konten contoh**, dan wajib diganti sebelum produksi.
+- Kegiatan, tanggal, dan foto memakai dokumentasi komunitas.
+- Visi dan Misi memakai copy resmi komunitas.
 - Fakta Santo Yohanes Berchmans harus faktual. Sumber: Catholic Encyclopedia dan Wikipedia.
 - Kutipan Alkitab memakai **Alkitab Deuterokanonika (TB)**. Tulis referensi dan atribusi `© Lembaga Alkitab Indonesia`.
-- Setiap kartu atau section yang memuat contoh diberi label `Konten contoh`.
+- Tidak ada label konten contoh.
 - Tidak ada form, testimoni, statistik, nama orang, jadwal, atau alamat rekaan.
 
 ## 9. Route
@@ -161,10 +161,10 @@ Berita dan Renungan tidak menjadi route. Keduanya ditunda sampai ada CMS/CRUD. R
 ## 12. Keputusan yang Disengaja
 
 - Berita dan Renungan dihapus total karena situs statis belum punya CMS/CRUD.
-- Visi dan Misi adalah copy contoh dan wajib berlabel.
+- Visi dan Misi memakai copy resmi komunitas.
 - Section Santo memakai fakta publik dan portrait Rijksmuseum CC0.
 - Kutipan memakai Alkitab Deuterokanonika (TB), dengan referensi dan atribusi.
-- Eyebrow dekoratif dihapus dari section. Label yang tersisa hanya label fungsional seperti `Konten contoh`.
+- Eyebrow dekoratif dihapus dari section. Tidak ada label konten contoh.
 - Tidak ada reveal berbasis JavaScript. Hero entrance CSS dan pinned activities menjadi momen utama.
 - Activities memakai CSS media query agar mobile dan reduced motion tidak bergantung pada JavaScript.
 - Caption foto di lightbox dihapus. Kredit tetap ditampilkan.
