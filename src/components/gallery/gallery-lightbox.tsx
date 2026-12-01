@@ -1,7 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import {
+  type KeyboardEvent as ReactKeyboardEvent,
+  useEffect,
+  useRef,
+} from "react";
 
 import type { GalleryPhoto } from "@/content/types";
 
@@ -60,11 +64,35 @@ export function GalleryLightbox({
 
   if (!photo) return null;
 
+  function handleDialogKeyDown(event: ReactKeyboardEvent<HTMLDialogElement>) {
+    if (event.key !== "Tab") return;
+
+    const focusables = Array.from(
+      event.currentTarget.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ),
+    ).filter((element) => element.getClientRects().length > 0);
+
+    if (focusables.length === 0) return;
+
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last?.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first?.focus();
+    }
+  }
+
   return (
     <dialog
       ref={dialogRef}
       aria-label="Lihat foto galeri"
       onClose={onClose}
+      onKeyDown={handleDialogKeyDown}
       className="m-auto max-h-[92dvh] w-[min(96vw,72rem)] max-w-5xl overflow-y-auto rounded-lg border border-white/20 bg-omk-green-deep p-4 text-white backdrop:bg-omk-green-deep/80 sm:p-6"
     >
       <div className="flex items-center justify-between gap-4">
