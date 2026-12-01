@@ -4,12 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "bun run check:content && next build",
+    "build": "bun run check:content && next build && bun run check:export",
     "lint": "biome check",
     "format": "biome format --write",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "bun test",
-    "check:content": "bun scripts/check-content.ts"
+    "check:content": "bun scripts/check-content.ts",
+    "check:export": "bun scripts/check-export.ts"
   },
   "dependencies": {
     "framer-motion": "14.14.0",

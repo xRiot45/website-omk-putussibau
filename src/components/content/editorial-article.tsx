@@ -83,7 +83,7 @@ export function EditorialArticle({
       <div className="bg-paper py-16 lg:py-24">
         <Container>
           <div className="grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-8">
+            <div className="max-w-[68ch] lg:col-span-8">
               <ArticleBody blocks={body} />
               <p className="mt-10 border-t border-line pt-5 text-sm text-muted">
                 Konten contoh untuk pratinjau desain.
@@ -125,7 +125,7 @@ export function EditorialArticle({
                     </div>
                   ) : null}
                   <div>
-                    <p className="text-xs uppercase tracking-[0.14em] text-gold">
+                    <p className="text-xs uppercase tracking-[0.14em] text-forest-800">
                       {item.category}
                     </p>
                     <h3 className="mt-3 font-display text-2xl font-light leading-tight text-forest-800 group-hover:text-forest">

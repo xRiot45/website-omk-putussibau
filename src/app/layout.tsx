@@ -43,9 +43,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="id"
+      data-scroll-behavior="smooth"
       className={`${manrope.variable} ${fraunces.variable} h-full`}
     >
       <body className="flex min-h-full flex-col bg-paper font-sans text-ink antialiased">
+        <noscript>
+          <style>{`header{background-color:var(--color-forest)!important;border-bottom-color:rgba(198,161,91,.2)!important}`}</style>
+        </noscript>
         <MotionProvider>
           <SkipLink />
           <SiteHeader />

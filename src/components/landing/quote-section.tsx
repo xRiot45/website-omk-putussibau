@@ -1,6 +1,5 @@
 import Image from "next/image";
 
-import { Reveal } from "@/components/motion/reveal";
 import { Container } from "@/components/ui/container";
 import { LANDING } from "@/data/landing";
 import { STOCK_IMAGES } from "@/data/stock-images";
@@ -18,7 +17,7 @@ export function QuoteSection() {
       <div className="absolute inset-0 bg-forest/85" />
       <div className="relative z-10 flex min-h-[70svh] items-center py-24">
         <Container>
-          <Reveal className="max-w-5xl">
+          <div className="max-w-5xl">
             <p className="text-sm tracking-[0.16em] text-gold">
               {LANDING.quote.label}
             </p>
@@ -26,7 +25,7 @@ export function QuoteSection() {
               {LANDING.quote.text}
             </blockquote>
             <div aria-hidden="true" className="mt-8 h-px w-24 bg-gold" />
-          </Reveal>
+          </div>
         </Container>
       </div>
     </section>

@@ -88,11 +88,11 @@ Section ID: `#tentang`, `#nilai`, `#kegiatan`, `#galeri`, `#cerita`, `#renungan`
 
 | Elemen | Perilaku | Fallback |
 | --- | --- | --- |
-| Hero | image scale 1.06 ke 1, teks stagger | statis |
+| Hero | CSS image scale 1.06 ke 1, CSS text stagger | statis |
 | Parallax image | `y` -48 sampai 48 | statis |
 | Marquee | CSS 28s linear | berhenti |
-| Activities | pin 300vh, track horizontal | stacked |
-| Quote | satu reveal | statis |
+| Activities | pin 300vh hanya jika lebar >= 1024px dan tinggi >= 760px | stacked |
+| Quote | statis, tanpa reveal | statis |
 | Hover kartu | image scale 1.03-1.04 | tidak ada |
 | Header | transisi warna 300ms | tetap |
 
@@ -103,6 +103,8 @@ Aturan:
 - Tidak ada animasi layout, `top`, `left`, `width`, atau `height`.
 - Reduced motion menampilkan semua konten, mematikan pinned track, dan menghentikan marquee.
 - Activities memakai CSS media query, bukan state JavaScript, agar tidak ada hydration shift.
+- Hero dan quote terlihat pada first paint. Entrance hero memakai CSS, bukan opacity 0 dari JavaScript.
+- Hero dan quote tidak bergantung pada JavaScript untuk terbaca.
 
 ## 7. Gambar
 
@@ -151,12 +153,13 @@ Route lama dihapus: `/berita/`, `/kegiatan/`, `/galeri/`, `/spiritualitas/`, `/t
 - Tidak ada library animasi selain Framer Motion.
 - Tidak ada WebGL, Lenis, GSAP, atau scroll-jacking.
 - Hero dimuat lebih awal, foto lain lazy.
+- Set `NEXT_PUBLIC_SITE_URL` pada deployment pratinjau agar canonical dan OG tidak memakai localhost.
 - Static export, tanpa server runtime.
 
 ## 12. Keputusan yang Disengaja
 
 - Eyebrow dekoratif dihapus dari section. Label yang tersisa hanya label fungsional seperti `Konten contoh`.
-- Reveal tidak dipakai di setiap section. Hero entrance dan pinned activities menjadi momen utama.
+- Tidak ada reveal berbasis JavaScript. Hero entrance CSS dan pinned activities menjadi momen utama.
 - Activities memakai CSS media query agar mobile dan reduced motion tidak bergantung pada JavaScript.
 - Caption foto di lightbox dihapus. Kredit tetap ditampilkan.
 - Nilai komunitas memakai nomor 01-04 sebagai indeks editorial, bukan urutan proses.

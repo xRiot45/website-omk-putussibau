@@ -64,6 +64,9 @@ export function StoriesSection({
                 <span className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-forest-800 underline decoration-gold underline-offset-[6px]">
                   Baca cerita
                 </span>
+                <div className="mt-4">
+                  <SampleBadge />
+                </div>
               </div>
             </Link>
           </article>

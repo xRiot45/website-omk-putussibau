@@ -1,6 +1,3 @@
-"use client";
-
-import { motion, type Variants } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 
 import { ParallaxImage } from "@/components/motion/parallax-image";
@@ -9,27 +6,8 @@ import { Container } from "@/components/ui/container";
 import { LANDING } from "@/data/landing";
 import { ORGANIZATION } from "@/data/organization";
 import { STOCK_IMAGES } from "@/data/stock-images";
-import { useReducedMotionSafe } from "@/lib/use-reduced-motion";
-
-const container: Variants = {
-  hidden: {},
-  show: {
-    transition: { staggerChildren: 0.12, delayChildren: 0.2 },
-  },
-};
-
-const item: Variants = {
-  hidden: { opacity: 0, y: 32 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] },
-  },
-};
 
 export function LandingHero() {
-  const reduce = useReducedMotionSafe();
-
   return (
     <section className="relative min-h-[100svh] overflow-hidden bg-forest">
       <div className="hero-image-in absolute inset-0">
@@ -46,15 +24,10 @@ export function LandingHero() {
 
       <div className="relative z-10 flex min-h-[100svh] flex-col justify-end pb-8 pt-40">
         <Container>
-          <motion.div
-            variants={container}
-            initial={reduce ? false : "hidden"}
-            animate="show"
-            className="max-w-5xl"
-          >
-            <motion.h1
-              variants={item}
-              className="text-balance font-display text-display-hero font-light leading-[0.98] tracking-[-0.035em] text-ivory"
+          <div className="max-w-5xl">
+            <h1
+              className="hero-copy-item text-balance font-display text-display-hero font-light leading-[0.98] tracking-[-0.035em] text-ivory"
+              style={{ animationDelay: "0.15s" }}
             >
               {LANDING.hero.title.map((segment, index) =>
                 segment.accent ? (
@@ -68,14 +41,17 @@ export function LandingHero() {
                   <span key={`${segment.text}-${index}`}>{segment.text}</span>
                 ),
               )}
-            </motion.h1>
-            <motion.p
-              variants={item}
-              className="mt-7 max-w-xl text-pretty text-body-lg leading-relaxed text-ivory/80 sm:text-xl"
+            </h1>
+            <p
+              className="hero-copy-item mt-7 max-w-xl text-pretty text-body-lg leading-relaxed text-ivory/80 sm:text-xl"
+              style={{ animationDelay: "0.3s" }}
             >
               {LANDING.hero.description}
-            </motion.p>
-            <motion.div variants={item} className="mt-9 flex flex-wrap gap-3">
+            </p>
+            <div
+              className="hero-copy-item mt-9 flex flex-wrap gap-3"
+              style={{ animationDelay: "0.45s" }}
+            >
               <ButtonLink
                 href={LANDING.hero.primaryAction.href}
                 className="ring-gold-light ring-offset-4 ring-offset-forest focus-visible:ring-2"
@@ -88,14 +64,12 @@ export function LandingHero() {
               >
                 {LANDING.hero.secondaryAction.label}
               </ButtonLink>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
-          <motion.div
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.9 }}
-            className="mt-14 flex flex-wrap items-end justify-between gap-5 border-t border-ivory/20 pt-5 sm:mt-20"
+          <div
+            className="hero-copy-item mt-14 flex flex-wrap items-end justify-between gap-5 border-t border-ivory/20 pt-5 sm:mt-20"
+            style={{ animationDelay: "0.8s" }}
           >
             <p className="text-sm text-ivory/60">
               {ORGANIZATION.shortLocation}
@@ -107,11 +81,11 @@ export function LandingHero() {
               {LANDING.hero.scrollLabel}
               <span
                 aria-hidden="true"
-                className="block h-px w-10 bg-gold transition-[width] duration-300 group-hover:w-16"
+                className="block h-px w-10 origin-left bg-gold transition-transform duration-300 group-hover:scale-x-150"
               />
               <ArrowDown aria-hidden="true" className="size-4" />
             </a>
-          </motion.div>
+          </div>
         </Container>
       </div>
     </section>

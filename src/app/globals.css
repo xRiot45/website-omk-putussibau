@@ -50,9 +50,24 @@
   }
 }
 
+@keyframes hero-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-image-in {
     animation: hero-image-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .hero-copy-item {
+    animation: hero-copy-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 }
 
@@ -70,7 +85,7 @@
 
   section[id],
   footer[id] {
-    scroll-margin-top: 7rem;
+    scroll-margin-top: 8rem;
   }
 
   ::selection {
@@ -109,7 +124,9 @@
   display: block;
 }
 
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 1024px) and (min-height: 760px) and (
+    prefers-reduced-motion: no-preference
+  ) {
   .activities-pinned {
     display: block;
   }

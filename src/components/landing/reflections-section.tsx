@@ -37,7 +37,7 @@ export function ReflectionsSection({
                 <div className="grid gap-5 sm:grid-cols-[4rem_minmax(0,1fr)]">
                   <span
                     aria-hidden="true"
-                    className="font-display text-4xl leading-none text-gold"
+                    className="font-display text-4xl leading-none text-forest-800"
                   >
                     {String(index + 1).padStart(2, "0")}
                   </span>

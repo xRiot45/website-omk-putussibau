@@ -23,7 +23,7 @@ export function BrandMark({ onNavigate }: BrandMarkProps) {
         priority
         className="size-10 shrink-0 lg:size-11"
       />
-      <span className="min-w-0 truncate font-display text-base leading-tight sm:text-lg">
+      <span className="min-w-0 truncate font-display text-sm leading-tight sm:text-lg">
         <span className="sm:hidden">OMK Putussibau</span>
         <span className="hidden sm:inline">{ORGANIZATION.name}</span>
       </span>
