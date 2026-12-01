@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 
+import { AboutSection } from "@/components/landing/about-section";
 import { LandingHero } from "@/components/landing/landing-hero";
 import { ManifestoMarquee } from "@/components/landing/manifesto-marquee";
+import { ValuesSection } from "@/components/landing/values-section";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createPageMetadata({
@@ -17,6 +19,8 @@ export default function Home() {
     <>
       <LandingHero />
       <ManifestoMarquee />
+      <AboutSection />
+      <ValuesSection />
     </>
   );
 }
