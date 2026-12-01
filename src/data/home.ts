@@ -8,7 +8,7 @@ export const HOME_CONTENT = {
     primaryAction: { label: "Kenali Kami", href: "/tentang-kami/" },
     secondaryAction: { label: "Jelajahi Kegiatan", href: "/kegiatan/" },
     image: {
-      src: "/assets/hero-kapuas-bridge.jpg",
+      src: "/assets/hero-kapuas-bridge.webp",
       alt: "Jembatan di atas Sungai Kapuas di Putussibau.",
       width: 700,
       height: 475,

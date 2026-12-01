@@ -82,7 +82,7 @@ Teknis   M0 ── M1 ── M2 ── M3 ── M4 ── M5 ── M6 ── M
 | Lint/format   | Biome 2.4.2                                                                 | Pertahankan sebagai alat utama                                                         |
 | Konfigurasi   | `cacheComponents`, `partialPrefetching`, `experimental.agentFeedback` aktif | Kompatibilitas dengan static export wajib diverifikasi di M0                           |
 | Halaman       | Masih scaffold `create-next-app` dengan font Geist                          | Diganti total                                                                          |
-| Aset          | `public/assets/logo.png` tersedia                                           | SVG dan favicon simbol belum ada                                                       |
+| Aset          | `public/assets/logo-128.png` tersedia; sumber `logo.png` di `docs/assets/` | SVG dan favicon simbol belum ada                                                       |
 | Dependensi    | Belum ada Lucide React, MDX, atau alat test                                 | Tambah hanya saat milestone membutuhkannya                                             |
 | Static export | Belum dikonfigurasi                                                         | Target utama M0                                                                        |
 | Deployment    | Belum ada proyek Vercel                                                     | Dibuat di M0 untuk preview                                                             |
