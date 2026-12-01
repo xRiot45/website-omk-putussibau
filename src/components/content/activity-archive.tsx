@@ -20,6 +20,7 @@ export function ActivityArchive({
     active === "Semua"
       ? activities
       : activities.filter((item) => item.category === active);
+  const showFilter = categories.length >= 2;
 
   return (
     <div>
@@ -37,7 +38,9 @@ export function ActivityArchive({
           Belum ada kegiatan di kategori ini.
         </p>
       ) : (
-        <div className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div
+          className={`${showFilter ? "mt-8 " : ""}grid gap-8 md:grid-cols-2 lg:grid-cols-3`}
+        >
           {filtered.map((activity) => (
             <ActivityCard
               key={`${activity.title}-${activity.date ?? ""}`}

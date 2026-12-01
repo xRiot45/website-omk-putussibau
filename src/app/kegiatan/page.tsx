@@ -18,7 +18,7 @@ export default function KegiatanPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Kegiatan"
+        eyebrow="OMK Santo Yohanes Berchmans"
         title="Kegiatan"
         lead="Informasi kegiatan OMK Santo Yohanes Berchmans."
       />
@@ -29,7 +29,7 @@ export default function KegiatanPage() {
           action={{ label: "Kembali ke Beranda", href: "/" }}
         />
       ) : (
-        <section className="border-t border-border py-12 sm:py-16">
+        <section className="pb-12 sm:pb-16">
           <Container>
             <ActivityArchive activities={activities} categories={categories} />
           </Container>

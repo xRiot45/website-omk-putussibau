@@ -14,7 +14,11 @@ export function Breadcrumb({ items }: { items: readonly BreadcrumbItem[] }) {
           return (
             <li
               key={`${item.label}-${index}`}
-              className="flex items-center gap-2"
+              className={
+                current
+                  ? "hidden items-center gap-2 sm:flex"
+                  : "flex items-center gap-2"
+              }
             >
               {index > 0 ? <span aria-hidden="true">/</span> : null}
               {current || !item.href ? (

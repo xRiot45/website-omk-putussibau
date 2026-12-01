@@ -25,7 +25,7 @@ export default function BeritaPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Berita"
+        eyebrow="OMK Santo Yohanes Berchmans"
         title="Berita"
         lead="Kabar dan cerita kegiatan OMK Santo Yohanes Berchmans."
       />
@@ -36,7 +36,7 @@ export default function BeritaPage() {
           action={{ label: "Kembali ke Beranda", href: "/" }}
         />
       ) : (
-        <section className="border-t border-border py-12 sm:py-16">
+        <section className="pb-12 sm:pb-16">
           <Container>
             <NewsArchive
               articles={summaries}

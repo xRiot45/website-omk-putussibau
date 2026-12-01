@@ -29,6 +29,7 @@ export function NewsArchive({
   const rest = featured
     ? filtered.filter((item) => item.slug !== featured.slug)
     : filtered;
+  const showFilter = categories.length >= 2;
 
   return (
     <div>
@@ -46,7 +47,9 @@ export function NewsArchive({
           Belum ada berita di kategori ini.
         </p>
       ) : (
-        <div className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div
+          className={`${showFilter ? "mt-8 " : ""}grid gap-8 md:grid-cols-2 lg:grid-cols-3`}
+        >
           {featured ? <NewsCard article={featured} featured /> : null}
           {rest.map((article) => (
             <NewsCard key={article.slug} article={article} />
