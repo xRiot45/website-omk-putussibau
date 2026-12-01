@@ -32,18 +32,32 @@ export const LANDING = {
     pullQuote:
       "Apa pun juga yang kamu perbuat, perbuatlah dengan segenap hatimu seperti untuk Tuhan dan bukan untuk manusia.",
     pullQuoteReference: "Kolose 3:23",
-    note: "Konten contoh untuk pratinjau desain.",
   },
   visionMission: {
-    badge: "Konten contoh",
     vision:
-      "Menjadi komunitas orang muda Katolik yang bertumbuh dalam iman, merawat persaudaraan, dan hadir bagi sesama di Putussibau.",
+      "Menjadi komunitas Orang Muda Katolik yang beriman teguh, berkarakter Kristiani, bersatu dalam persaudaraan, serta aktif mengambil bagian dalam kehidupan Gereja dan masyarakat.",
     mission: [
-      "Menumbuhkan hidup doa dan kedekatan dengan Sabda Allah.",
-      "Membangun persaudaraan yang terbuka dan saling mendengarkan.",
-      "Melayani lingkungan sekitar melalui tindakan kecil yang konsisten.",
+      {
+        title: "Bertumbuh dalam Iman",
+        body: "Mengembangkan kehidupan rohani melalui doa, pendalaman iman, serta keterlibatan aktif dalam kehidupan menggereja.",
+      },
+      {
+        title: "Membangun Persaudaraan",
+        body: "Mempererat hubungan antaranggota melalui kebersamaan, komunikasi, dan semangat saling mendukung.",
+      },
+      {
+        title: "Mengembangkan Potensi",
+        body: "Menjadi ruang bagi kaum muda untuk mengembangkan bakat, kreativitas, kepemimpinan, dan kemampuan diri.",
+      },
+      {
+        title: "Menghadirkan Pelayanan",
+        body: "Mengambil bagian dalam pelayanan Gereja serta kegiatan sosial yang membawa manfaat bagi sesama.",
+      },
+      {
+        title: "Menjadi Terang bagi Sesama",
+        body: "Menghidupi nilai kasih, toleransi, kepedulian, dan persaudaraan dalam kehidupan bermasyarakat.",
+      },
     ],
-    note: "Contoh untuk pratinjau desain.",
   },
   saint: {
     title: "Santo Yohanes Berchmans",
@@ -113,7 +127,6 @@ export const LANDING = {
   activities: {
     eyebrow: "Kegiatan",
     title: "Hidup komunitas terjadi dalam perjumpaan.",
-    lead: "Tiga contoh kegiatan untuk menunjukkan bagaimana halaman ini akan terasa.",
   },
   gallery: {
     eyebrow: "Galeri",
@@ -132,7 +145,6 @@ export const LANDING = {
     action: { label: "Buka Instagram", href: ORGANIZATION.instagram.url },
   },
   footer: {
-    note: "Situs pratinjau desain. Seluruh kegiatan, tanggal, dan foto stok adalah contoh, bukan publikasi resmi komunitas.",
     bibleNote:
       "Kutipan Alkitab: Alkitab Deuterokanonika (TB), © Lembaga Alkitab Indonesia.",
   },

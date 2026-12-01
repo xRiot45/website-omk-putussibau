@@ -157,7 +157,7 @@ export function MobileMenu() {
                   />
                 </TextLink>
                 <p className="mt-4 max-w-xs text-xs leading-relaxed text-ivory/50">
-                  Pratinjau desain. Konten contoh, bukan publikasi resmi.
+                  Pratinjau desain, bukan publikasi resmi.
                 </p>
               </div>
             </Container>

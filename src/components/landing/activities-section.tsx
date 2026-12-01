@@ -4,7 +4,6 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-import { SampleBadge } from "@/components/landing/sample-badge";
 import { SectionHeading } from "@/components/landing/section-heading";
 import { Container } from "@/components/ui/container";
 import type { Activity } from "@/content/types";
@@ -55,9 +54,6 @@ function ActivityFeature({
       <p className="mt-3 max-w-xl text-pretty text-body-md leading-relaxed text-muted">
         {activity.excerpt}
       </p>
-      <div className="mt-5">
-        <SampleBadge />
-      </div>
     </article>
   );
 }
@@ -95,10 +91,7 @@ function PinnedActivities({ activities }: { activities: readonly Activity[] }) {
     <div ref={pinnedRef} className="activities-pinned relative h-[300vh]">
       <div className="sticky top-28 flex h-[calc(100svh-7rem)] flex-col justify-center overflow-hidden">
         <Container>
-          <SectionHeading
-            title={LANDING.activities.title}
-            lead={LANDING.activities.lead}
-          />
+          <SectionHeading title={LANDING.activities.title} />
         </Container>
 
         <div className="mt-12 overflow-hidden">
@@ -131,10 +124,7 @@ function StackedActivities({
   return (
     <div className="activities-stacked py-24 lg:py-32">
       <Container>
-        <SectionHeading
-          title={LANDING.activities.title}
-          lead={LANDING.activities.lead}
-        />
+        <SectionHeading title={LANDING.activities.title} />
         <div className="mt-12 grid gap-12 md:grid-cols-2 lg:grid-cols-3">
           {activities.map((activity, index) => (
             <ActivityFeature

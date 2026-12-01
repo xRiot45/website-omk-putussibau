@@ -3,10 +3,33 @@ import { describe, expect, test } from "bun:test";
 import { LANDING } from "@/data/landing";
 
 describe("Visi Misi dan kutipan Alkitab", () => {
-  test("labels Visi Misi as sample content", () => {
-    expect(LANDING.visionMission.badge).toBe("Konten contoh");
-    expect(LANDING.visionMission.note).toContain("Contoh");
-    expect(LANDING.visionMission.mission).toHaveLength(3);
+  test("uses the official vision and mission", () => {
+    expect(LANDING.visionMission.vision).toBe(
+      "Menjadi komunitas Orang Muda Katolik yang beriman teguh, berkarakter Kristiani, bersatu dalam persaudaraan, serta aktif mengambil bagian dalam kehidupan Gereja dan masyarakat.",
+    );
+    expect(LANDING.visionMission.mission).toEqual([
+      {
+        title: "Bertumbuh dalam Iman",
+        body: "Mengembangkan kehidupan rohani melalui doa, pendalaman iman, serta keterlibatan aktif dalam kehidupan menggereja.",
+      },
+      {
+        title: "Membangun Persaudaraan",
+        body: "Mempererat hubungan antaranggota melalui kebersamaan, komunikasi, dan semangat saling mendukung.",
+      },
+      {
+        title: "Mengembangkan Potensi",
+        body: "Menjadi ruang bagi kaum muda untuk mengembangkan bakat, kreativitas, kepemimpinan, dan kemampuan diri.",
+      },
+      {
+        title: "Menghadirkan Pelayanan",
+        body: "Mengambil bagian dalam pelayanan Gereja serta kegiatan sosial yang membawa manfaat bagi sesama.",
+      },
+      {
+        title: "Menjadi Terang bagi Sesama",
+        body: "Menghidupi nilai kasih, toleransi, kepedulian, dan persaudaraan dalam kehidupan bermasyarakat.",
+      },
+    ]);
+    expect(JSON.stringify(LANDING).toLowerCase()).not.toContain("contoh");
   });
 
   test("uses Kolose 3:23 in Tentang", () => {

@@ -1,7 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 
-import { SampleBadge } from "@/components/landing/sample-badge";
 import { SectionHeading } from "@/components/landing/section-heading";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
@@ -15,7 +14,6 @@ export function InstagramSection() {
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <SampleBadge />
             <SectionHeading
               className="mt-5"
               title={LANDING.instagram.title}
@@ -34,9 +32,6 @@ export function InstagramSection() {
                 />
               </ButtonLink>
             </div>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted">
-              Foto contoh, bukan dokumentasi kegiatan.
-            </p>
           </div>
 
           <div className="grid grid-cols-2 gap-3 lg:col-span-7">

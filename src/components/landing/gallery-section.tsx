@@ -7,7 +7,6 @@ import {
   GalleryLightbox,
   type GalleryPhotoView,
 } from "@/components/gallery/gallery-lightbox";
-import { SampleBadge } from "@/components/landing/sample-badge";
 import { SectionHeading } from "@/components/landing/section-heading";
 import { Container } from "@/components/ui/container";
 import type { GalleryAlbum } from "@/content/types";
@@ -37,7 +36,6 @@ export function GallerySection({ album }: { album: GalleryAlbum }) {
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading tone="dark" title={LANDING.gallery.title} />
-          <SampleBadge tone="dark" />
         </div>
 
         <div className="mt-12 columns-2 gap-3 lg:columns-3">

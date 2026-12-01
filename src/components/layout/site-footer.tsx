@@ -41,9 +41,6 @@ export function SiteFooter() {
                 />
               </TextLink>
             </div>
-            <p className="mt-8 max-w-xl text-sm leading-relaxed text-ivory/60">
-              {LANDING.footer.note}
-            </p>
             <p className="mt-3 max-w-xl text-xs leading-relaxed text-ivory/50">
               {LANDING.footer.bibleNote}
             </p>
