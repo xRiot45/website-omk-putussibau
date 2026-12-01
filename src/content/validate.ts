@@ -3,8 +3,11 @@ import {
   type Activity,
   type ContentBlock,
   type CoverImage,
+  type GalleryAlbum,
   NEWS_CATEGORIES,
   type NewsArticle,
+  REFLECTION_CATEGORIES,
+  type Reflection,
 } from "@/content/types";
 
 type ValidationOptions = {
@@ -160,6 +163,168 @@ export function validateActivities(
     if (activity.link && !/^(\/|https?:\/\/)/.test(activity.link.href)) {
       errors.push(`${label}: link harus relatif atau http(s)`);
     }
+  });
+
+  return errors;
+}
+
+export function validateGallery(
+  albums: readonly GalleryAlbum[],
+  options: ValidationOptions = {},
+): string[] {
+  const errors: string[] = [];
+  const slugs = new Set<string>();
+  const titles = new Set<string>();
+
+  albums.forEach((album, index) => {
+    const label = `Album ${index + 1} (${album.title || "tanpa judul"})`;
+
+    if (!nonEmpty(album.title)) errors.push(`${label}: title wajib diisi`);
+    if (titles.has(album.title)) {
+      errors.push(`${label}: judul album duplikat (${album.title})`);
+    }
+    titles.add(album.title);
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(album.slug)) {
+      errors.push(`${label}: slug tidak valid`);
+    }
+    if (slugs.has(album.slug)) {
+      errors.push(`${label}: slug duplikat (${album.slug})`);
+    }
+    slugs.add(album.slug);
+    if (
+      !Number.isInteger(album.year) ||
+      album.year < 1900 ||
+      album.year > 2100
+    ) {
+      errors.push(`${label}: tahun tidak valid`);
+    }
+    if (!(ACTIVITY_CATEGORIES as readonly string[]).includes(album.category)) {
+      errors.push(`${label}: kategori tidak dikenal (${album.category})`);
+    }
+    if (typeof album.published !== "boolean") {
+      errors.push(`${label}: published harus boolean`);
+    }
+    if (album.photos.length === 0) {
+      errors.push(`${label}: minimal satu foto`);
+    }
+
+    let approved = 0;
+    const photoIds = new Set<string>();
+
+    album.photos.forEach((photo, photoIndex) => {
+      const photoLabel = `${label} foto ${photo.id || photoIndex + 1}`;
+
+      if (!nonEmpty(photo.id)) {
+        errors.push(`${photoLabel}: id wajib diisi`);
+      }
+      if (photoIds.has(photo.id)) {
+        errors.push(`${photoLabel}: id duplikat (${photo.id})`);
+      }
+      photoIds.add(photo.id);
+      if (!nonEmpty(photo.src)) {
+        errors.push(`${photoLabel}: src wajib diisi`);
+      } else {
+        if (!photo.src.startsWith("/")) {
+          errors.push(`${photoLabel}: src harus diawali /`);
+        }
+        if (!(options.assetExists ?? (() => true))(photo.src)) {
+          errors.push(`${photoLabel}: foto tidak ditemukan (${photo.src})`);
+        }
+      }
+      if (!nonEmpty(photo.alt)) {
+        errors.push(`${photoLabel}: alt wajib diisi`);
+      }
+      if (photo.width <= 0 || photo.height <= 0) {
+        errors.push(`${photoLabel}: foto harus punya dimensi`);
+      }
+      if (typeof photo.consent !== "boolean") {
+        errors.push(`${photoLabel}: consent harus boolean`);
+      }
+      if (photo.consent) approved += 1;
+      if (photo.caption !== undefined && !nonEmpty(photo.caption)) {
+        errors.push(`${photoLabel}: caption kosong`);
+      }
+      if (photo.credit !== undefined && !nonEmpty(photo.credit)) {
+        errors.push(`${photoLabel}: credit kosong`);
+      }
+    });
+
+    if (album.photos.length > 0 && album.published && approved === 0) {
+      errors.push(
+        `${label}: album terbit harus punya minimal satu foto berizin`,
+      );
+    }
+  });
+
+  return errors;
+}
+
+export function validateReflections(
+  reflections: readonly Reflection[],
+  options: ValidationOptions = {},
+): string[] {
+  const errors: string[] = [];
+  const slugs = new Set<string>();
+
+  reflections.forEach((reflection, index) => {
+    const label = `Renungan ${index + 1} (${reflection.title || "tanpa judul"})`;
+
+    if (!nonEmpty(reflection.title)) errors.push(`${label}: title wajib diisi`);
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(reflection.slug)) {
+      errors.push(`${label}: slug tidak valid`);
+    }
+    if (slugs.has(reflection.slug)) {
+      errors.push(`${label}: slug duplikat (${reflection.slug})`);
+    }
+    slugs.add(reflection.slug);
+    if (!isDateOnly(reflection.date)) {
+      errors.push(`${label}: tanggal tidak valid`);
+    }
+    if (
+      !(REFLECTION_CATEGORIES as readonly string[]).includes(
+        reflection.category,
+      )
+    ) {
+      errors.push(`${label}: kategori tidak dikenal (${reflection.category})`);
+    }
+    if (!nonEmpty(reflection.excerpt)) {
+      errors.push(`${label}: excerpt wajib diisi`);
+    }
+    if (!nonEmpty(reflection.author)) {
+      errors.push(`${label}: author wajib diisi`);
+    }
+    if (typeof reflection.published !== "boolean") {
+      errors.push(`${label}: published harus boolean`);
+    }
+    if (
+      reflection.reviewedBy !== undefined &&
+      !nonEmpty(reflection.reviewedBy)
+    ) {
+      errors.push(`${label}: reviewedBy kosong`);
+    }
+    if (
+      reflection.reviewedAt !== undefined &&
+      !isDateOnly(reflection.reviewedAt)
+    ) {
+      errors.push(`${label}: reviewedAt tidak valid`);
+    }
+    if (reflection.published) {
+      if (
+        reflection.reviewedBy === undefined ||
+        !nonEmpty(reflection.reviewedBy)
+      ) {
+        errors.push(`${label}: reviewedBy wajib diisi untuk renungan terbit`);
+      }
+      if (
+        reflection.reviewedAt === undefined ||
+        !isDateOnly(reflection.reviewedAt)
+      ) {
+        errors.push(`${label}: reviewedAt wajib diisi untuk renungan terbit`);
+      }
+    }
+
+    validateCover(reflection.cover, label, options, errors);
+    validateBlocks(reflection.body, label, options, errors);
   });
 
   return errors;

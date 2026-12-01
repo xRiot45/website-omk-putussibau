@@ -66,4 +66,50 @@ export type Activity = {
   };
 };
 
+export const REFLECTION_CATEGORIES = [
+  "Renungan",
+  "Refleksi iman",
+  "Inspirasi Kitab Suci",
+  "Doa orang muda",
+  "Pengenalan Santo Yohanes Berchmans",
+] as const;
+
+export type ReflectionCategory = (typeof REFLECTION_CATEGORIES)[number];
+
+export type GalleryPhoto = {
+  id: string;
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+  credit?: string;
+  consent: boolean;
+};
+
+export type GalleryAlbum = {
+  title: string;
+  slug: string;
+  year: number;
+  category: ActivityCategory;
+  published: boolean;
+  photos: readonly GalleryPhoto[];
+};
+
+export type Reflection = {
+  title: string;
+  slug: string;
+  date: string;
+  category: ReflectionCategory;
+  excerpt: string;
+  author: string;
+  reviewedBy?: string;
+  reviewedAt?: string;
+  published: boolean;
+  cover?: CoverImage;
+  body: readonly ContentBlock[];
+};
+
+export type ReflectionSummary = Omit<Reflection, "body">;
+
 export type NewsSummary = Omit<NewsArticle, "body">;
