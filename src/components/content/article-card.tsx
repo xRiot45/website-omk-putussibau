@@ -1,20 +1,30 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import type { NewsSummary } from "@/content/types";
+import type { CoverImage } from "@/content/types";
 import { formatDate } from "@/lib/date";
 
-type NewsCardProps = {
-  article: NewsSummary;
+type ArticleCardData = {
+  title: string;
+  date: string;
+  category: string;
+  excerpt: string;
+  cover?: CoverImage;
+};
+
+type ArticleCardProps = {
+  article: ArticleCardData;
+  href: string;
   featured?: boolean;
   headingLevel?: 2 | 3;
 };
 
-export function NewsCard({
+export function ArticleCard({
   article,
+  href,
   featured = false,
   headingLevel = 2,
-}: NewsCardProps) {
+}: ArticleCardProps) {
   const Heading = headingLevel === 3 ? "h3" : "h2";
 
   return (
@@ -43,7 +53,7 @@ export function NewsCard({
         className={`mt-2 font-display text-foreground ${featured ? "text-heading-lg" : "text-heading-md"}`}
       >
         <Link
-          href={`/berita/${article.slug}/`}
+          href={href}
           className="inline-flex min-h-11 items-center hover:text-omk-green hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-omk-green"
         >
           {article.title}

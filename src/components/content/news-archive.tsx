@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 
+import { ArticleCard } from "@/components/content/article-card";
 import { CategoryFilter } from "@/components/content/category-filter";
-import { NewsCard } from "@/components/content/news-card";
 import type { NewsCategory, NewsSummary } from "@/content/types";
 
 type NewsArchiveProps = {
@@ -45,9 +45,19 @@ export function NewsArchive({
       <div
         className={`${showFilter ? "mt-8 " : ""}grid gap-8 md:grid-cols-2 lg:grid-cols-3`}
       >
-        {featured ? <NewsCard article={featured} featured /> : null}
+        {featured ? (
+          <ArticleCard
+            article={featured}
+            href={`/berita/${featured.slug}/`}
+            featured
+          />
+        ) : null}
         {rest.map((article) => (
-          <NewsCard key={article.slug} article={article} />
+          <ArticleCard
+            key={article.slug}
+            article={article}
+            href={`/berita/${article.slug}/`}
+          />
         ))}
       </div>
     </div>

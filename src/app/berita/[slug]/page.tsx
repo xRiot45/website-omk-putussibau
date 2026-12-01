@@ -4,9 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { ArticleBody } from "@/components/content/article-body";
+import { ArticleCard } from "@/components/content/article-card";
 import { ArticleShare } from "@/components/content/article-share";
 import { Breadcrumb } from "@/components/content/breadcrumb";
-import { NewsCard } from "@/components/content/news-card";
 import { Container } from "@/components/ui/container";
 import { NEWS_ARTICLES } from "@/content/news";
 import {
@@ -130,9 +130,10 @@ export default async function BeritaDetailPage({
             </h2>
             <div className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
               {related.map((item) => (
-                <NewsCard
+                <ArticleCard
                   key={item.slug}
                   article={toNewsSummary(item)}
+                  href={`/berita/${item.slug}/`}
                   headingLevel={3}
                 />
               ))}
