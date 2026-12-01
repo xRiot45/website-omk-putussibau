@@ -1,0 +1,58 @@
+"use client";
+
+import { useState } from "react";
+
+import { CategoryFilter } from "@/components/content/category-filter";
+import { NewsCard } from "@/components/content/news-card";
+import type { NewsCategory, NewsSummary } from "@/content/types";
+
+type NewsArchiveProps = {
+  articles: readonly NewsSummary[];
+  categories: readonly NewsCategory[];
+  featuredSlug?: string;
+};
+
+export function NewsArchive({
+  articles,
+  categories,
+  featuredSlug,
+}: NewsArchiveProps) {
+  const [active, setActive] = useState("Semua");
+  const filtered =
+    active === "Semua"
+      ? articles
+      : articles.filter((item) => item.category === active);
+  const featured =
+    active === "Semua"
+      ? filtered.find((item) => item.slug === featuredSlug)
+      : undefined;
+  const rest = featured
+    ? filtered.filter((item) => item.slug !== featured.slug)
+    : filtered;
+
+  return (
+    <div>
+      <CategoryFilter
+        categories={categories}
+        active={active}
+        onChange={setActive}
+        label="Filter kategori berita"
+      />
+      <p className="sr-only" aria-live="polite">
+        {filtered.length} berita ditampilkan.
+      </p>
+      {filtered.length === 0 ? (
+        <p className="mt-8 text-body-md text-foreground">
+          Belum ada berita di kategori ini.
+        </p>
+      ) : (
+        <div className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {featured ? <NewsCard article={featured} featured /> : null}
+          {rest.map((article) => (
+            <NewsCard key={article.slug} article={article} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
