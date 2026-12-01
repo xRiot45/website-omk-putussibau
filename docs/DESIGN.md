@@ -566,6 +566,9 @@ Jika foto dokumentasi belum tersedia, kartu berita dan kegiatan tampil tanpa gam
 - Ada indikasi bahwa foto dapat dibuka.
 - Hover hanya sebagai enhancement, bukan satu-satunya petunjuk interaksi.
 - Rasio dan crop konsisten dalam satu grid jika memungkinkan.
+- Foto hanya tampil jika `consent: true`. Jangan memakai foto stok atau placeholder palsu.
+- Setiap tile adalah `button` native dengan label "Buka foto" dan nama aksesibel yang menyebut alt foto.
+- Jika belum ada foto berizin, halaman menampilkan empty state.
 
 ### 8.6 Category Filter
 
@@ -586,17 +589,19 @@ Pencarian artikel bersifat lokal dan **opsional** (prioritas P2 di PRD, `FR-013`
 - Menyediakan tombol hapus query.
 - Jangan menampilkan kontrol pencarian jika fitur belum diimplementasikan.
 
-### 8.8 Lightbox
+### 8.8 Lightbox Galeri
 
+- Memakai elemen `dialog` native.
 - Membuka foto dalam tampilan lebih besar.
 - Modal memiliki nama aksesibel.
 - Tombol tutup selalu terlihat; tombol foto sebelumnya dan berikutnya tersedia.
-- Escape menutup dialog; keyboard arrow untuk navigasi bila memungkinkan.
-- Menampilkan caption jika tersedia.
+- Escape menutup dialog; panah kiri dan kanan untuk navigasi.
+- Menampilkan caption dan kredit foto jika tersedia.
 - Mengunci scroll halaman latar saat terbuka.
 - Fokus dikelola, dan dikembalikan ke elemen pemicu setelah ditutup.
 - Foto tidak boleh menyebabkan overflow layar.
 - Tidak boleh menjadi satu-satunya cara mengetahui informasi foto.
+- Tombol kontrol memenuhi target sentuh 44px dan fokus terlihat.
 
 ### 8.9 Accordion
 
@@ -765,6 +770,10 @@ Card kegiatan menampilkan tanggal dan lokasi **hanya jika tersedia**.
 - Hindari caption panjang pada setiap tile; gunakan caption di dalam lightbox bila tersedia.
 - Pertahankan urutan album yang konsisten.
 - Pastikan kontrol lightbox dapat digunakan dengan keyboard.
+- Filter memakai album saja; tahun dan kategori album menjadi metadata.
+- Satu album tidak menampilkan filter.
+- Tanpa foto berizin, halaman menampilkan empty state dan tidak merender lightbox.
+- Tidak ada route detail foto.
 
 ### 9.7 Spiritualitas — `/spiritualitas/`
 
@@ -775,6 +784,10 @@ Card kegiatan menampilkan tanggal dan lokasi **hanya jika tersedia**.
 - Konten harus telah ditinjau oleh pihak komunitas yang berwenang.
 - Gunakan layout baca editorial yang tenang dan mudah dibaca.
 - Jangan memakai ornamen religius secara berlebihan, atau menambah simbol yang tidak berasal dari identitas komunitas tanpa alasan.
+- Daftar renungan memakai kartu artikel yang sama dengan berita.
+- Detail renungan memakai breadcrumb, body, share, dan related yang sama.
+- `reviewedBy` dan `reviewedAt` wajib untuk renungan terbit dan tampil di halaman detail.
+- Tanpa renungan tertinjau, halaman menampilkan empty state dan route detail belum dibuat.
 
 ### 9.8 Kontak — `/kontak/`
 

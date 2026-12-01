@@ -1,7 +1,7 @@
 ---
 project: Website OMK Santo Yohanes Berchmans Putussibau
 doc_type: Roadmap Pengerjaan dan Peluncuran
-version: "1.6"
+version: "1.7"
 status: Disetujui
 language: id
 companion_docs: [PRD.md, DESIGN.md]
@@ -58,6 +58,13 @@ Teknis   M0 ── M1 ── M2 ── M3 ── M4 ── M5 ── M6 ── M
 | RM-027 | Kartu berita dan kegiatan tidak memakai gambar sampai foto dokumentasi disetujui | Diskusi |
 | RM-028 | Kategori berita dan kegiatan memakai daftar persis dari PRD | Diskusi |
 | RM-029 | Kegiatan tidak memiliki halaman detail; tautan opsional menuju berita, album, atau Instagram | Diskusi |
+| RM-030 | M5 memakai filter album saja; tahun dan kategori album menjadi metadata; kategori album memakai daftar kegiatan PRD | Diskusi |
+| RM-031 | Foto hanya dirender bila `consent: true`; album terbit wajib punya minimal satu foto berizin | Diskusi |
+| RM-032 | Detail renungan ditunda sampai ada renungan terbit yang sudah ditinjau, karena static export menolak `generateStaticParams` kosong | Diskusi |
+| RM-033 | Kategori renungan memakai jenis konten PRD: Renungan, Refleksi iman, Inspirasi Kitab Suci, Doa orang muda, Pengenalan Santo Yohanes Berchmans | Diskusi |
+| RM-034 | Tanpa C3, Galeri dan Spiritualitas menampilkan empty state; tidak ada placeholder foto atau renungan | Diskusi |
+| RM-035 | Lightbox galeri memakai `dialog` native tanpa dependensi baru | Teknis |
+| RM-036 | Setiap foto galeri punya `id` unik per album untuk key stabil dan posisi lightbox | Teknis |
 
 ## 2. Kondisi Awal Repositori
 
@@ -273,21 +280,22 @@ Skala estimasi: **S** = satu sesi fokus, **M** = beberapa sesi, **L** = pekerjaa
 
 **Pekerjaan:**
 
-- Model galeri: album, tahun, kategori, foto dengan `src`, `alt`, `caption?`, `credit?`, `consent`.
-- Halaman Galeri: intro, filter album/tahun, grid 2/3/4 kolom, empty state.
-- Lightbox memakai elemen `dialog` native atau implementasi setara: nama aksesibel, tombol tutup, panah sebelumnya/berikutnya, Escape, scroll terkunci, fokus dikembalikan.
-- Foto tanpa izin tidak dirender.
+- Model galeri: album, tahun, kategori, foto dengan `src`, `alt`, `width`, `height`, `caption?`, `credit?`, `consent`.
+- Halaman Galeri: intro, filter album, grid 2/3/4 kolom, empty state sampai C3.
+- Lightbox memakai `dialog` native: nama aksesibel, tutup, sebelumnya/berikutnya, Escape, panah kiri/kanan, scroll terkunci, fokus dikembalikan.
+- Foto dengan `consent: false` tidak dirender; album terbit wajib punya minimal satu foto berizin.
 - Model renungan: `title`, `slug`, `date`, `category`, `excerpt`, `cover?`, `author`, `reviewedBy`, `reviewedAt`, `published`, `body`.
-- Halaman Spiritualitas: intro, daftar renungan, filter kategori bila data cukup.
-- Detail renungan memakai layout artikel yang sama dengan berita.
-- Review konten oleh pihak berwenang dicatat di metadata.
+- Halaman Spiritualitas: intro, daftar renungan, filter kategori bila data cukup, empty state sampai C3.
+- Detail renungan memakai layout artikel berita; route statis ditunda sampai ada renungan terbit yang sudah ditinjau.
+- Review konten dicatat di metadata.
 
 **Gate selesai:**
 
-- Lightbox dapat digunakan sepenuhnya dengan keyboard.
-- Tidak ada foto tanpa izin atau tanpa alt text.
-- Renungan yang tampil sudah ditinjau.
-- Halaman detail statis dan metadata benar.
+- Lightbox dapat digunakan sepenuhnya dengan keyboard, diuji dengan fixture sementara.
+- Tidak ada foto tanpa consent atau tanpa alt text.
+- Renungan terbit wajib punya `reviewedBy` dan `reviewedAt`.
+- Galeri dan Spiritualitas kosong menampilkan empty state.
+- Detail renungan statis dan metadata benar setelah C3 tersedia.
 
 **Prasyarat konten:** C3.
 
@@ -525,3 +533,4 @@ Tidak dijadwalkan. Masing-masing memerlukan revisi PRD dan bukti kebutuhan.
 | 1.4   | 2026-11-30 | M2: hero faktual, foto wilayah berlisensi, section berbasis konten tersedia |
 | 1.5   | 2026-11-30 | M3: identitas terkonfirmasi, panel status C1, Kontak Instagram dan lokasi |
 | 1.6   | 2026-12-01 | M4: model konten tervalidasi, satu pengumuman faktual, filter, detail berita statis |
+| 1.7   | 2026-12-01 | M5: model galeri dan renungan tervalidasi, lightbox native, empty state sampai C3, detail renungan ditunda |
