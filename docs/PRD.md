@@ -14,6 +14,8 @@ source_of_truth_for: kebutuhan produk (apa yang dibangun dan mengapa)
 # PRD — Website OMK Santo Yohanes Berchmans Putussibau
 
 > **Pratinjau Desain (M7):** konten contoh hanya diizinkan pada pratinjau `noindex`. Sebelum produksi, seluruh konten dummy harus diganti, label contoh dihapus, dan indexing diaktifkan kembali. Lihat `DESIGN-PREVIEW.md`.
+>
+> **Berita dan Renungan ditunda:** situs statis ini belum punya CMS/CRUD. Landing memakai Visi/Misi contoh dan section Santo Yohanes Berchmans. Berita dan Renungan dapat dikembalikan setelah ada alur konten yang nyata.
 
 ## Daftar Isi
 

@@ -1,7 +1,7 @@
 ---
 project: Website OMK Santo Yohanes Berchmans Putussibau
 doc_type: Design System Pratinjau
-version: "2.0"
+version: "2.1"
 status: Pratinjau desain, noindex
 language: id
 parent_doc: PRD.md v1.0
@@ -11,7 +11,7 @@ source_of_truth_for: sistem visual dan perilaku landing pratinjau
 
 # DESIGN PREVIEW: OMK Sinematik
 
-> **Status: pratinjau desain, bukan publikasi resmi.** Seluruh halaman memakai `noindex, nofollow`, `robots.txt` menolak semua crawler, dan seluruh kegiatan, cerita, renungan, tanggal, serta foto stok adalah contoh.
+> **Status: pratinjau desain, bukan publikasi resmi.** Seluruh halaman memakai `noindex, nofollow`, `robots.txt` menolak semua crawler, dan seluruh kegiatan, tanggal, foto stok, serta Visi/Misi contoh adalah contoh.
 
 ## 1. Arah
 
@@ -47,7 +47,7 @@ Aturan:
 
 ## 3. Tipografi
 
-- Display: **Fraunces**, weight 300/400, normal dan italic. Italic hanya untuk kata aksen di hero dan kutipan.
+- Display: **Fraunces**, weight 300/400, normal dan italic. Italic hanya untuk kata aksen di hero, kutipan, dan statement Visi.
 - Body/UI: **Manrope**, weight 400/600.
 - H1: `clamp(2.75rem, 7vw, 6rem)`, line-height `0.98`, tracking `-0.035em`.
 - H2 section: `clamp(2.1rem, 4vw, 3.5rem)`, line-height `1.08`.
@@ -71,18 +71,17 @@ PREVIEW BAR
 NAV fixed, transparan di atas hero, forest solid setelah scroll
 HERO full-bleed 100svh
 MARQUEE manifesto
-TENTANG split foto dan statement
+TENTANG split foto, statement, pull quote Kolose 3:23, panel Visi/Misi
+SANTO editorial split, portrait, timeline
 NILAI 4 baris bernomor
 KEGIATAN pinned horizontal di desktop, stacked di mobile
 GALERI mosaic dan lightbox
-CERITA 3 artikel
-RENUNGAN 2 entri
-QUOTE full-bleed
+QUOTE full-bleed, 1 Timotius 4:12
 INSTAGRAM mosaic dan CTA
 FOOTER
 ```
 
-Section ID: `#tentang`, `#nilai`, `#kegiatan`, `#galeri`, `#cerita`, `#renungan`, `#instagram`, `#kontak`.
+Section ID: `#tentang`, `#santo`, `#nilai`, `#kegiatan`, `#galeri`, `#kontak`.
 
 ## 6. Motion
 
@@ -109,31 +108,33 @@ Aturan:
 ## 7. Gambar
 
 - Semua foto lokal di `public/assets/stock/`, format WebP.
-- Tanpa wajah. Foto stok hanya suasana, bukan dokumentasi kegiatan.
+- Tanpa wajah untuk foto stok suasana. Foto stok hanya atmosfer, bukan dokumentasi kegiatan.
+- Pengecualian: engraving sejarah Santo Yohanes Berchmans dari Rijksmuseum. Ini bukan foto orang modern dan dipakai sebagai potret historis.
 - Hero memakai `priority` dan `sizes="100vw"`.
 - Foto lain lazy dan memakai `sizes` sesuai slot.
 - Kredit di footer dan `docs/ASSET-CREDITS.md`.
 - Tidak ada caption penjelas di bawah setiap foto. Kredit cukup satu baris footer, lightbox menampilkan kredit foto.
 - Foto Jembatan Kapuas adalah konversi WebP dari Wikimedia Commons, CC BY-SA 3.0, kredit Lookmie.
+- Engraving Santo adalah Rijksmuseum, CC0 1.0, kredit Rijksmuseum.
 
 ## 8. Konten
 
 - Nama organisasi, logo, lokasi, dan Instagram memakai identitas asli.
-- Kegiatan, berita, renungan, tanggal, kutipan, dan foto adalah contoh.
+- Kegiatan, tanggal, dan foto adalah contoh.
+- Visi dan Misi adalah contoh, wajib berlabel **Konten contoh**, dan wajib diganti sebelum produksi.
+- Fakta Santo Yohanes Berchmans harus faktual. Sumber: Catholic Encyclopedia dan Wikipedia.
+- Kutipan Alkitab memakai **Alkitab Deuterokanonika (TB)**. Tulis referensi dan atribusi `© Lembaga Alkitab Indonesia`.
 - Setiap kartu atau section yang memuat contoh diberi label `Konten contoh`.
 - Tidak ada form, testimoni, statistik, nama orang, jadwal, atau alamat rekaan.
-- Detail berita dan renungan memuat catatan `Konten contoh untuk pratinjau desain`.
 
 ## 9. Route
 
 | Route | Isi |
 | --- | --- |
 | `/` | Landing |
-| `/berita/[slug]/` | 3 artikel contoh |
-| `/spiritualitas/[slug]/` | 2 renungan contoh |
 | `/404` | Halaman tidak ditemukan |
 
-Route lama dihapus: `/berita/`, `/kegiatan/`, `/galeri/`, `/spiritualitas/`, `/tentang-kami/`, `/kontak/`. Navigasi menjadi anchor.
+Berita dan Renungan tidak menjadi route. Keduanya ditunda sampai ada CMS/CRUD. Route lama `/berita/`, `/kegiatan/`, `/galeri/`, `/spiritualitas/`, `/tentang-kami/`, dan `/kontak/` tetap dihapus. Navigasi menjadi anchor.
 
 ## 10. Aksesibilitas
 
@@ -158,6 +159,10 @@ Route lama dihapus: `/berita/`, `/kegiatan/`, `/galeri/`, `/spiritualitas/`, `/t
 
 ## 12. Keputusan yang Disengaja
 
+- Berita dan Renungan dihapus total karena situs statis belum punya CMS/CRUD.
+- Visi dan Misi adalah copy contoh dan wajib berlabel.
+- Section Santo memakai fakta publik dan portrait Rijksmuseum CC0.
+- Kutipan memakai Alkitab Deuterokanonika (TB), dengan referensi dan atribusi.
 - Eyebrow dekoratif dihapus dari section. Label yang tersisa hanya label fungsional seperti `Konten contoh`.
 - Tidak ada reveal berbasis JavaScript. Hero entrance CSS dan pinned activities menjadi momen utama.
 - Activities memakai CSS media query agar mobile dan reduced motion tidak bergantung pada JavaScript.
