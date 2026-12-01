@@ -98,44 +98,46 @@ Reading this as: community activity and news archive, for OMK members and genera
 
 ## File Structure
 
-| File | Tanggung jawab |
-| ---- | -------------- |
-| `src/content/types.ts` | Tipe artikel, kegiatan, cover, block, kategori |
-| `src/content/news/index.ts` | Koleksi berita awal |
-| `src/content/activities/index.ts` | Koleksi kegiatan kosong |
-| `src/content/validate.ts` | Validator data konten |
-| `src/content/validate.test.ts` | Test validator |
-| `scripts/check-content.ts` | Gate konten sebelum build |
-| `src/lib/content.ts` | Filter published, sort, featured, related, summary |
-| `src/lib/content.test.ts` | Test query konten |
-| `src/lib/date.ts` | Format tanggal Indonesia |
-| `src/lib/date.test.ts` | Test tanggal |
-| `src/components/ui/empty-state.tsx` | Empty state daftar |
-| `src/components/content/category-filter.tsx` | Filter kategori client |
-| `src/components/content/news-card.tsx` | Kartu berita |
-| `src/components/content/news-archive.tsx` | Daftar berita + filter |
-| `src/components/content/activity-card.tsx` | Kartu kegiatan |
-| `src/components/content/activity-archive.tsx` | Daftar kegiatan + filter |
-| `src/components/content/breadcrumb.tsx` | Breadcrumb detail |
-| `src/components/content/article-body.tsx` | Render blok artikel |
-| `src/components/content/article-share.tsx` | Web Share + fallback |
-| `src/app/kegiatan/page.tsx` | Halaman kegiatan |
-| `src/app/berita/page.tsx` | Halaman berita |
-| `src/app/berita/[slug]/page.tsx` | Detail berita |
-| `package.json` | Skrip `check:content` dan build berantai |
-| `vercel.json` | Build command memakai `bun run build` |
-| `docs/DESIGN.md` | Aturan kartu tanpa gambar |
-| `docs/ROADMAP.md` | Keputusan M4 |
+| File                                          | Tanggung jawab                                     |
+| --------------------------------------------- | -------------------------------------------------- |
+| `src/content/types.ts`                        | Tipe artikel, kegiatan, cover, block, kategori     |
+| `src/content/news/index.ts`                   | Koleksi berita awal                                |
+| `src/content/activities/index.ts`             | Koleksi kegiatan kosong                            |
+| `src/content/validate.ts`                     | Validator data konten                              |
+| `src/content/validate.test.ts`                | Test validator                                     |
+| `scripts/check-content.ts`                    | Gate konten sebelum build                          |
+| `src/lib/content.ts`                          | Filter published, sort, featured, related, summary |
+| `src/lib/content.test.ts`                     | Test query konten                                  |
+| `src/lib/date.ts`                             | Format tanggal Indonesia                           |
+| `src/lib/date.test.ts`                        | Test tanggal                                       |
+| `src/components/ui/empty-state.tsx`           | Empty state daftar                                 |
+| `src/components/content/category-filter.tsx`  | Filter kategori client                             |
+| `src/components/content/news-card.tsx`        | Kartu berita                                       |
+| `src/components/content/news-archive.tsx`     | Daftar berita + filter                             |
+| `src/components/content/activity-card.tsx`    | Kartu kegiatan                                     |
+| `src/components/content/activity-archive.tsx` | Daftar kegiatan + filter                           |
+| `src/components/content/breadcrumb.tsx`       | Breadcrumb detail                                  |
+| `src/components/content/article-body.tsx`     | Render blok artikel                                |
+| `src/components/content/article-share.tsx`    | Web Share + fallback                               |
+| `src/app/kegiatan/page.tsx`                   | Halaman kegiatan                                   |
+| `src/app/berita/page.tsx`                     | Halaman berita                                     |
+| `src/app/berita/[slug]/page.tsx`              | Detail berita                                      |
+| `package.json`                                | Skrip `check:content` dan build berantai           |
+| `vercel.json`                                 | Build command memakai `bun run build`              |
+| `docs/DESIGN.md`                              | Aturan kartu tanpa gambar                          |
+| `docs/ROADMAP.md`                             | Keputusan M4                                       |
 
 ---
 
 ### Task 1: Sinkronisasi Dokumen M4
 
 **Files:**
+
 - Modify: `docs/DESIGN.md`
 - Modify: `docs/ROADMAP.md`
 
 **Interfaces:**
+
 - Consumes: tidak ada.
 - Produces: keputusan M4 dan aturan kartu tanpa gambar.
 
@@ -207,6 +209,7 @@ Expected: PASS.
 ### Task 2: Model Konten, Validator, dan Gate Build
 
 **Files:**
+
 - Create: `src/content/types.ts`
 - Create: `src/content/news/index.ts`
 - Create: `src/content/activities/index.ts`
@@ -217,6 +220,7 @@ Expected: PASS.
 - Modify: `vercel.json`
 
 **Interfaces:**
+
 - Consumes: tidak ada.
 - Produces: `NEWS_ARTICLES`, `ACTIVITIES`, `NEWS_CATEGORIES`, `ACTIVITY_CATEGORIES`, `NewsArticle`, `Activity`, `validateNewsArticles()`, `validateActivities()`.
 
@@ -664,6 +668,7 @@ git commit -m "feat: add validated news and activity content model"
 ### Task 3: Query Konten, Tanggal, dan UI Dasar Arsip
 
 **Files:**
+
 - Create: `src/lib/content.ts`
 - Create: `src/lib/content.test.ts`
 - Create: `src/lib/date.ts`
@@ -672,6 +677,7 @@ git commit -m "feat: add validated news and activity content model"
 - Create: `src/components/content/category-filter.tsx`
 
 **Interfaces:**
+
 - Consumes: `NewsArticle`, `Activity`, `NewsCategory`, `ActivityCategory`.
 - Produces: `getPublishedNews()`, `getFeaturedNews()`, `getNewsCategories()`, `getRelatedNews()`, `toNewsSummary()`, `getPublishedActivities()`, `getActivityCategories()`, `formatDate()`, `EmptyState`, `CategoryFilter`.
 
@@ -948,11 +954,13 @@ Expected: PASS.
 ### Task 4: Halaman Kegiatan
 
 **Files:**
+
 - Create: `src/components/content/activity-card.tsx`
 - Create: `src/components/content/activity-archive.tsx`
 - Modify: `src/app/kegiatan/page.tsx`
 
 **Interfaces:**
+
 - Consumes: `Activity`, `getPublishedActivities()`, `getActivityCategories()`, `formatDate()`, `CategoryFilter`, `EmptyState`, `PageIntro`.
 - Produces: halaman Kegiatan dengan daftar kosong dan filter siap data.
 
@@ -1101,11 +1109,13 @@ git commit -m "feat: add activities page with empty state"
 ### Task 5: Halaman Berita dan Filter
 
 **Files:**
+
 - Create: `src/components/content/news-card.tsx`
 - Create: `src/components/content/news-archive.tsx`
 - Modify: `src/app/berita/page.tsx`
 
 **Interfaces:**
+
 - Consumes: `NewsSummary`, `getPublishedNews()`, `getFeaturedNews()`, `getNewsCategories()`, `toNewsSummary()`, `formatDate()`, `CategoryFilter`, `PageIntro`.
 - Produces: halaman Berita dengan featured, filter, dan daftar.
 
@@ -1291,12 +1301,14 @@ git commit -m "feat: add news archive with featured article"
 ### Task 6: Detail Berita, Breadcrumb, Berbagi, dan Artikel Terkait
 
 **Files:**
+
 - Create: `src/components/content/breadcrumb.tsx`
 - Create: `src/components/content/article-body.tsx`
 - Create: `src/components/content/article-share.tsx`
 - Create: `src/app/berita/[slug]/page.tsx`
 
 **Interfaces:**
+
 - Consumes: `NEWS_ARTICLES`, `getPublishedNews()`, `getRelatedNews()`, `NewsCard`, `formatDate()`, `PageIntro` tidak dipakai.
 - Produces: detail route statis, metadata artikel, body, share, related.
 
@@ -1596,9 +1608,11 @@ git commit -m "feat: add static news detail with share"
 ### Task 7: QA, Antislop Delivery Gate, dan Detector
 
 **Files:**
+
 - Tidak ada file baru. Perbaiki file terkait jika gate menemukan FAIL.
 
 **Interfaces:**
+
 - Consumes: seluruh M4.
 - Produces: bukti QA dan Delivery Gate PASS.
 

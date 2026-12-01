@@ -553,6 +553,8 @@ Aturan:
 - Judul dan ringkasan tidak boleh terpotong hingga kehilangan makna.
 - Gambar memiliki alt text yang sesuai.
 
+Jika foto dokumentasi belum tersedia, kartu berita dan kegiatan tampil tanpa gambar. Jangan memakai foto stok atau placeholder palsu. Hierarki tetap dibentuk oleh kategori, judul, tanggal, dan ringkasan.
+
 ### 8.4 Activity Card
 
 - **Konten:** foto, nama kegiatan, tanggal (jika tersedia), kategori, ringkasan singkat, tautan berita atau album terkait (jika tersedia).

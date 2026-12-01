@@ -1,7 +1,7 @@
 ---
 project: Website OMK Santo Yohanes Berchmans Putussibau
 doc_type: Roadmap Pengerjaan dan Peluncuran
-version: "1.5"
+version: "1.6"
 status: Disetujui
 language: id
 companion_docs: [PRD.md, DESIGN.md]
@@ -54,6 +54,10 @@ Teknis   M0 ── M1 ── M2 ── M3 ── M4 ── M5 ── M6 ── M
 | RM-023 | M3 hanya menampilkan identitas terkonfirmasi dan satu panel status untuk materi C1 yang belum ada | Diskusi |
 | RM-024 | Kontak hanya menampilkan Instagram dan lokasi; tanpa formulir, WhatsApp, peta, atau alamat | Diskusi |
 | RM-025 | Tentang Kami tidak menampilkan logo besar sampai aset SVG resmi tersedia | Diskusi |
+| RM-026 | M4 memakai satu pengumuman faktual tentang status website agar detail route statis dapat dibangun | Diskusi |
+| RM-027 | Kartu berita dan kegiatan tidak memakai gambar sampai foto dokumentasi disetujui | Diskusi |
+| RM-028 | Kategori berita dan kegiatan memakai daftar persis dari PRD | Diskusi |
+| RM-029 | Kegiatan tidak memiliki halaman detail; tautan opsional menuju berita, album, atau Instagram | Diskusi |
 
 ## 2. Kondisi Awal Repositori
 
@@ -240,24 +244,23 @@ Skala estimasi: **S** = satu sesi fokus, **M** = beberapa sesi, **L** = pekerjaa
 
 **Pekerjaan:**
 
-- Model data TypeScript:
-  - Berita: `title`, `slug`, `date`, `category`, `excerpt`, `cover`, `author`, `published`, `body` (blok paragraf, heading, kutipan, gambar, daftar).
-  - Kegiatan: `title`, `date?`, `category`, `excerpt`, `cover`, `link?`.
-- Loader koleksi dan validator build: slug unik, field wajib, tanggal valid, kategori dikenal, cover ada, artikel `published: false` tidak ikut.
-- Skrip `check:content` dijalankan sebelum build; satu unit test kecil untuk validator memakai `bun test`.
-- Halaman Kegiatan: intro, filter kategori client-side, grid, empty state.
-- Halaman Berita: artikel unggulan, filter kategori, grid, empty state.
-- Detail berita: `generateStaticParams`, `dynamicParams = false`, breadcrumb, metadata, isi, kredit foto, berbagi, artikel terkait.
-- Berbagi memakai Web Share API dengan fallback salin URL; tidak ada kontrol inert.
-- Gambar sampul memakai rasio konsisten dan alt text.
+- Model data TypeScript untuk berita dan kegiatan, dengan cover opsional.
+- Validator konten: slug unik, tanggal valid, kategori dikenal, body valid, cover ada bila diisi, artikel draf tidak tampil.
+- `check:content` berjalan sebelum `next build`.
+- Halaman Kegiatan: intro, filter kategori, grid, empty state. Kegiatan awal kosong.
+- Halaman Berita: artikel unggulan, filter kategori, grid.
+- Satu pengumuman faktual tentang status website sebagai artikel awal.
+- Detail berita: route statis, breadcrumb, metadata, body, berbagi, artikel terkait.
+- Tanpa gambar kartu, search, pagination, atau detail kegiatan.
 
 **Gate selesai:**
 
 - Artikel draf tidak muncul di halaman publik.
-- Setiap artikel memiliki URL stabil dan halaman statis.
+- Halaman detail berita dihasilkan statis dari data.
 - Filter bekerja dengan keyboard dan menampilkan empty state.
 - Berbagi berfungsi atau fallback terlihat.
-- Tidak ada route dinamis yang gagal saat build.
+- Validator konten berjalan sebelum build dan menolak data tidak valid.
+- Kegiatan kosong menampilkan empty state, bukan data rekaan.
 
 **Prasyarat konten:** C2 untuk isi peluncuran; pengembangan boleh memakai data uji yang ditandai.
 
@@ -521,3 +524,4 @@ Tidak dijadwalkan. Masing-masing memerlukan revisi PRD dan bukti kebutuhan.
 | 1.3   | 2026-11-30 | M1: route stub, header statis, dialog mobile, scope komponen, token muted AA |
 | 1.4   | 2026-11-30 | M2: hero faktual, foto wilayah berlisensi, section berbasis konten tersedia |
 | 1.5   | 2026-11-30 | M3: identitas terkonfirmasi, panel status C1, Kontak Instagram dan lokasi |
+| 1.6   | 2026-12-01 | M4: model konten tervalidasi, satu pengumuman faktual, filter, detail berita statis |
