@@ -247,6 +247,25 @@ describe("validateGallery", () => {
     expect(errors.some((error) => error.includes("foto"))).toBe(true);
   });
 
+  test("allows pending photo whose file is outside public", () => {
+    const errors = validateGallery(
+      [
+        album({
+          photos: [
+            photo(),
+            photo({
+              id: "foto-2",
+              src: "/images/pending.jpg",
+              consent: false,
+            }),
+          ],
+        }),
+      ],
+      { assetExists: (src) => src === "/assets/hero-kapuas-bridge.jpg" },
+    );
+    expect(errors).toEqual([]);
+  });
+
   test("rejects published album without approved photos", () => {
     const errors = validateGallery([
       album({ photos: [photo({ consent: false })] }),

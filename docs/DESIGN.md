@@ -569,6 +569,7 @@ Jika foto dokumentasi belum tersedia, kartu berita dan kegiatan tampil tanpa gam
 - Foto hanya tampil jika `consent: true`. Jangan memakai foto stok atau placeholder palsu.
 - Setiap tile adalah `button` native dengan label "Buka foto" dan nama aksesibel yang menyebut alt foto.
 - Jika belum ada foto berizin, halaman menampilkan empty state.
+- File foto yang belum disetujui disimpan di luar `public/` sampai izinnya disetujui.
 
 ### 8.6 Category Filter
 
@@ -762,7 +763,7 @@ Card kegiatan menampilkan tanggal dan lokasi **hanya jika tersedia**.
 
 ### 9.6 Galeri — `/galeri/`
 
-**Urutan section:** page intro → filter kategori atau tahun (jika data tersedia) → grid foto → lightbox → empty state.
+**Urutan section:** page intro → filter album (jika data tersedia) → grid foto → lightbox → empty state.
 
 **Aturan:**
 
@@ -898,7 +899,7 @@ src/
 │   │   ├── breadcrumb.tsx
 │   │   └── empty-state.tsx
 │   ├── content/
-│   │   ├── news-card.tsx
+│   │   ├── article-card.tsx
 │   │   ├── activity-card.tsx
 │   │   ├── gallery-grid.tsx
 │   │   ├── category-filter.tsx

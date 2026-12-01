@@ -227,7 +227,10 @@ export function validateGallery(
         if (!photo.src.startsWith("/")) {
           errors.push(`${photoLabel}: src harus diawali /`);
         }
-        if (!(options.assetExists ?? (() => true))(photo.src)) {
+        if (
+          photo.consent &&
+          !(options.assetExists ?? (() => true))(photo.src)
+        ) {
           errors.push(`${photoLabel}: foto tidak ditemukan (${photo.src})`);
         }
       }

@@ -22,6 +22,20 @@ const errors = [
   ...validateReflections(REFLECTIONS, { assetExists }),
 ];
 
+const reflectionDetailPage = join(
+  process.cwd(),
+  "src/app/spiritualitas/[slug]/page.tsx",
+);
+
+if (
+  REFLECTIONS.some((reflection) => reflection.published) &&
+  !existsSync(reflectionDetailPage)
+) {
+  errors.push(
+    "Renungan terbit ada tetapi route detail /spiritualitas/[slug] belum dibuat.",
+  );
+}
+
 if (errors.length > 0) {
   console.error("Konten tidak valid:");
   for (const error of errors) console.error(`- ${error}`);

@@ -59,7 +59,7 @@ Teknis   M0 ── M1 ── M2 ── M3 ── M4 ── M5 ── M6 ── M
 | RM-028 | Kategori berita dan kegiatan memakai daftar persis dari PRD | Diskusi |
 | RM-029 | Kegiatan tidak memiliki halaman detail; tautan opsional menuju berita, album, atau Instagram | Diskusi |
 | RM-030 | M5 memakai filter album saja; tahun dan kategori album menjadi metadata; kategori album memakai daftar kegiatan PRD | Diskusi |
-| RM-031 | Foto hanya dirender bila `consent: true`; album terbit wajib punya minimal satu foto berizin | Diskusi |
+| RM-031 | Foto hanya dirender bila `consent: true`; album terbit wajib punya minimal satu foto berizin; file pending disimpan di luar `public/` | Diskusi |
 | RM-032 | Detail renungan ditunda sampai ada renungan terbit yang sudah ditinjau, karena static export menolak `generateStaticParams` kosong | Diskusi |
 | RM-033 | Kategori renungan memakai jenis konten PRD: Renungan, Refleksi iman, Inspirasi Kitab Suci, Doa orang muda, Pengenalan Santo Yohanes Berchmans | Diskusi |
 | RM-034 | Tanpa C3, Galeri dan Spiritualitas menampilkan empty state; tidak ada placeholder foto atau renungan | Diskusi |
