@@ -7,6 +7,7 @@ import { ArticleBody } from "@/components/content/article-body";
 import { ArticleCard } from "@/components/content/article-card";
 import { ArticleShare } from "@/components/content/article-share";
 import { Breadcrumb } from "@/components/content/breadcrumb";
+import { JsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/container";
 import { NEWS_ARTICLES } from "@/content/news";
 import {
@@ -17,6 +18,8 @@ import {
 } from "@/lib/content";
 import { formatDate } from "@/lib/date";
 import { createPageMetadata } from "@/lib/metadata";
+import { getSiteUrl } from "@/lib/site";
+import { buildBreadcrumbJsonLd } from "@/lib/structured-data";
 
 export const dynamicParams = false;
 
@@ -62,6 +65,16 @@ export default async function BeritaDetailPage({
 
   return (
     <article>
+      <JsonLd
+        data={buildBreadcrumbJsonLd(
+          [
+            { name: "Beranda", path: "/" },
+            { name: "Berita", path: "/berita/" },
+            { name: article.title, path: `/berita/${article.slug}/` },
+          ],
+          getSiteUrl(),
+        )}
+      />
       <Container>
         <div className="py-8 sm:py-12">
           <Breadcrumb

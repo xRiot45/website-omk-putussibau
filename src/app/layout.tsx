@@ -3,9 +3,11 @@ import { DM_Serif_Display, Inter } from "next/font/google";
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { JsonLd } from "@/components/seo/json-ld";
 import { SkipLink } from "@/components/ui/skip-link";
 import { ORGANIZATION } from "@/data/organization";
 import { getSiteUrl } from "@/lib/site";
+import { buildOrganizationJsonLd } from "@/lib/structured-data";
 
 import "./globals.css";
 
@@ -44,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           {children}
         </main>
+        <JsonLd data={buildOrganizationJsonLd(getSiteUrl())} />
         <SiteFooter />
       </body>
     </html>
