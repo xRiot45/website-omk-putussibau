@@ -29,9 +29,15 @@ export function GalleryLightbox({
   onNext,
 }: GalleryLightboxProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
   const photo = photos[index];
 
   useEffect(() => {
+    returnFocusRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+
     const dialog = dialogRef.current;
     if (!dialog) return;
 
@@ -42,6 +48,7 @@ export function GalleryLightbox({
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      returnFocusRef.current?.focus();
     };
   }, []);
 
@@ -92,17 +99,17 @@ export function GalleryLightbox({
       aria-label="Lihat foto galeri"
       onClose={onClose}
       onKeyDown={handleDialogKeyDown}
-      className="m-auto max-h-[92dvh] w-[min(96vw,72rem)] max-w-5xl overflow-hidden rounded-lg border border-white/20 bg-omk-green-deep text-white backdrop:bg-omk-green-deep/80"
+      className="m-auto max-h-[92dvh] w-[min(96vw,72rem)] max-w-5xl overflow-hidden border border-gold/30 bg-forest p-0 text-ivory backdrop:bg-forest/90"
     >
       <div className="flex max-h-[92dvh] flex-col">
-        <div className="flex shrink-0 items-center justify-between gap-4 border-b border-white/20 p-4 sm:p-6">
-          <p className="min-w-0 text-body-sm font-medium text-surface-green">
+        <div className="flex shrink-0 items-center justify-between gap-4 border-b border-gold/20 p-4 sm:p-6">
+          <p className="min-w-0 text-xs uppercase tracking-[0.16em] text-gold-light">
             {photo.albumTitle}
           </p>
           <button
             type="button"
             onClick={() => dialogRef.current?.close()}
-            className="inline-flex min-h-11 shrink-0 items-center rounded-md border border-white/40 px-4 text-sm font-semibold text-white transition-[background-color,border-color,color,transform] duration-150 ease-out hover:bg-white/10 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-omk-yellow"
+            className="inline-flex min-h-11 shrink-0 items-center border border-gold/40 px-4 text-xs font-semibold uppercase tracking-[0.12em] text-gold-light transition-colors duration-200 hover:bg-gold/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-light"
           >
             Tutup
           </button>
@@ -114,21 +121,18 @@ export function GalleryLightbox({
             alt={photo.alt}
             width={photo.width}
             height={photo.height}
-            className="mx-auto max-h-[60vh] w-auto max-w-full rounded-md object-contain"
+            className="mx-auto max-h-[60vh] w-auto max-w-full object-contain"
           />
 
           <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
             <div className="max-w-3xl">
-              {photo.caption ? (
-                <p className="text-body-md text-white">{photo.caption}</p>
-              ) : null}
               {photo.credit ? (
-                <p className="mt-1 text-body-sm text-surface-green">
+                <p className="text-body-sm text-ivory/50">
                   Foto: {photo.credit}
                 </p>
               ) : null}
             </div>
-            <p className="text-body-sm text-surface-green" aria-live="polite">
+            <p className="text-body-sm text-ivory/50" aria-live="polite">
               {index + 1} dari {photos.length}
               <span className="sr-only">. {photo.alt}</span>
             </p>
@@ -139,14 +143,14 @@ export function GalleryLightbox({
               <button
                 type="button"
                 onClick={onPrevious}
-                className="inline-flex min-h-11 shrink-0 items-center rounded-md border border-white/40 px-4 text-sm font-semibold text-white transition-[background-color,border-color,color,transform] duration-150 ease-out hover:bg-white/10 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-omk-yellow"
+                className="inline-flex min-h-11 shrink-0 items-center border border-gold/40 px-4 text-xs font-semibold uppercase tracking-[0.12em] text-gold-light transition-colors duration-200 hover:bg-gold/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-light"
               >
                 Sebelumnya
               </button>
               <button
                 type="button"
                 onClick={onNext}
-                className="inline-flex min-h-11 shrink-0 items-center rounded-md border border-white/40 px-4 text-sm font-semibold text-white transition-[background-color,border-color,color,transform] duration-150 ease-out hover:bg-white/10 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-omk-yellow"
+                className="inline-flex min-h-11 shrink-0 items-center border border-gold/40 px-4 text-xs font-semibold uppercase tracking-[0.12em] text-gold-light transition-colors duration-200 hover:bg-gold/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-light"
               >
                 Berikutnya
               </button>
