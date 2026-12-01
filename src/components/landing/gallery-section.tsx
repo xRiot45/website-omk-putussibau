@@ -40,45 +40,35 @@ export function GallerySection({ album }: { album: GalleryAlbum }) {
           <SampleBadge tone="dark" />
         </div>
 
-        <div className="mt-12 grid auto-rows-[180px] grid-cols-2 gap-3 lg:auto-rows-[220px] lg:grid-cols-4">
-          {photos.map((photo, photoIndex) => {
-            const isLead = photoIndex === 0;
-            const isTall = photoIndex === 2;
-
-            return (
-              <button
-                key={photo.id}
-                type="button"
-                onClick={() => setIndex(photoIndex)}
-                aria-label={`Buka foto: ${photo.alt}`}
-                className={`group relative overflow-hidden bg-forest-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-light ${
-                  isLead ? "col-span-2 row-span-2" : ""
-                } ${isTall ? "lg:row-span-2" : ""}`}
+        <div className="mt-12 columns-2 gap-3 lg:columns-3">
+          {photos.map((photo, photoIndex) => (
+            <button
+              key={photo.id}
+              type="button"
+              onClick={() => setIndex(photoIndex)}
+              aria-label={`Buka foto: ${photo.alt}`}
+              className="group relative mb-3 block w-full break-inside-avoid overflow-hidden bg-forest-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-light"
+            >
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                sizes="(min-width: 1024px) 33vw, 50vw"
+                className="h-auto w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 bg-forest/0 transition-colors duration-500 group-hover:bg-forest/20"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute bottom-0 left-0 bg-forest/85 px-3 py-2 font-display text-sm text-gold"
               >
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  sizes={
-                    isLead
-                      ? "(min-width: 1024px) 50vw, 100vw"
-                      : "(min-width: 1024px) 25vw, 50vw"
-                  }
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                />
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-forest/0 transition-colors duration-500 group-hover:bg-forest/20"
-                />
-                <span
-                  aria-hidden="true"
-                  className="absolute bottom-0 left-0 bg-forest/85 px-3 py-2 font-display text-sm text-gold"
-                >
-                  {String(photoIndex + 1).padStart(2, "0")}
-                </span>
-              </button>
-            );
-          })}
+                {String(photoIndex + 1).padStart(2, "0")}
+              </span>
+            </button>
+          ))}
         </div>
       </Container>
 
