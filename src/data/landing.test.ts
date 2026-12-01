@@ -23,3 +23,21 @@ describe("Visi Misi dan kutipan Alkitab", () => {
     expect(LANDING.quote.attribution).toContain("Lembaga Alkitab Indonesia");
   });
 });
+
+describe("Santo Yohanes Berchmans", () => {
+  test("has the verified timeline", () => {
+    expect(LANDING.saint.title).toBe("Santo Yohanes Berchmans");
+    expect(LANDING.saint.timeline.map((item) => item.year)).toEqual([
+      "1599",
+      "1616",
+      "1621",
+      "1888",
+    ]);
+    expect(LANDING.saint.feast).toBe("Pesta 26 November");
+  });
+
+  test("credits the public-domain portrait", () => {
+    expect(LANDING.saint.source).toContain("Rijksmuseum");
+    expect(LANDING.saint.source).toContain("CC0");
+  });
+});

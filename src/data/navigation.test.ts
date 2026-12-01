@@ -19,4 +19,15 @@ describe("LANDING_NAV", () => {
     expect(ids).not.toContain("cerita");
     expect(ids).not.toContain("renungan");
   });
+
+  test("places Santo between Tentang and Nilai", () => {
+    expect(LANDING_NAV.map((item) => item.id)).toEqual([
+      "tentang",
+      "santo",
+      "nilai",
+      "kegiatan",
+      "galeri",
+      "kontak",
+    ]);
+  });
 });

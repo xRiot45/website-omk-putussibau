@@ -46,6 +46,32 @@ export const LANDING = {
     ],
     note: "Contoh untuk pratinjau desain.",
   },
+  saint: {
+    title: "Santo Yohanes Berchmans",
+    subtitle: "Orang muda yang setia pada hal kecil.",
+    paragraphs: [
+      "Yohanes Berchmans lahir di Diest, Belgia, pada 13 Maret 1599. Ia masuk Serikat Yesus pada 24 September 1616 dan wafat di Roma pada 13 Agustus 1621, dalam usia 22 tahun.",
+      "Ia dikenal karena kesetiaan pada tugas harian, doa, dan pelayanan sebagai misdinar. Gereja menghormatinya sebagai pelindung misdinar, pelajar, dan orang muda.",
+      "Bagi OMK Putussibau, kisahnya menjadi ajakan untuk merawat iman dalam langkah kecil: hadir, melayani, dan setia pada hal yang dipercayakan.",
+    ],
+    feast: "Pesta 26 November",
+    timeline: [
+      { year: "1599", title: "Lahir di Diest", body: "Belgia, 13 Maret." },
+      {
+        year: "1616",
+        title: "Masuk Serikat Yesus",
+        body: "Novisiat, 24 September.",
+      },
+      {
+        year: "1621",
+        title: "Wafat di Roma",
+        body: "13 Agustus, usia 22 tahun.",
+      },
+      { year: "1888", title: "Dikanonisasi", body: "Oleh Paus Leo XIII." },
+    ],
+    source:
+      "Sumber: Catholic Encyclopedia dan Wikipedia. Potret: Rijksmuseum, CC0.",
+  },
   values: {
     eyebrow: "Nilai",
     title: "Empat arah yang menjaga kami tetap bergerak.",

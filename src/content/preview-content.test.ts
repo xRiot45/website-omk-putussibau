@@ -34,6 +34,10 @@ describe("preview content", () => {
     }
   });
 
+  test("has the Saint John Berchmans portrait", () => {
+    expect(exists("/assets/stock/saint-berchmans.webp")).toBe(true);
+  });
+
   test("removes news and reflection routes and content", () => {
     for (const path of [
       "src/app/berita",

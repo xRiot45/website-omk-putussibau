@@ -7,6 +7,7 @@ import { InstagramSection } from "@/components/landing/instagram-section";
 import { LandingHero } from "@/components/landing/landing-hero";
 import { ManifestoMarquee } from "@/components/landing/manifesto-marquee";
 import { QuoteSection } from "@/components/landing/quote-section";
+import { SaintSection } from "@/components/landing/saint-section";
 import { ValuesSection } from "@/components/landing/values-section";
 import { ACTIVITIES } from "@/content/activities";
 import { GALLERY_ALBUMS } from "@/content/gallery";
@@ -32,6 +33,7 @@ export default function Home() {
       <LandingHero />
       <ManifestoMarquee />
       <AboutSection />
+      <SaintSection />
       <ValuesSection />
       <ActivitiesSection activities={activities} />
       {album ? <GallerySection album={album} /> : null}
