@@ -1020,6 +1020,10 @@ Dapat dipakai setelah disesuaikan dengan konteks: Kenali Kami · Jelajahi Kegiat
 - URL yang mudah dibaca.
 - Canonical URL jika diperlukan.
 - Struktur heading yang benar.
+- OG image default: `/assets/og-default.jpg`, 1200x630, foto Jembatan Kapuas berlisensi CC BY-SA 3.0, dengan kredit Lookmie di gambar dan footer.
+- Canonical memakai `getSiteUrl()`; build lokal boleh localhost, produksi memakai domain atau host Vercel.
+- JSON-LD hanya Organization, WebSite, dan BreadcrumbList. Tidak ada Article untuk pengumuman status website.
+- Structured data tidak boleh memuat alamat jalan, statistik, atau klaim yang belum terverifikasi.
 
 **Kartu berita:**
 

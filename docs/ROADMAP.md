@@ -1,7 +1,7 @@
 ---
 project: Website OMK Santo Yohanes Berchmans Putussibau
 doc_type: Roadmap Pengerjaan dan Peluncuran
-version: "1.7"
+version: "1.8"
 status: Disetujui
 language: id
 companion_docs: [PRD.md, DESIGN.md]
@@ -65,6 +65,12 @@ Teknis   M0 ── M1 ── M2 ── M3 ── M4 ── M5 ── M6 ── M
 | RM-034 | Tanpa C3, Galeri dan Spiritualitas menampilkan empty state; tidak ada placeholder foto atau renungan | Diskusi |
 | RM-035 | Lightbox galeri memakai `dialog` native tanpa dependensi baru | Teknis |
 | RM-036 | Setiap foto galeri punya `id` unik per album untuk key stabil dan posisi lightbox | Teknis |
+| RM-037 | OG default memakai foto Jembatan Kapuas berlisensi CC BY-SA 3.0, crop 1200x630, dengan kredit Lookmie | Diskusi |
+| RM-038 | Canonical memakai `getSiteUrl()`; build lokal boleh localhost, produksi memakai env atau host Vercel | Diskusi |
+| RM-039 | JSON-LD M6 hanya Organization, WebSite, dan BreadcrumbList; tanpa Article untuk pengumuman meta | Diskusi |
+| RM-040 | Lighthouse M6 diukur dengan `serve` dan xvfb; target mobile homepage minimal 90 | Teknis |
+| RM-041 | Hero memakai WebP pra-optimasi; JPG asli dipertahankan untuk OG; `logo.png` dipindah ke `docs/assets/` | Teknis |
+| RM-042 | `sitemap.ts` dan `robots.ts` memakai `export const dynamic = "force-static"` untuk static export | Teknis |
 
 ## 2. Kondisi Awal Repositori
 
@@ -308,21 +314,23 @@ Skala estimasi: **S** = satu sesi fokus, **M** = beberapa sesi, **L** = pekerjaa
 
 **Pekerjaan:**
 
-- Metadata unik per halaman, canonical, Open Graph dengan gambar statis.
-- `sitemap.ts` dan `robots.txt`; verifikasi hasilnya ada di `out/`. Jika tidak kompatibel dengan export, hasilkan sebagai berkas statis saat build.
-- Halaman 404 yang jelas.
-- Structured data hanya untuk fakta terverifikasi.
-- Audit heading, alt text, kontras, focus-visible, target sentuh, dan reduced motion.
-- Audit tautan internal dan eksternal; tidak ada kontrol inert.
-- Optimasi gambar: resize, WebP/AVIF, dimensi eksplisit, lazy loading, prioritas LCP.
-- Uji Lighthouse minimal 90 untuk Performance pada pengujian mobile yang representatif.
-- Uji responsif 360, 390, 768, 1024, 1280, 1440px.
+- Metadata unik per halaman, canonical, Open Graph 1200x630, dan Twitter card.
+- `sitemap.ts` dan `robots.ts` dengan `force-static`; hasilnya ada di `out/`.
+- Halaman 404 berbahasa Indonesia dengan noindex.
+- Structured data Organization, WebSite, dan BreadcrumbList saja.
+- Audit heading, alt text, kontras, focus-visible, target sentuh, reduced motion, dan tautan.
+- Optimasi hero ke WebP, dimensi eksplisit, lazy loading, prioritas LCP.
+- Uji Lighthouse mobile homepage minimal 90 dengan `serve` dan xvfb.
+- Uji responsif 320, 360, 390, 768, 1024, 1280, 1440px.
 - Pastikan pencarian tidak tampil karena belum diimplementasikan.
 
 **Gate selesai:**
 
 - AC-001 sampai AC-006 terpenuhi dengan bukti pengujian.
 - Sitemap dan `robots.txt` benar di hasil build.
+- 404 mengembalikan status 404 dan noindex.
+- OG image 1200x630 dengan kredit.
+- Lighthouse Performance mobile homepage minimal 90.
 - Tidak ada error konsol yang menghalangi penggunaan.
 - Tidak ada overflow horizontal atau elemen utama terpotong.
 
@@ -534,3 +542,4 @@ Tidak dijadwalkan. Masing-masing memerlukan revisi PRD dan bukti kebutuhan.
 | 1.5   | 2026-11-30 | M3: identitas terkonfirmasi, panel status C1, Kontak Instagram dan lokasi |
 | 1.6   | 2026-12-01 | M4: model konten tervalidasi, satu pengumuman faktual, filter, detail berita statis |
 | 1.7   | 2026-12-01 | M5: model galeri dan renungan tervalidasi, lightbox native, empty state sampai C3, detail renungan ditunda |
+| 1.8   | 2026-12-01 | M6: metadata, canonical, OG, sitemap, robots, 404, JSON-LD, audit aksesibilitas dan performa |
