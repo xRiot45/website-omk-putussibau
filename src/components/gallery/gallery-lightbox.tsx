@@ -1,0 +1,129 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef } from "react";
+
+import type { GalleryPhoto } from "@/content/types";
+
+export type GalleryPhotoView = GalleryPhoto & {
+  albumTitle: string;
+};
+
+type GalleryLightboxProps = {
+  photos: readonly GalleryPhotoView[];
+  index: number;
+  onClose: () => void;
+  onPrevious: () => void;
+  onNext: () => void;
+};
+
+export function GalleryLightbox({
+  photos,
+  index,
+  onClose,
+  onPrevious,
+  onNext,
+}: GalleryLightboxProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const photo = photos[index];
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (!dialog.open) dialog.showModal();
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      if (dialog.open) dialog.close();
+    };
+  }, []);
+
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        onPrevious();
+      }
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        onNext();
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onPrevious, onNext]);
+
+  if (!photo) return null;
+
+  return (
+    <dialog
+      ref={dialogRef}
+      aria-label="Lihat foto galeri"
+      onClose={onClose}
+      className="m-auto max-h-[92dvh] w-[min(96vw,72rem)] max-w-5xl overflow-y-auto rounded-lg border border-white/20 bg-omk-green-deep p-4 text-white backdrop:bg-omk-green-deep/80 sm:p-6"
+    >
+      <div className="flex items-center justify-between gap-4">
+        <p className="min-w-0 text-body-sm font-medium text-surface-green">
+          {photo.albumTitle}
+        </p>
+        <button
+          type="button"
+          onClick={() => dialogRef.current?.close()}
+          className="inline-flex min-h-11 shrink-0 items-center rounded-md border border-white/40 px-4 text-sm font-semibold text-white transition-[background-color,border-color,color,transform] duration-150 ease-out hover:bg-white/10 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-omk-yellow"
+        >
+          Tutup
+        </button>
+      </div>
+
+      <div className="mt-4">
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          width={photo.width}
+          height={photo.height}
+          className="mx-auto max-h-[60vh] w-auto max-w-full rounded-md object-contain"
+        />
+      </div>
+
+      <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
+        <div className="max-w-3xl">
+          {photo.caption ? (
+            <p className="text-body-md text-white">{photo.caption}</p>
+          ) : null}
+          {photo.credit ? (
+            <p className="mt-1 text-body-sm text-surface-green">
+              Foto: {photo.credit}
+            </p>
+          ) : null}
+        </div>
+        <p className="text-body-sm text-surface-green" aria-live="polite">
+          {index + 1} dari {photos.length}
+        </p>
+      </div>
+
+      {photos.length > 1 ? (
+        <div className="mt-4 flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={onPrevious}
+            className="inline-flex min-h-11 shrink-0 items-center rounded-md border border-white/40 px-4 text-sm font-semibold text-white transition-[background-color,border-color,color,transform] duration-150 ease-out hover:bg-white/10 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-omk-yellow"
+          >
+            Sebelumnya
+          </button>
+          <button
+            type="button"
+            onClick={onNext}
+            className="inline-flex min-h-11 shrink-0 items-center rounded-md border border-white/40 px-4 text-sm font-semibold text-white transition-[background-color,border-color,color,transform] duration-150 ease-out hover:bg-white/10 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-omk-yellow"
+          >
+            Berikutnya
+          </button>
+        </div>
+      ) : null}
+    </dialog>
+  );
+}
