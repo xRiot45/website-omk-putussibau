@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import type { KeyboardEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 
@@ -66,9 +66,7 @@ export function MobileMenu() {
       const desktopNav = document.querySelector<HTMLElement>(
         'header nav[aria-label="Navigasi utama"]',
       );
-      const fallback =
-        desktopNav?.querySelector<HTMLElement>('a[aria-current="page"]') ??
-        desktopNav?.querySelector<HTMLElement>("a[href]");
+      const fallback = desktopNav?.querySelector<HTMLElement>("a[href]");
       fallback?.focus();
     };
 
@@ -107,10 +105,10 @@ export function MobileMenu() {
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={openMenu}
-        className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-surface px-3 text-sm font-semibold text-foreground transition-[transform,background-color] duration-150 ease-out hover:bg-surface-soft active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-omk-green lg:hidden"
+        className="inline-flex min-h-11 items-center gap-2 border border-ivory/40 px-3 text-xs font-semibold uppercase tracking-[0.12em] text-ivory transition-colors duration-200 hover:bg-ivory/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-light lg:hidden"
       >
         Menu
-        <Menu aria-hidden="true" className="size-5" />
+        <Menu aria-hidden="true" className="size-5" strokeWidth={1.5} />
       </button>
 
       <dialog
@@ -118,15 +116,15 @@ export function MobileMenu() {
         id="mobile-menu"
         aria-labelledby="mobile-menu-title"
         onKeyDown={handleKeyDown}
-        className="m-0 h-dvh max-h-none w-full max-w-none border-0 bg-background p-0 text-foreground backdrop:bg-omk-green-deep/50 lg:hidden"
+        className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto border-0 bg-forest p-0 text-ivory backdrop:bg-forest/80 lg:hidden"
       >
         <div className="flex min-h-dvh flex-col">
-          <div className="border-b border-border bg-surface">
+          <div className="border-b border-ivory/15">
             <Container>
-              <div className="flex min-h-16 items-center justify-between gap-4 py-3">
+              <div className="flex min-h-[4.5rem] items-center justify-between gap-4 py-2">
                 <BrandMark onNavigate={closeMenu} />
                 <IconButton label="Tutup menu" onClick={closeMenu}>
-                  <X aria-hidden="true" className="size-5" />
+                  <X aria-hidden="true" className="size-5" strokeWidth={1.5} />
                 </IconButton>
               </div>
             </Container>
@@ -143,15 +141,24 @@ export function MobileMenu() {
             </div>
           </Container>
 
-          <div className="mt-auto border-t border-border">
+          <div className="mt-auto border-t border-ivory/15">
             <Container>
               <div className="py-6">
                 <TextLink
                   href={ORGANIZATION.instagram.url}
-                  className="inline-flex min-h-11 items-center"
+                  tone="inverse"
+                  className="inline-flex min-h-11 items-center gap-2 text-sm"
                 >
-                  Instagram OMK Putussibau
+                  {ORGANIZATION.instagram.handle}
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="size-4"
+                    strokeWidth={1.5}
+                  />
                 </TextLink>
+                <p className="mt-4 max-w-xs text-xs leading-relaxed text-ivory/50">
+                  Pratinjau desain. Konten contoh, bukan publikasi resmi.
+                </p>
               </div>
             </Container>
           </div>

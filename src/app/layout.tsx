@@ -45,14 +45,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="id"
       className={`${manrope.variable} ${fraunces.variable} h-full`}
     >
-      <body className="flex min-h-full flex-col bg-background font-sans text-foreground antialiased">
+      <body className="flex min-h-full flex-col bg-paper font-sans text-ink antialiased">
         <MotionProvider>
           <SkipLink />
           <SiteHeader />
           <main
             id="main-content"
             tabIndex={-1}
-            className="flex-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-omk-green"
+            className="flex-1 scroll-mt-28 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
           >
             {children}
           </main>

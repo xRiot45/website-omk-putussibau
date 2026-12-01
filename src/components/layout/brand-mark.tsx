@@ -13,7 +13,7 @@ export function BrandMark({ onNavigate }: BrandMarkProps) {
       href="/"
       onClick={onNavigate}
       aria-label={`${ORGANIZATION.name}, Beranda`}
-      className="flex min-w-0 items-center gap-3 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-omk-green"
+      className="flex min-w-0 items-center gap-3 text-ivory transition-colors duration-200 hover:text-gold-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-light"
     >
       <Image
         src="/assets/logo-128.png"
@@ -21,10 +21,11 @@ export function BrandMark({ onNavigate }: BrandMarkProps) {
         width={56}
         height={56}
         priority
-        className="size-12 shrink-0 lg:size-14"
+        className="size-10 shrink-0 lg:size-11"
       />
-      <span className="min-w-0 font-display text-base leading-tight text-foreground sm:text-lg md:text-xl">
-        {ORGANIZATION.name}
+      <span className="min-w-0 truncate font-display text-base leading-tight sm:text-lg">
+        <span className="sm:hidden">OMK Putussibau</span>
+        <span className="hidden sm:inline">{ORGANIZATION.name}</span>
       </span>
     </Link>
   );
