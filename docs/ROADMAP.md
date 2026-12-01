@@ -257,7 +257,7 @@ Skala estimasi: **S** = satu sesi fokus, **M** = beberapa sesi, **L** = pekerjaa
 
 - Artikel draf tidak muncul di halaman publik.
 - Halaman detail berita dihasilkan statis dari data.
-- Filter bekerja dengan keyboard dan menampilkan empty state.
+- Filter bekerja dengan keyboard dan hanya menampilkan kategori yang punya data.
 - Berbagi berfungsi atau fallback terlihat.
 - Validator konten berjalan sebelum build dan menolak data tidak valid.
 - Kegiatan kosong menampilkan empty state, bukan data rekaan.

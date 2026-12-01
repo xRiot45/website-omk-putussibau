@@ -66,9 +66,61 @@ describe("validateNewsArticles", () => {
           },
         }),
       ],
-      { coverExists: () => false },
+      { assetExists: () => false },
     );
     expect(errors.some((error) => error.includes("cover"))).toBe(true);
+  });
+
+  test("rejects missing body image file", () => {
+    const errors = validateNewsArticles(
+      [
+        news({
+          body: [
+            {
+              type: "image",
+              src: "/images/tidak-ada.jpg",
+              alt: "Foto",
+              width: 100,
+              height: 100,
+            },
+          ],
+        }),
+      ],
+      { assetExists: () => false },
+    );
+    expect(errors.some((error) => error.includes("gambar"))).toBe(true);
+  });
+
+  test("rejects body image without a leading slash", () => {
+    const errors = validateNewsArticles([
+      news({
+        body: [
+          {
+            type: "image",
+            src: "images/foto.jpg",
+            alt: "Foto",
+            width: 100,
+            height: 100,
+          },
+        ],
+      }),
+    ]);
+    expect(errors.some((error) => error.includes("gambar"))).toBe(true);
+  });
+
+  test("rejects an empty list item", () => {
+    const errors = validateNewsArticles([
+      news({ body: [{ type: "list", items: ["Isi", "  "] }] }),
+    ]);
+    expect(errors.some((error) => error.includes("daftar"))).toBe(true);
+  });
+
+  test("allows one published featured plus one draft featured", () => {
+    const errors = validateNewsArticles([
+      news({ featured: true }),
+      news({ slug: "draf", featured: true, published: false }),
+    ]);
+    expect(errors).toEqual([]);
   });
 
   test("rejects more than one featured article", () => {

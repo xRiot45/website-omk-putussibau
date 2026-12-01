@@ -18,6 +18,12 @@ export function getPublishedNews(
   return articles.filter((article) => article.published).sort(newestFirst);
 }
 
+export function getPublishedNewsSlugs(
+  articles: readonly NewsArticle[],
+): string[] {
+  return getPublishedNews(articles).map((article) => article.slug);
+}
+
 export function getFeaturedNews(
   articles: readonly NewsArticle[],
 ): NewsArticle | undefined {

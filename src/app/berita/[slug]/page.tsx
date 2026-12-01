@@ -9,15 +9,18 @@ import { Breadcrumb } from "@/components/content/breadcrumb";
 import { NewsCard } from "@/components/content/news-card";
 import { Container } from "@/components/ui/container";
 import { NEWS_ARTICLES } from "@/content/news";
-import { getPublishedNews, getRelatedNews, toNewsSummary } from "@/lib/content";
+import {
+  getPublishedNews,
+  getPublishedNewsSlugs,
+  getRelatedNews,
+  toNewsSummary,
+} from "@/lib/content";
 import { formatDate } from "@/lib/date";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return getPublishedNews(NEWS_ARTICLES).map((article) => ({
-    slug: article.slug,
-  }));
+  return getPublishedNewsSlugs(NEWS_ARTICLES).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({

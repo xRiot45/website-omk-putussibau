@@ -573,7 +573,7 @@ Jika foto dokumentasi belum tersedia, kartu berita dan kegiatan tampil tanpa gam
 - State aktif terlihat secara visual dan semantik.
 - Bekerja pada data lokal.
 - Menyediakan opsi kembali ke "Semua".
-- Hasil kosong menampilkan empty state.
+- Karena hanya kategori yang punya data yang ditampilkan, filter tidak menghasilkan daftar kosong. Empty state disediakan di level halaman saat belum ada data.
 - Pada mobile, kontrol dapat digulir horizontal tanpa menyebabkan overflow halaman.
 
 ### 8.7 Search

@@ -8,12 +8,12 @@ import {
   validateNewsArticles,
 } from "../src/content/validate";
 
-const coverExists = (src: string) =>
+const assetExists = (src: string) =>
   existsSync(join(process.cwd(), "public", src.replace(/^\//, "")));
 
 const errors = [
-  ...validateNewsArticles(NEWS_ARTICLES, { coverExists }),
-  ...validateActivities(ACTIVITIES, { coverExists }),
+  ...validateNewsArticles(NEWS_ARTICLES, { assetExists }),
+  ...validateActivities(ACTIVITIES, { assetExists }),
 ];
 
 if (errors.length > 0) {

@@ -8,7 +8,7 @@ import {
 } from "@/content/types";
 
 type ValidationOptions = {
-  coverExists?: (src: string) => boolean;
+  assetExists?: (src: string) => boolean;
 };
 
 function isDateOnly(value: string): boolean {
@@ -38,7 +38,7 @@ function validateCover(
   if (cover.width <= 0 || cover.height <= 0) {
     errors.push(`${label}: cover harus punya dimensi`);
   }
-  if (!(options.coverExists ?? (() => true))(cover.src)) {
+  if (!(options.assetExists ?? (() => true))(cover.src)) {
     errors.push(`${label}: cover tidak ditemukan (${cover.src})`);
   }
 }
@@ -46,6 +46,7 @@ function validateCover(
 function validateBlocks(
   blocks: readonly ContentBlock[],
   label: string,
+  options: ValidationOptions,
   errors: string[],
 ) {
   if (blocks.length === 0) {
@@ -63,15 +64,26 @@ function validateBlocks(
     if (block.type === "quote" && !nonEmpty(block.text)) {
       errors.push(`${label}: kutipan kosong`);
     }
-    if (block.type === "list" && block.items.length === 0) {
-      errors.push(`${label}: daftar kosong`);
+    if (block.type === "list") {
+      if (block.items.length === 0) {
+        errors.push(`${label}: daftar kosong`);
+      }
+      if (block.items.some((item) => !nonEmpty(item))) {
+        errors.push(`${label}: item daftar kosong`);
+      }
     }
     if (block.type === "image") {
       if (!nonEmpty(block.alt)) {
         errors.push(`${label}: alt gambar wajib diisi`);
       }
+      if (!block.src.startsWith("/")) {
+        errors.push(`${label}: gambar.src harus diawali /`);
+      }
       if (block.width <= 0 || block.height <= 0) {
         errors.push(`${label}: gambar harus punya dimensi`);
+      }
+      if (!(options.assetExists ?? (() => true))(block.src)) {
+        errors.push(`${label}: gambar tidak ditemukan (${block.src})`);
       }
     }
   }
@@ -109,9 +121,9 @@ export function validateNewsArticles(
     if (typeof article.published !== "boolean") {
       errors.push(`${label}: published harus boolean`);
     }
-    if (article.featured) featured += 1;
+    if (article.published && article.featured) featured += 1;
     validateCover(article.cover, label, options, errors);
-    validateBlocks(article.body, label, errors);
+    validateBlocks(article.body, label, options, errors);
   });
 
   if (featured > 1) errors.push("Hanya satu berita yang boleh featured");

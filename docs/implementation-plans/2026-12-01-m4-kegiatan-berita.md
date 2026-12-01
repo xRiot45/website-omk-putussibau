@@ -91,7 +91,7 @@ Reading this as: community activity and news archive, for OMK members and genera
 
 - Static export dengan satu artikel harus menghasilkan detail route, dan kegiatan kosong tidak boleh membuat build gagal. Verifikasi di Task 6 dan Task 7.
 - Artikel `published: false` harus tersaring dari daftar, detail, kategori, featured, dan related. Unit test di Task 3.
-- Filter kategori harus keyboard-operable, hanya menampilkan kategori yang punya data, dan menampilkan empty state. Verifikasi di Task 5 dan Task 7.
+- Filter kategori harus keyboard-operable dan hanya menampilkan kategori yang punya data. Empty state berlaku di level halaman. Verifikasi di Task 5 dan Task 7.
 - Berbagi artikel harus memakai Web Share API atau fallback salin URL; tidak boleh kontrol inert. Verifikasi di Task 6 dan Task 7.
 - Validator harus menolak slug duplikat, tanggal tidak valid, kategori asing, cover hilang, dan body kosong. Unit test di Task 2.
 - Copy pengumuman tidak boleh menyamar sebagai kegiatan komunitas atau memuat jadwal rekaan. Verifikasi di Task 2 dan Task 7.
@@ -1695,7 +1695,7 @@ R-23/R-38 PASS: tidak ada gambar, kegiatan, atau berita rekaan.
 R-24 PASS: tautan artikel dan breadcrumb menuju route nyata.
 R-25 PASS: muted 4.66:1; foreground 11.82:1; hijau 6.48:1.
 R-26 PASS: filter, share, dan tautan berfungsi.
-R-27 PASS: empty state kegiatan dan hasil filter tersedia.
+R-27 PASS: empty state kegiatan tersedia; filter hanya memuat kategori yang punya data sehingga hasil filter tidak kosong.
 R-32 PASS: filter keyboard, aria-pressed, fokus, skip link.
 R-35 PASS: build, detail route, filter, share, responsif diuji.
 R-39 PASS: heading, time, breadcrumb, native button, status live.

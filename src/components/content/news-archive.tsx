@@ -42,20 +42,14 @@ export function NewsArchive({
       <p className="sr-only" aria-live="polite">
         {filtered.length} berita ditampilkan.
       </p>
-      {filtered.length === 0 ? (
-        <p className="mt-8 text-body-md text-foreground">
-          Belum ada berita di kategori ini.
-        </p>
-      ) : (
-        <div
-          className={`${showFilter ? "mt-8 " : ""}grid gap-8 md:grid-cols-2 lg:grid-cols-3`}
-        >
-          {featured ? <NewsCard article={featured} featured /> : null}
-          {rest.map((article) => (
-            <NewsCard key={article.slug} article={article} />
-          ))}
-        </div>
-      )}
+      <div
+        className={`${showFilter ? "mt-8 " : ""}grid gap-8 md:grid-cols-2 lg:grid-cols-3`}
+      >
+        {featured ? <NewsCard article={featured} featured /> : null}
+        {rest.map((article) => (
+          <NewsCard key={article.slug} article={article} />
+        ))}
+      </div>
     </div>
   );
 }

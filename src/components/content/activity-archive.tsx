@@ -33,22 +33,16 @@ export function ActivityArchive({
       <p className="sr-only" aria-live="polite">
         {filtered.length} kegiatan ditampilkan.
       </p>
-      {filtered.length === 0 ? (
-        <p className="mt-8 text-body-md text-foreground">
-          Belum ada kegiatan di kategori ini.
-        </p>
-      ) : (
-        <div
-          className={`${showFilter ? "mt-8 " : ""}grid gap-8 md:grid-cols-2 lg:grid-cols-3`}
-        >
-          {filtered.map((activity) => (
-            <ActivityCard
-              key={`${activity.title}-${activity.date ?? ""}`}
-              activity={activity}
-            />
-          ))}
-        </div>
-      )}
+      <div
+        className={`${showFilter ? "mt-8 " : ""}grid gap-8 md:grid-cols-2 lg:grid-cols-3`}
+      >
+        {filtered.map((activity) => (
+          <ActivityCard
+            key={`${activity.title}-${activity.date ?? ""}`}
+            activity={activity}
+          />
+        ))}
+      </div>
     </div>
   );
 }
