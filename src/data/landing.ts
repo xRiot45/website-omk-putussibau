@@ -1,4 +1,5 @@
 import { ORGANIZATION } from "@/data/organization";
+import { STOCK_IMAGES } from "@/data/stock-images";
 
 export const LANDING = {
   hero: {
@@ -87,8 +88,10 @@ export const LANDING = {
       },
       { year: "1888", title: "Dikanonisasi", body: "Oleh Paus Leo XIII." },
     ],
-    source:
-      "Sumber: Catholic Encyclopedia dan Wikipedia. Potret: Rijksmuseum, CC0.",
+    imageSource: {
+      label: "Rijksmuseum, CC0",
+      href: STOCK_IMAGES.saintBerchmans.source,
+    },
   },
   values: {
     eyebrow: "Nilai",

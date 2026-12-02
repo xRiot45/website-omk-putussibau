@@ -10,21 +10,32 @@ export function SaintSection() {
     <section id="santo" className="bg-paper py-24 lg:py-32">
       <Container>
         <div className="grid items-start gap-14 lg:grid-cols-12 lg:gap-16">
-          <div className="relative order-2 mx-auto w-full max-w-md lg:order-1 lg:col-span-5 lg:max-w-none">
-            <div
-              aria-hidden="true"
-              className="absolute -inset-2 translate-x-2 translate-y-2 border border-gold/40"
-            />
-            <div className="relative aspect-[2/3] overflow-hidden bg-forest">
-              <Image
-                src={STOCK_IMAGES.saintBerchmans.src}
-                alt={STOCK_IMAGES.saintBerchmans.alt}
-                fill
-                sizes="(min-width: 1024px) 38vw, 100vw"
-                className="object-cover"
+          <figure className="order-2 mx-auto w-full max-w-md lg:order-1 lg:col-span-5 lg:max-w-none">
+            <div className="relative">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-2 translate-x-2 translate-y-2 border border-gold/40"
               />
+              <div className="relative aspect-[2/3] overflow-hidden bg-forest">
+                <Image
+                  src={STOCK_IMAGES.saintBerchmans.src}
+                  alt={STOCK_IMAGES.saintBerchmans.alt}
+                  fill
+                  sizes="(min-width: 1024px) 38vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
-          </div>
+            <figcaption className="mt-4 text-xs leading-relaxed text-muted">
+              Sumber gambar:{" "}
+              <a
+                href={LANDING.saint.imageSource.href}
+                className="underline decoration-line underline-offset-4 transition-colors duration-200 hover:text-forest-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest-800"
+              >
+                {LANDING.saint.imageSource.label}
+              </a>
+            </figcaption>
+          </figure>
 
           <div className="order-1 max-w-2xl lg:order-2 lg:col-span-7">
             <SectionHeading
@@ -68,10 +79,6 @@ export function SaintSection() {
               </div>
             ))}
           </div>
-
-          <p className="mt-8 border-t border-ivory/15 pt-4 text-xs leading-relaxed text-ivory/50">
-            {LANDING.saint.source}
-          </p>
         </div>
       </Container>
     </section>

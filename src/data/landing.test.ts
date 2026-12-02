@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 
 import { LANDING } from "@/data/landing";
 import { ORGANIZATION } from "@/data/organization";
+import { STOCK_IMAGES } from "@/data/stock-images";
 
 describe("Visi Misi dan kutipan Alkitab", () => {
   test("uses the official vision and mission", () => {
@@ -67,9 +68,12 @@ describe("Santo Yohanes Berchmans", () => {
     expect(LANDING.saint.feast).toBe("Pesta 26 November");
   });
 
-  test("credits the public-domain portrait", () => {
-    expect(LANDING.saint.source).toContain("Rijksmuseum");
-    expect(LANDING.saint.source).toContain("CC0");
+  test("places the portrait source under the image", () => {
+    expect(LANDING.saint.imageSource).toEqual({
+      label: "Rijksmuseum, CC0",
+      href: STOCK_IMAGES.saintBerchmans.source,
+    });
+    expect("source" in LANDING.saint).toBe(false);
   });
 });
 
