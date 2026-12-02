@@ -11,7 +11,7 @@ describe("activities layout gate", () => {
     );
   });
 
-  test("clears the wrapped mobile preview bar", () => {
-    expect(css).toContain("scroll-margin-top: 8rem;");
+  test("clears the fixed header without the preview bar", () => {
+    expect(css).toContain("scroll-margin-top: 6rem;");
   });
 });

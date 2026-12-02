@@ -89,7 +89,7 @@ function PinnedActivities({ activities }: { activities: readonly Activity[] }) {
 
   return (
     <div ref={pinnedRef} className="activities-pinned relative h-[300vh]">
-      <div className="sticky top-28 flex h-[calc(100svh-7rem)] flex-col justify-center overflow-hidden">
+      <div className="sticky top-20 flex h-[calc(100svh-5rem)] flex-col justify-center overflow-hidden">
         <Container>
           <SectionHeading title={LANDING.activities.title} />
         </Container>

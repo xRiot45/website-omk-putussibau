@@ -67,7 +67,6 @@ Aturan:
 ## 5. Urutan Landing
 
 ```text
-PREVIEW BAR
 NAV fixed, transparan di atas hero, forest solid setelah scroll
 HERO full-bleed 100svh
 MARQUEE manifesto
@@ -110,13 +109,12 @@ Aturan:
 
 ## 7. Gambar
 
-- Foto dokumentasi komunitas berada di `public/assets/activities/`, `public/assets/galleries/`, `public/assets/hero-section.webp`, dan `public/assets/about-section.webp`. Semua berformat WebP.
+- Foto dokumentasi komunitas berada di `public/assets/activities/`, `public/assets/galleries/`, `public/assets/hero-section.webp`, `public/assets/about-section.webp`, dan `public/assets/quote-section.webp`. Semua berformat WebP.
 - Galeri berisi 17 foto dokumentasi dengan izin tampil, disusun sebagai masonry Pinterest: dua kolom di bawah `lg`, tiga kolom di atas `lg`.
-- Foto stok hanya dipakai sebagai atmosfer quote, bukan dokumentasi kegiatan.
+- Quote memakai `public/assets/quote-section.webp` dari dokumentasi komunitas.
 - Pengecualian: engraving sejarah Santo Yohanes Berchmans dari Rijksmuseum. Ini bukan foto orang modern dan dipakai sebagai potret historis.
 - Hero memakai `priority` dan `sizes="100vw"`.
 - Foto lain lazy dan memakai `sizes` sesuai slot.
-- Kredit di footer dan `docs/ASSET-CREDITS.md`.
 - Sumber gambar Santo tampil di bawah portrait, dengan tautan ke Wikimedia Commons.
 - Footer tidak menampilkan kredit gambar. Catatan lisensi lengkap ada di `docs/ASSET-CREDITS.md`.
 - Engraving Santo adalah Rijksmuseum, CC0 1.0, kredit Rijksmuseum.
