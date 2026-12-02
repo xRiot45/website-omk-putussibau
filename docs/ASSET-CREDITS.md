@@ -1,6 +1,6 @@
 # Asset Credits
 
-Foto dokumentasi komunitas dipakai dengan izin komunitas. Foto stok hanya dipakai sebagai ilustrasi suasana, bukan dokumentasi kegiatan OMK. Engraving Santo Yohanes Berchmans adalah potret historis, bukan foto stok.
+Foto dokumentasi komunitas dipakai dengan izin komunitas. Footer situs tidak lagi menampilkan kredit gambar; catatan lisensi lengkap disimpan di dokumen ini. Engraving Santo Yohanes Berchmans adalah potret historis, bukan foto stok.
 
 ## Dokumentasi Komunitas
 
@@ -9,6 +9,7 @@ Semua foto di bawah ini adalah dokumentasi OMK Santo Yohanes Berchmans Putussiba
 | File | Deskripsi | Dipakai di |
 | --- | --- | --- |
 | `public/assets/hero-section.webp` | Anggota OMK berfoto bersama di depan altar | Hero |
+| `public/assets/quote-section.webp` | Foto komunitas untuk latar kutipan | Quote |
 | `public/assets/about-section.webp` | Umat dan anggota OMK berfoto bersama di dalam gereja | Tentang |
 | `public/assets/activities/ekm.webp` | Poster Ekaristi Kaum Muda Vol. 8 | Kegiatan |
 | `public/assets/activities/ngumai-temuai.webp` | Poster Ngumai Temuai 2 | Kegiatan |
@@ -33,27 +34,19 @@ Semua foto di bawah ini adalah dokumentasi OMK Santo Yohanes Berchmans Putussiba
 
 Galeri dan Instagram memakai tiga foto pertama dari album yang sama.
 
-## Foto Stok
-
-| File | Deskripsi | Kredit | Sumber | Lisensi | Dipakai di |
-| --- | --- | --- | --- | --- | --- |
-| `public/assets/stock/night-mountains.webp` | Pegunungan bersalju di bawah langit malam | Unsplash | `https://images.unsplash.com/photo-1519681393784-d120267933ba` | [Unsplash License](https://unsplash.com/license) | Quote |
-
-File di atas diunduh sebagai WebP melalui `images.unsplash.com` dan tidak diubah selain kompresi serta crop CSS `object-cover`.
-
 ## Engraving Santo Yohanes Berchmans
 
 | File | Deskripsi | Kredit | Sumber | Lisensi | Dipakai di |
 | --- | --- | --- | --- | --- | --- |
 | `public/assets/stock/saint-berchmans.webp` | Engraving Santo Yohanes Berchmans berlutut di dekat meja altar | Rijksmuseum | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Portret_van_jezu%C3%AFet_Johannes_(Jan)_Berchmans_Ioannes_Bercmans_(titel_op_object),_RP-P-BI-2363.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Section Santo |
 
-File ini adalah potret historis, bukan foto stok. Crop dilakukan hanya lewat CSS `object-cover`.
+Sumber gambar tampil di bawah portrait pada section Santo. File ini adalah potret historis, bukan foto stok. Crop dilakukan hanya lewat CSS `object-cover`.
 
 ## OG Image
 
 | File | Deskripsi | Kredit | Sumber | Lisensi | Dipakai di |
 | --- | --- | --- | --- | --- | --- |
-| `public/assets/og-default.jpg` | Gambar OG bawaan situs, turunan foto Jembatan Kapuas | Lookmie | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kapuas_Bridge_Putussibau.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Metadata Open Graph |
+| `public/assets/og-default.jpg` | Screenshot hero landing dengan judul dan deskripsi komunitas | Dokumentasi OMK Santo Yohanes Berchmans Putussibau | Tidak ada sumber eksternal | Hak komunitas | Metadata Open Graph |
 
 ## Kutipan Alkitab
 

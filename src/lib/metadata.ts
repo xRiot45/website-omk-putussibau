@@ -7,7 +7,7 @@ export const DEFAULT_OG_IMAGE = {
   path: "/assets/og-default.jpg",
   width: 1200,
   height: 630,
-  alt: "Jembatan Kapuas di Putussibau dengan nama OMK Santo Yohanes Berchmans",
+  alt: "Hero OMK Santo Yohanes Berchmans Putussibau dengan judul dan deskripsi komunitas",
 } as const;
 
 type PageMetadataInput = {
