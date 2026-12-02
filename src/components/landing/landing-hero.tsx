@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { LANDING } from "@/data/landing";
 import { ORGANIZATION } from "@/data/organization";
-import HeroSectionImage from "../../../public/assets/hero-section.webp";
+import HeroSectionImage from "../../../public/assets/hero-section-2.webp";
 
 export function LandingHero() {
   return (
@@ -44,7 +44,7 @@ export function LandingHero() {
               )}
             </h1>
             <p
-              className="hero-copy-item mt-7 max-w-5xl text-pretty text-body-md leading-relaxed text-ivory/80 sm:text-lg"
+              className="hero-copy-item mt-7 max-w-2xl text-pretty text-body-md leading-relaxed text-ivory/80 sm:text-lg"
               style={{ animationDelay: "0.3s" }}
             >
               {LANDING.hero.description}

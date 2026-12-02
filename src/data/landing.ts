@@ -11,7 +11,7 @@ export const LANDING = {
       { text: ".", accent: false },
     ],
     description:
-      "Kami adalah Orang Muda Katolik (OMK) Paroki Hati Santa Maria Perawan Tak Bernoda Putussibau. Sebuah komunitas bagi kaum muda Katolik untuk bertumbuh bersama dalam iman, mempererat persaudaraan, mengembangkan potensi diri, serta menghadirkan kasih Kristus melalui tindakan nyata dalam kehidupan sehari-hari.",
+      "Kami adalah komunitas Orang Muda Katolik Paroki HSPMTB Putussibau yang bertumbuh dalam iman, persaudaraan, dan pelayanan untuk menghadirkan kasih Kristus bagi sesama.",
     primaryAction: { label: "Kenali Komunitas", href: "#tentang" },
     secondaryAction: { label: "Lihat Kegiatan", href: "#kegiatan" },
     scrollLabel: "Gulir untuk menjelajah",
@@ -27,7 +27,7 @@ export const LANDING = {
     eyebrow: "Tentang",
     title: "Komunitas yang bertumbuh dari hal-hal sederhana.",
     body: [
-      "Orang Muda Katolik (OMK) merupakan bagian dari kehidupan Gereja yang menjadi ruang bagi kaum muda untuk mengenal, menghidupi, dan mengembangkan iman Katolik. Di Paroki Hati Santa Maria Perawan Tak Bernoda Putussibau, OMK menjadi wadah bagi kaum muda untuk saling mengenal, berbagi pengalaman, mengembangkan talenta, serta mengambil bagian dalam berbagai kegiatan gerejawi dan sosial. Kami percaya bahwa kaum muda bukan hanya bagian dari masa depan Gereja, melainkan juga bagian penting dari kehidupan Gereja saat ini. Melalui kebersamaan, pelayanan, dan semangat persaudaraan, kami ingin terus bertumbuh menjadi pribadi yang beriman, peduli, dan mampu membawa nilai-nilai Kristiani ke tengah masyarakat.",
+      "Orang Muda Katolik (OMK) Paroki HSPMTB Putussibau merupakan wadah bagi kaum muda untuk bertumbuh dalam iman, mempererat persaudaraan, dan mengembangkan talenta. Melalui berbagai kegiatan gerejawi dan sosial, kami mengambil bagian dalam kehidupan Gereja serta menghadirkan nilai-nilai Kristiani di tengah masyarakat.",
     ],
     pullQuote:
       "Apa pun juga yang kamu perbuat, perbuatlah dengan segenap hatimu seperti untuk Tuhan dan bukan untuk manusia.",
