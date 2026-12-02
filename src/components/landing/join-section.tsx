@@ -1,5 +1,9 @@
 import { ArrowUpRight } from "lucide-react";
 
+import {
+  ChurchInteriorArt,
+  IhsMark,
+} from "@/components/landing/join-illustration";
 import { SectionHeading } from "@/components/landing/section-heading";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
@@ -48,6 +52,11 @@ export function JoinSection() {
             <h3 className="break-words font-display text-3xl font-light text-ivory">
               {LANDING.join.stepsLabel}
             </h3>
+
+            <div className="mt-5 flex justify-center">
+              <IhsMark className="size-12 text-gold-light" />
+            </div>
+            <ChurchInteriorArt className="mt-4 w-full text-gold-light/90" />
 
             <div className="mt-6">
               {LANDING.join.steps.map((step, index) => (
