@@ -12,7 +12,7 @@ export function JoinSection() {
         <SectionHeading title={LANDING.join.title} />
 
         <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <h3 className="text-xs uppercase tracking-[0.16em] text-forest-800">
               {LANDING.join.requirementsLabel}
             </h3>
@@ -29,10 +29,10 @@ export function JoinSection() {
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span>
-                    <span className="block font-semibold text-forest-800">
+                    <span className="block break-words font-semibold text-forest-800">
                       {item.label}
                     </span>
-                    <span className="mt-1 block text-body-md leading-relaxed text-muted">
+                    <span className="mt-1 block break-words text-body-md leading-relaxed text-muted">
                       {item.body}
                     </span>
                   </span>
@@ -41,8 +41,8 @@ export function JoinSection() {
             </ul>
           </div>
 
-          <div className="bg-forest p-8 text-ivory lg:col-span-7 lg:p-10">
-            <h3 className="font-display text-3xl font-light text-ivory">
+          <div className="min-w-0 bg-forest p-8 text-ivory lg:col-span-7 lg:p-10">
+            <h3 className="break-words font-display text-3xl font-light text-ivory">
               {LANDING.join.stepsLabel}
             </h3>
 
@@ -66,10 +66,10 @@ export function JoinSection() {
                     <p className="text-xs uppercase tracking-[0.16em] text-gold">
                       {String(index + 1).padStart(2, "0")}
                     </p>
-                    <h4 className="mt-2 font-display text-2xl font-light text-ivory">
+                    <h4 className="mt-2 break-words font-display text-2xl font-light text-ivory">
                       {step.title}
                     </h4>
-                    <p className="mt-2 max-w-2xl text-body-md leading-relaxed text-ivory/75">
+                    <p className="mt-2 max-w-2xl break-words text-body-md leading-relaxed text-ivory/75">
                       {step.body}
                     </p>
                   </div>
@@ -80,7 +80,7 @@ export function JoinSection() {
             <div className="mt-8">
               <ButtonLink
                 href={LANDING.join.action.href}
-                className="ring-gold-light ring-offset-4 ring-offset-forest focus-visible:ring-2"
+                className="w-full text-center ring-gold-light ring-offset-4 ring-offset-forest focus-visible:ring-2 sm:w-auto"
               >
                 {LANDING.join.action.label}
                 <ArrowUpRight
