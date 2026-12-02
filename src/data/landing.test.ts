@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 
 import { LANDING } from "@/data/landing";
+import { ORGANIZATION } from "@/data/organization";
 
 describe("Visi Misi dan kutipan Alkitab", () => {
   test("uses the official vision and mission", () => {
@@ -69,5 +70,44 @@ describe("Santo Yohanes Berchmans", () => {
   test("credits the public-domain portrait", () => {
     expect(LANDING.saint.source).toContain("Rijksmuseum");
     expect(LANDING.saint.source).toContain("CC0");
+  });
+});
+
+describe("Cara bergabung", () => {
+  test("lists the three membership requirements", () => {
+    expect(LANDING.join.title).toBe("Cara Bergabung ke OMK Putussibau");
+    expect(LANDING.join.requirementsLabel).toBe("Persyaratan");
+    expect(LANDING.join.requirements).toEqual([
+      {
+        label: "Umat Katolik",
+        body: "Sudah dibaptis atau diterima dalam Gereja Katolik.",
+      },
+      {
+        label: "Status",
+        body: "Belum menikah (lajang).",
+      },
+      {
+        label: "Keterlibatan",
+        body: "Bersedia mengikuti kegiatan pembinaan, pelayanan, dan kebersamaan di lingkungan, stasi, atau paroki.",
+      },
+    ]);
+  });
+
+  test("lists two alternative ways and the Instagram action", () => {
+    expect(LANDING.join.stepsLabel).toBe("Cara bergabung");
+    expect(LANDING.join.steps).toEqual([
+      {
+        title: "Hubungi pengurus OMK",
+        body: "Lewat akun Instagram resmi OMK Putussibau.",
+      },
+      {
+        title: "Datang ke pastoran",
+        body: "Paroki Hati Santa Maria Perawan Tak Bernoda Putussibau, setiap selesai Misa Sabtu sore.",
+      },
+    ]);
+    expect(LANDING.join.action).toEqual({
+      label: "Hubungi lewat Instagram",
+      href: ORGANIZATION.instagram.url,
+    });
   });
 });

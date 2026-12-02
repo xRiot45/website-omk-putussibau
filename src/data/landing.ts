@@ -132,6 +132,39 @@ export const LANDING = {
     eyebrow: "Galeri",
     title: "Suasana yang menyimpan cerita.",
   },
+  join: {
+    title: "Cara Bergabung ke OMK Putussibau",
+    requirementsLabel: "Persyaratan",
+    requirements: [
+      {
+        label: "Umat Katolik",
+        body: "Sudah dibaptis atau diterima dalam Gereja Katolik.",
+      },
+      {
+        label: "Status",
+        body: "Belum menikah (lajang).",
+      },
+      {
+        label: "Keterlibatan",
+        body: "Bersedia mengikuti kegiatan pembinaan, pelayanan, dan kebersamaan di lingkungan, stasi, atau paroki.",
+      },
+    ],
+    stepsLabel: "Cara bergabung",
+    steps: [
+      {
+        title: "Hubungi pengurus OMK",
+        body: "Lewat akun Instagram resmi OMK Putussibau.",
+      },
+      {
+        title: "Datang ke pastoran",
+        body: "Paroki Hati Santa Maria Perawan Tak Bernoda Putussibau, setiap selesai Misa Sabtu sore.",
+      },
+    ],
+    action: {
+      label: "Hubungi lewat Instagram",
+      href: ORGANIZATION.instagram.url,
+    },
+  },
   quote: {
     label: "Sabda untuk Orang Muda",
     text: "Jangan seorangpun menganggap engkau rendah karena engkau muda. Jadilah teladan bagi orang-orang percaya, dalam perkataanmu, dalam tingkah lakumu, dalam kasihmu, dalam kesetiaanmu dan dalam kesucianmu.",
