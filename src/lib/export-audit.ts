@@ -22,8 +22,8 @@ const removedRoutes = [
 export function auditExport(snapshot: ExportSnapshot): string[] {
   const errors: string[] = [];
 
-  if (snapshot.sitemapExists) {
-    errors.push("out/sitemap.xml tidak boleh ada");
+  if (!snapshot.sitemapExists) {
+    errors.push("out/sitemap.xml harus ada");
   }
 
   for (const directory of snapshot.removedRouteDirs ?? []) {
@@ -34,12 +34,12 @@ export function auditExport(snapshot: ExportSnapshot): string[] {
     errors.push("robots.txt harus memuat User-Agent: *");
   }
 
-  if (!/^Disallow:\s*\/\s*$/m.test(snapshot.robots)) {
-    errors.push("robots.txt harus memuat Disallow: /");
+  if (!/^Allow:\s*\/\s*$/m.test(snapshot.robots)) {
+    errors.push("robots.txt harus memuat Allow: /");
   }
 
-  if (/^Sitemap:/m.test(snapshot.robots)) {
-    errors.push("robots.txt tidak boleh memuat Sitemap");
+  if (/^Disallow:\s*\/\s*$/m.test(snapshot.robots)) {
+    errors.push("robots.txt tidak boleh memuat Disallow: /");
   }
 
   if (snapshot.html.length === 0) {
@@ -47,8 +47,13 @@ export function auditExport(snapshot: ExportSnapshot): string[] {
   }
 
   for (const file of snapshot.html) {
-    if (!/<meta[^>]+name="robots"[^>]+content="noindex/.test(file.content)) {
-      errors.push(`${file.path}: meta robots noindex tidak ditemukan`);
+    const isErrorPage = /^(?:404|_not-found)(?:\/|\.html$)/.test(file.path);
+
+    if (
+      !isErrorPage &&
+      /<meta[^>]+name="robots"[^>]+content="[^"]*noindex/.test(file.content)
+    ) {
+      errors.push(`${file.path}: meta robots noindex tidak boleh ada`);
     }
 
     for (const route of removedRoutes) {

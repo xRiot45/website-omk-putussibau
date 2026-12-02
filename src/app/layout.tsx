@@ -33,10 +33,6 @@ export const metadata: Metadata = {
     template: `%s | ${ORGANIZATION.name}`,
   },
   description: `Website komunitas ${ORGANIZATION.name}, ${ORGANIZATION.shortLocation}.`,
-  robots: {
-    index: false,
-    follow: false,
-  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

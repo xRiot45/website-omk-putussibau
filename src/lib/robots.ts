@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 
-export function buildPreviewRobots(): MetadataRoute.Robots {
+export function buildRobots(siteUrl: string): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", disallow: "/" },
+    rules: { userAgent: "*", allow: "/" },
+    sitemap: new URL("/sitemap.xml", siteUrl).toString(),
   };
 }

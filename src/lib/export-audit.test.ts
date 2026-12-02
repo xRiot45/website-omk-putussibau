@@ -5,39 +5,68 @@ import { auditExport } from "@/lib/export-audit";
 const html = [
   {
     path: "index.html",
-    content:
-      '<html><head><meta name="robots" content="noindex, nofollow"></head><body><h1>Halo</h1></body></html>',
+    content: "<html><head></head><body><h1>Halo</h1></body></html>",
   },
 ];
 
-const robots = "User-Agent: *\nDisallow: /\n";
+const robots = "User-Agent: *\nAllow: /\n";
 
 describe("auditExport", () => {
-  test("accepts a noindex export with robots disallow", () => {
-    expect(auditExport({ html, robots, sitemapExists: false })).toEqual([]);
+  test("accepts an indexable export with a sitemap", () => {
+    expect(auditExport({ html, robots, sitemapExists: true })).toEqual([]);
   });
 
-  test("rejects an HTML page without noindex", () => {
+  test("rejects noindex on the landing page", () => {
     const errors = auditExport({
-      html: [{ path: "index.html", content: "<html></html>" }],
+      html: [
+        {
+          path: "index.html",
+          content:
+            '<html><head><meta name="robots" content="noindex"></head></html>',
+        },
+      ],
+      robots,
+      sitemapExists: true,
+    });
+
+    expect(errors).toContain("index.html: meta robots noindex tidak boleh ada");
+  });
+
+  test("allows noindex on 404 pages", () => {
+    const errors = auditExport({
+      html: [
+        {
+          path: "404.html",
+          content:
+            '<html><head><meta name="robots" content="noindex"></head></html>',
+        },
+      ],
+      robots,
+      sitemapExists: true,
+    });
+
+    expect(errors).toEqual([]);
+  });
+
+  test("requires a sitemap", () => {
+    const errors = auditExport({
+      html,
       robots,
       sitemapExists: false,
     });
 
-    expect(errors).toContain("index.html: meta robots noindex tidak ditemukan");
+    expect(errors).toContain("out/sitemap.xml harus ada");
   });
 
-  test("rejects a sitemap and a permissive robots file", () => {
+  test("rejects a disallow-all robots file", () => {
     const errors = auditExport({
       html,
-      robots:
-        "User-Agent: *\nAllow: /\nSitemap: https://example.org/sitemap.xml",
+      robots: "User-Agent: *\nDisallow: /\n",
       sitemapExists: true,
     });
 
-    expect(errors).toContain("out/sitemap.xml tidak boleh ada");
-    expect(errors).toContain("robots.txt harus memuat Disallow: /");
-    expect(errors).toContain("robots.txt tidak boleh memuat Sitemap");
+    expect(errors).toContain("robots.txt harus memuat Allow: /");
+    expect(errors).toContain("robots.txt tidak boleh memuat Disallow: /");
   });
 
   test("rejects removed routes and hidden first-paint content", () => {
@@ -46,11 +75,11 @@ describe("auditExport", () => {
         {
           path: "berita/example/index.html",
           content:
-            '<html><head><meta name="robots" content="noindex"></head><body><a href="/kegiatan">Lama</a><h1 style="opacity:0">Judul</h1></body></html>',
+            '<html><head></head><body><a href="/kegiatan">Lama</a><h1 style="opacity:0">Judul</h1></body></html>',
         },
       ],
       robots,
-      sitemapExists: false,
+      sitemapExists: true,
     });
 
     expect(errors).toContain(
@@ -65,7 +94,7 @@ describe("auditExport", () => {
     const errors = auditExport({
       html,
       robots,
-      sitemapExists: false,
+      sitemapExists: true,
       removedRouteDirs: ["berita", "spiritualitas"],
     });
 

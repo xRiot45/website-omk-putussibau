@@ -62,13 +62,13 @@ describe("createPageMetadata", () => {
     });
   });
 
-  test("marks every generated page as noindex and nofollow", () => {
+  test("does not force noindex on generated pages", () => {
     const metadata = createPageMetadata(
-      { title: "Pratinjau", description: "Konten contoh.", path: "/" },
+      { title: "Beranda", description: "Website komunitas.", path: "/" },
       siteUrl,
     );
 
-    expect(metadata.robots).toEqual({ index: false, follow: false });
+    expect(metadata.robots).toBeUndefined();
   });
 
   test("supports an absolute home title", () => {

@@ -40,5 +40,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Export audit valid: ${html.length} file HTML, noindex, robots disallow.`,
+  `Export audit valid: ${html.length} file HTML, indexing aktif, sitemap ada.`,
 );

@@ -13,7 +13,7 @@ source_of_truth_for: kebutuhan produk (apa yang dibangun dan mengapa)
 
 # PRD — Website OMK Santo Yohanes Berchmans Putussibau
 
-> **Pratinjau Desain (M7):** landing memakai konten kegiatan, foto dokumentasi, dan Visi/Misi komunitas. Situs tetap `noindex` selama tahap pratinjau. Sebelum produksi, set `NEXT_PUBLIC_SITE_URL`, aktifkan indexing, dan selesaikan metadata produksi. Lihat `DESIGN-PREVIEW.md`.
+> **Produksi:** landing memakai konten kegiatan, foto dokumentasi, dan Visi/Misi komunitas. Indexing aktif, `sitemap.xml` tersedia, dan `NEXT_PUBLIC_SITE_URL` produksi diisi `https://omkputussibau.vercel.app`. Tidak ada label pratinjau atau kredit gambar di footer. Lihat `DESIGN-PREVIEW.md`.
 >
 > **Berita dan Renungan ditunda:** situs statis ini belum punya CMS/CRUD. Landing memakai Visi/Misi resmi dan section Santo Yohanes Berchmans. Berita dan Renungan dapat dikembalikan setelah ada alur konten yang nyata.
 

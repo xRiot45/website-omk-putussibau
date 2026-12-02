@@ -68,10 +68,6 @@ export function createPageMetadata(
     alternates: {
       canonical: url,
     },
-    robots: {
-      index: false,
-      follow: false,
-    },
     openGraph,
     twitter: {
       card: "summary_large_image",

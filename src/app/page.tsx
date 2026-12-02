@@ -12,13 +12,13 @@ import { SaintSection } from "@/components/landing/saint-section";
 import { ValuesSection } from "@/components/landing/values-section";
 import { ACTIVITIES } from "@/content/activities";
 import { GALLERY_ALBUMS } from "@/content/gallery";
+import { ORGANIZATION } from "@/data/organization";
 import { getPublishedActivities } from "@/lib/content";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createPageMetadata({
   title: "OMK Santo Yohanes Berchmans Putussibau",
-  description:
-    "Pratinjau desain landing OMK Santo Yohanes Berchmans Putussibau.",
+  description: ORGANIZATION.description,
   path: "/",
   absoluteTitle: true,
 });

@@ -1,11 +1,12 @@
 import { describe, expect, test } from "bun:test";
 
-import { buildPreviewRobots } from "@/lib/robots";
+import { buildRobots } from "@/lib/robots";
 
-describe("buildPreviewRobots", () => {
-  test("disallows every crawler and exposes no sitemap", () => {
-    expect(buildPreviewRobots()).toEqual({
-      rules: { userAgent: "*", disallow: "/" },
+describe("buildRobots", () => {
+  test("allows every crawler and points to the sitemap", () => {
+    expect(buildRobots("https://omk.example.org")).toEqual({
+      rules: { userAgent: "*", allow: "/" },
+      sitemap: "https://omk.example.org/sitemap.xml",
     });
   });
 });

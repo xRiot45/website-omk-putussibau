@@ -1,17 +1,17 @@
 ---
 project: Website OMK Santo Yohanes Berchmans Putussibau
-doc_type: Design System Pratinjau
-version: "2.2"
-status: Pratinjau desain, noindex
+doc_type: Design System Produksi
+version: "2.3"
+status: Produksi, indexing aktif
 language: id
 parent_doc: PRD.md v1.0
-supersedes: DESIGN.md v1.0 untuk konteks pratinjau
-source_of_truth_for: sistem visual dan perilaku landing pratinjau
+supersedes: DESIGN.md v1.0 untuk konteks produksi
+source_of_truth_for: sistem visual dan perilaku landing produksi
 ---
 
 # DESIGN PREVIEW: OMK Sinematik
 
-> **Status: pratinjau desain, bukan publikasi resmi.** Seluruh halaman memakai `noindex, nofollow` dan `robots.txt` menolak semua crawler. Konten kegiatan, foto dokumentasi, dan Visi/Misi sudah memakai materi komunitas; indexing tetap ditunda sampai keputusan produksi.
+> **Status: produksi, indexing aktif.** Landing dapat diindeks, `robots.txt` mengizinkan crawler, dan `sitemap.xml` tersedia. Konten kegiatan, foto dokumentasi, dan Visi/Misi memakai materi komunitas.
 
 ## 1. Arah
 
@@ -117,7 +117,8 @@ Aturan:
 - Hero memakai `priority` dan `sizes="100vw"`.
 - Foto lain lazy dan memakai `sizes` sesuai slot.
 - Kredit di footer dan `docs/ASSET-CREDITS.md`.
-- Tidak ada caption penjelas di bawah setiap foto. Kredit cukup satu baris footer, lightbox menampilkan kredit foto.
+- Sumber gambar Santo tampil di bawah portrait, dengan tautan ke Wikimedia Commons.
+- Footer tidak menampilkan kredit gambar. Catatan lisensi lengkap ada di `docs/ASSET-CREDITS.md`.
 - Engraving Santo adalah Rijksmuseum, CC0 1.0, kredit Rijksmuseum.
 
 ## 8. Konten
@@ -153,12 +154,12 @@ Berita dan Renungan tidak menjadi route. Keduanya ditunda sampai ada CMS/CRUD. R
 
 ## 11. Performa
 
-- Visual-first. Lighthouse bukan gate rilis pratinjau.
+- Visual-first. Lighthouse bukan gate rilis produksi.
 - Animasi hanya `transform` dan `opacity`.
 - Tidak ada library animasi selain Framer Motion.
 - Tidak ada WebGL, Lenis, GSAP, atau scroll-jacking.
 - Hero dimuat lebih awal, foto lain lazy.
-- Set `NEXT_PUBLIC_SITE_URL` pada deployment pratinjau agar canonical dan OG tidak memakai localhost.
+- Set `NEXT_PUBLIC_SITE_URL=https://omkputussibau.vercel.app` pada environment produksi agar canonical, OG, dan sitemap memakai domain yang benar.
 - Static export, tanpa server runtime.
 
 ## 12. Keputusan yang Disengaja
@@ -168,6 +169,8 @@ Berita dan Renungan tidak menjadi route. Keduanya ditunda sampai ada CMS/CRUD. R
 - Section Santo memakai fakta publik dan portrait Rijksmuseum CC0.
 - Kutipan memakai Alkitab Deuterokanonika (TB), dengan referensi dan atribusi.
 - Eyebrow dekoratif dihapus dari section. Tidak ada label konten contoh.
+- Teks pratinjau, preview bar, dan kredit gambar footer dihapus.
+- Situs memakai indexing aktif, `robots.txt` allow, dan `sitemap.xml`.
 - Tidak ada reveal berbasis JavaScript. Hero entrance CSS dan pinned activities menjadi momen utama.
 - Activities memakai CSS media query agar mobile dan reduced motion tidak bergantung pada JavaScript.
 - Caption foto di lightbox dihapus. Kredit tetap ditampilkan.

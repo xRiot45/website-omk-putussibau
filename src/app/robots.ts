@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 
-import { buildPreviewRobots } from "@/lib/robots";
+import { buildRobots } from "@/lib/robots";
+import { getSiteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 
 export default function robots(): MetadataRoute.Robots {
-  return buildPreviewRobots();
+  return buildRobots(getSiteUrl());
 }
