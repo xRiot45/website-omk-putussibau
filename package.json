@@ -8,7 +8,7 @@
     "lint": "biome check",
     "format": "biome format --write",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "bun test",
+    "test": "bun test tests",
     "check:content": "bun scripts/check-content.ts",
     "check:export": "bun scripts/check-export.ts"
   },
