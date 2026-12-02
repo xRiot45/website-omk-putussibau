@@ -6,7 +6,7 @@ export const ACTIVITY_CATEGORIES = [
   "Kegiatan paroki",
 ] as const;
 
-export type ActivityCategory = (typeof ACTIVITY_CATEGORIES)[number];
+type ActivityCategory = (typeof ACTIVITY_CATEGORIES)[number];
 
 export type CoverImage = {
   src: string;

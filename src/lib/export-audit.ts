@@ -3,7 +3,7 @@ export type ExportHtmlFile = {
   content: string;
 };
 
-export type ExportSnapshot = {
+type ExportSnapshot = {
   html: readonly ExportHtmlFile[];
   robots: string;
   sitemapExists: boolean;

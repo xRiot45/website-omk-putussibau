@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { ORGANIZATION } from "@/data/organization";
 import { getSiteUrl } from "@/lib/site";
 
-export const DEFAULT_OG_IMAGE = {
+const DEFAULT_OG_IMAGE = {
   path: "/assets/og-default.jpg",
   width: 1200,
   height: 630,
