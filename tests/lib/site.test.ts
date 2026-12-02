@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
-import { getSiteUrl } from "./site";
+import { getSiteUrl } from "@/lib/site";
 
 describe("getSiteUrl", () => {
   test("uses NEXT_PUBLIC_SITE_URL and removes trailing slashes", () => {
