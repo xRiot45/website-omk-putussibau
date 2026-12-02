@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { LANDING } from "@/data/landing";
 import { ORGANIZATION } from "@/data/organization";
-import HeroSectionImage from "../../../public/assets/hero-section-2.webp";
+import HeroSectionImage from "../../../public/assets/hero-section.webp";
 
 export function LandingHero() {
   return (

@@ -2,13 +2,13 @@ import Image from "next/image";
 
 import { Container } from "@/components/ui/container";
 import { LANDING } from "@/data/landing";
-import { STOCK_IMAGES } from "@/data/stock-images";
+import QuoteSectionImage from "../../../public/assets/quote-section.webp";
 
 export function QuoteSection() {
   return (
     <section className="relative min-h-[70svh] overflow-hidden bg-forest">
       <Image
-        src={STOCK_IMAGES.nightMountains.src}
+        src={QuoteSectionImage}
         alt=""
         fill
         sizes="100vw"
