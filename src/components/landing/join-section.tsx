@@ -9,9 +9,12 @@ export function JoinSection() {
   return (
     <section id="gabung" className="bg-ivory py-24 lg:py-32">
       <Container>
-        <SectionHeading title={LANDING.join.title} />
+        <SectionHeading
+          title={LANDING.join.title}
+          titleClassName="break-words"
+        />
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-16">
+        <div className="mt-14 grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <div className="min-w-0 lg:col-span-5">
             <h3 className="text-xs uppercase tracking-[0.16em] text-forest-800">
               {LANDING.join.requirementsLabel}
@@ -80,12 +83,14 @@ export function JoinSection() {
             <div className="mt-8">
               <ButtonLink
                 href={LANDING.join.action.href}
-                className="w-full text-center ring-gold-light ring-offset-4 ring-offset-forest focus-visible:ring-2 sm:w-auto"
+                className="w-full text-center focus-visible:outline-gold-light sm:w-auto"
               >
-                {LANDING.join.action.label}
+                <span className="min-w-0 break-words">
+                  {LANDING.join.action.label}
+                </span>
                 <ArrowUpRight
                   aria-hidden="true"
-                  className="ml-2 size-4"
+                  className="ml-2 size-4 shrink-0"
                   strokeWidth={1.5}
                 />
               </ButtonLink>
