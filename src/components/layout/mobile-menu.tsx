@@ -107,7 +107,6 @@ export function MobileMenu() {
         onClick={openMenu}
         className="inline-flex min-h-11 items-center gap-2 border border-ivory/40 px-3 text-xs font-semibold uppercase tracking-[0.12em] text-ivory transition-colors duration-200 hover:bg-ivory/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-light lg:hidden"
       >
-        Menu
         <Menu aria-hidden="true" className="size-5" strokeWidth={1.5} />
       </button>
 
