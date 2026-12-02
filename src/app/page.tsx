@@ -4,6 +4,7 @@ import { AboutSection } from "@/components/landing/about-section";
 import { ActivitiesSection } from "@/components/landing/activities-section";
 import { GallerySection } from "@/components/landing/gallery-section";
 import { InstagramSection } from "@/components/landing/instagram-section";
+import { JoinSection } from "@/components/landing/join-section";
 import { LandingHero } from "@/components/landing/landing-hero";
 import { ManifestoMarquee } from "@/components/landing/manifesto-marquee";
 import { QuoteSection } from "@/components/landing/quote-section";
@@ -38,6 +39,7 @@ export default function Home() {
       <ValuesSection />
       <ActivitiesSection activities={activities} />
       {album ? <GallerySection album={album} /> : null}
+      <JoinSection />
       <QuoteSection />
       <InstagramSection photos={galleryPhotos.slice(0, 3)} />
     </>
