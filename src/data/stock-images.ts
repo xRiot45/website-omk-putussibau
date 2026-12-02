@@ -8,17 +8,6 @@ export type StockImage = Omit<CoverImage, "credit"> & {
 };
 
 export const STOCK_IMAGES = {
-  nightMountains: {
-    src: "/assets/stock/night-mountains.webp",
-    alt: "Pegunungan bersalju di bawah langit malam berbintang.",
-    width: 1600,
-    height: 1068,
-    credit: "Unsplash",
-    source:
-      "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1600&q=72&fm=webp",
-    license: "Unsplash License",
-    licenseUrl: "https://unsplash.com/license",
-  },
   saintBerchmans: {
     src: "/assets/stock/saint-berchmans.webp",
     alt: "Ukiran Santo Yohanes Berchmans berlutut di dekat meja altar sambil memegang salib dan rosario, dengan tengkorak di depannya.",

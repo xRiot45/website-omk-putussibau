@@ -7,7 +7,6 @@ import { useEffect, useState } from "react";
 import { BrandMark } from "@/components/layout/brand-mark";
 import { DesktopNav } from "@/components/layout/desktop-nav";
 import { MobileMenu } from "@/components/layout/mobile-menu";
-import { PreviewBar } from "@/components/layout/preview-bar";
 import { Container } from "@/components/ui/container";
 
 export function SiteHeader() {
@@ -27,7 +26,6 @@ export function SiteHeader() {
 
   return (
     <div className="fixed inset-x-0 top-0 z-50">
-      <PreviewBar />
       <header
         className={`border-b transition-colors duration-300 ${
           solid

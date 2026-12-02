@@ -3,7 +3,6 @@ import Link from "next/link";
 
 import { Container } from "@/components/ui/container";
 import { TextLink } from "@/components/ui/text-link";
-import { PHOTO_CREDITS } from "@/data/credits";
 import { LANDING } from "@/data/landing";
 import { LANDING_NAV } from "@/data/navigation";
 import { ORGANIZATION } from "@/data/organization";
@@ -65,33 +64,10 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-ivory/15 py-6 text-sm text-ivory/50 lg:flex-row lg:items-center lg:justify-between">
+        <div className="border-t border-ivory/15 py-6 text-sm text-ivory/50">
           <p>
             © {year} {ORGANIZATION.name}
           </p>
-          <p className="max-w-2xl leading-relaxed">
-            Kredit gambar:{" "}
-            {PHOTO_CREDITS.map((credit, index) => (
-              <span key={credit.name}>
-                {index > 0 ? ", " : null}
-                <a
-                  href={credit.source}
-                  className="underline decoration-gold/40 underline-offset-4 transition-colors duration-200 hover:text-gold-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-light"
-                >
-                  {credit.name}
-                </a>{" "}
-                (
-                <a
-                  href={credit.licenseUrl}
-                  className="underline decoration-gold/40 underline-offset-4 transition-colors duration-200 hover:text-gold-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-light"
-                >
-                  {credit.license}
-                </a>
-                )
-              </span>
-            ))}
-          </p>
-          <p>Pratinjau desain</p>
         </div>
       </Container>
     </footer>

@@ -156,9 +156,6 @@ export function MobileMenu() {
                     strokeWidth={1.5}
                   />
                 </TextLink>
-                <p className="mt-4 max-w-xs text-xs leading-relaxed text-ivory/50">
-                  Pratinjau desain, bukan publikasi resmi.
-                </p>
               </div>
             </Container>
           </div>
