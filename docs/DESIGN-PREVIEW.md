@@ -92,8 +92,8 @@ Section ID: `#tentang`, `#santo`, `#nilai`, `#kegiatan`, `#galeri`, `#gabung`, `
 | Marquee | CSS 28s linear | berhenti |
 | Activities | pin 300vh hanya jika lebar >= 1024px dan tinggi >= 760px | stacked |
 | Quote | statis, tanpa reveal | statis |
-| Santo | statis, tanpa animasi | statis |
-| Gabung | statis, tanpa animasi | statis |
+| Santo | garis timeline tumbuh sekali saat masuk viewport | statis |
+| Gabung | line-art draw-on sekali saat masuk viewport, tanpa loop | statis |
 | Hover kartu | image scale 1.03-1.04 | tidak ada |
 | Header | transisi warna 300ms | tetap |
 
@@ -128,6 +128,7 @@ Aturan:
 - Kutipan Alkitab memakai **Alkitab Deuterokanonika (TB)**. Tulis referensi dan atribusi `© Lembaga Alkitab Indonesia`.
 - Tidak ada label konten contoh.
 - Cara Bergabung memakai tiga persyaratan resmi dan dua opsi: Instagram atau pastoran setelah Misa Sabtu sore.
+- Ilustrasi interior pada Gabung adalah line-art Katolik generik, bukan klaim interior Paroki HSPMTB.
 - Tidak ada form, testimoni, statistik, nama orang, jadwal, atau alamat rekaan.
 
 ## 9. Route
