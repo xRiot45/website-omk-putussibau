@@ -4,5 +4,6 @@ export const LANDING_NAV = [
   { id: "nilai", label: "Nilai", hash: "#nilai" },
   { id: "kegiatan", label: "Kegiatan", hash: "#kegiatan" },
   { id: "galeri", label: "Galeri", hash: "#galeri" },
+  { id: "gabung", label: "Gabung", hash: "#gabung" },
   { id: "kontak", label: "Kontak", hash: "#kontak" },
 ] as const;

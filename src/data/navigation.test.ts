@@ -27,6 +27,7 @@ describe("LANDING_NAV", () => {
       "nilai",
       "kegiatan",
       "galeri",
+      "gabung",
       "kontak",
     ]);
   });
