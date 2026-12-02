@@ -1,3 +1,9 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion";
+
 export function IhsMark({ className = "" }: { className?: string }) {
   return (
     <svg
@@ -210,5 +216,53 @@ export function ChurchInteriorArt({ className = "" }: { className?: string }) {
         <path pathLength="1" d="M337 199v26" />
       </g>
     </svg>
+  );
+}
+
+export function JoinIllustration({ className = "" }: { className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotionSafe();
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+
+    if (reduce) {
+      element.dataset.animate = "play";
+      return;
+    }
+
+    element.dataset.animate = "prepare";
+
+    if (!("IntersectionObserver" in window)) {
+      element.dataset.animate = "play";
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          element.dataset.animate = "play";
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.2 },
+    );
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [reduce]);
+
+  return (
+    <div
+      ref={ref}
+      data-animate="idle"
+      className={`join-illustration ${className}`.trim()}
+    >
+      <div className="flex justify-center">
+        <IhsMark className="size-12 text-gold-light" />
+      </div>
+      <ChurchInteriorArt className="mt-4 w-full text-gold-light/90" />
+    </div>
   );
 }

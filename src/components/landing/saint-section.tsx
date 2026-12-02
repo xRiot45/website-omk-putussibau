@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { SaintTimelineRule } from "@/components/landing/saint-timeline-rule";
 import { SectionHeading } from "@/components/landing/section-heading";
 import { Container } from "@/components/ui/container";
 import { LANDING } from "@/data/landing";
@@ -65,12 +66,9 @@ export function SaintSection() {
 
         <div className="mt-16 bg-forest p-8 text-ivory lg:p-10">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-            {LANDING.saint.timeline.map((item) => (
+            {LANDING.saint.timeline.map((item, index) => (
               <div key={item.year} className="pt-4">
-                <span
-                  aria-hidden="true"
-                  className="saint-timeline-rule mb-4 block h-px origin-left bg-gold/60"
-                />
+                <SaintTimelineRule index={index} />
                 <p className="font-display text-3xl leading-none text-gold-light">
                   {item.year}
                 </p>

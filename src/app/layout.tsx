@@ -44,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col bg-paper font-sans text-ink antialiased">
         <noscript>
-          <style>{`header{background-color:var(--color-forest)!important;border-bottom-color:rgba(198,161,91,.2)!important}.join-art .art-path,.ihs-mark .art-path{stroke-dashoffset:0!important;animation:none!important}.join-art .art-figure{opacity:1!important;animation:none!important}.saint-timeline-rule{transform:none!important;animation:none!important}`}</style>
+          <style>{`header{background-color:var(--color-forest)!important;border-bottom-color:rgba(198,161,91,.2)!important}`}</style>
         </noscript>
         <MotionProvider>
           <SkipLink />

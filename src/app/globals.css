@@ -158,10 +158,21 @@
 
 .join-art .art-figure {
   opacity: 1;
+}
+
+.join-art .art-figure > * {
   vector-effect: non-scaling-stroke;
 }
 
+.saint-timeline-rule {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
 @keyframes join-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
   to {
     stroke-dashoffset: 0;
   }
@@ -177,39 +188,41 @@
 }
 
 @keyframes timeline-grow {
+  from {
+    transform: scaleX(0);
+  }
   to {
     transform: scaleX(1);
   }
 }
 
-@supports (animation-timeline: view()) {
-  .join-art .art-path {
-    stroke-dashoffset: 1;
-    animation: join-draw linear both;
-    animation-timeline: view();
-    animation-range: entry 12% cover 38%;
-  }
+.join-illustration[data-animate="prepare"] .art-path {
+  stroke-dashoffset: 1;
+}
 
-  .ihs-mark .art-path {
-    stroke-dashoffset: 1;
-    animation: join-draw linear both;
-    animation-timeline: view();
-    animation-range: entry 8% cover 24%;
-  }
+.join-illustration[data-animate="prepare"] .art-figure {
+  opacity: 0;
+}
 
-  .join-art .art-figure {
-    opacity: 0;
-    animation: join-figure-in linear both;
-    animation-timeline: view();
-    animation-range: entry 28% cover 48%;
-  }
+.join-illustration[data-animate="play"] .art-path {
+  animation: join-draw 1.4s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
 
-  .saint-timeline-rule {
-    transform: scaleX(0);
-    animation: timeline-grow linear both;
-    animation-timeline: view();
-    animation-range: entry 18% cover 42%;
-  }
+.join-illustration[data-animate="play"] .ihs-mark .art-path {
+  animation-duration: 0.6s;
+}
+
+.join-illustration[data-animate="play"] .art-figure {
+  animation: join-figure-in 0.5s 1s ease-out both;
+}
+
+.saint-timeline-rule[data-animate="prepare"] {
+  transform: scaleX(0);
+}
+
+.saint-timeline-rule[data-animate="play"] {
+  animation: timeline-grow 0.8s cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation-delay: var(--timeline-delay, 0s);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -217,9 +230,9 @@
   .ihs-mark .art-path,
   .join-art .art-figure,
   .saint-timeline-rule {
-    animation: none;
-    opacity: 1;
-    stroke-dashoffset: 0;
-    transform: none;
+    animation: none !important;
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+    transform: none !important;
   }
 }
